@@ -1,0 +1,80 @@
+=== TLS 1.3 Client Log: halfrost.com:443 ===
+============================================================
+开始 TLS 1.3 握手
+============================================================
+[OK] 解析主机名: halfrost.com -> 121.43.154.9
+[OK] TCP 连接已建立: 121.43.154.9:443
+[OK] 数据已导出到 Tls13Client_ClientHello.hex
+[OK] ClientHello 已发送 (319 bytes)
+  - Client Random: 5619e8dee7f7b5d6909a113ce47d1bf2fdbec5bf821de5ed91a320c24e00a963
+  - Key Shares:
+    * x25519: 3612862f32ee0400222e8473180b88e238c224a03c24db5b30d851e414636207
+    * secp256r1: 0464ce9f0d2d629a59abfe615efe7fc1fdb050ca6184c9eae13ca156a5754c6b795ffb21dd1e9d372f4b89797091c1032441bf7ec6e1c4e5ffbcdc85fdb54d40f9
+  - Session ID: d39b561a96a30e7591752e628fb8dd11f64f577b961022cc7b25a983efa29de0
+[OK] 数据已导出到 Tls13Client_ServerHello.hex
+[OK] ServerHello 已接收 (122 bytes)
+  - Server Random: 198aba95bf34a30b8da382f5eec89c770b5c416a663952f7ad8e418583ab0dcc
+  - Cipher Suite: 0x1302
+  - Selected Group: x25519
+  - Server Public Key: 35146c5ad1795f6717fc51c9a91cdb62e8098b0057af5cda60321fdaf584f450
+[OK] 共享密钥已计算: 1b7009f0c654ad02094864d5756e512dd83f7c074195feb326a80b1e92dda52d
+    - Client Handshake Traffic Secret: 0d374ce7e044b947e371b5f14f74d2bb6cbae0a595979bb30a4f5146ad05572d850e22f13aff83ad932fe4be33504859
+    - Server Handshake Traffic Secret: 5fb7344255c9d8e83f66b4a5e7f9b027b00c110d09ba4260020d4f0683abf124415e85031967f7e31dbfa69d2bbebc99
+[OK] 握手密钥已派生
+  - Client Handshake Key: 5a36fafea4c0b76ca166bb9654e9b2a703d213399b1e3b036fa475278f2c7d5b
+  - Server Handshake Key: 2e7831c9beae9953ecbf690b55e4173ca1b05688d9830dc29722ef1bcf47d6fd
+  - Server Handshake IV: cf08f010b0bc701d53a147ab
+
+[OK] 密钥已导出到 tls13_keys.log (可用于 Wireshark 验证)
+
+接收加密的握手消息...
+[OK] 数据已导出到 Tls13Client_EncryptedExtensions.hex
+[OK] EncryptedExtensions 已接收 (21 bytes)
+[OK] 数据已导出到 Tls13Client_Certificate.hex
+[OK] Certificate 已接收 (3231 bytes)
+  📜 证书链包含 3 个证书:
+    证书 1:
+      - 主题 (Subject): CN=halfrost.com
+      - 颁发者 (Issuer): CN=E8,O=Let's Encrypt,C=US
+      - 序列号 (Serial): 509628505618619137270723284372637334447585
+      - 有效期: 2025-09-24 19:07:27 至 2025-12-23 19:07:26
+      - 公钥类型: ECDSA
+      - 曲线: secp256r1
+      - 公钥点 (x): 6750040413464607863967164850161461652499305209976606968849753204496402723644
+      - 公钥点 (y): 28310006524278083377237076077874903366605996475107550794803800245109014331083
+
+    证书 2:
+      - 主题 (Subject): CN=E8,O=Let's Encrypt,C=US
+      - 颁发者 (Issuer): CN=ISRG Root X1,O=Internet Security Research Group,C=US
+      - 序列号 (Serial): 132370213232563105872410966929454918998
+      - 有效期: 2024-03-13 00:00:00 至 2027-03-12 23:59:59
+      - 公钥类型: ECDSA
+      - 曲线: secp384r1
+      - 公钥点 (x): 32229337255850390154129120722651508224763739141471882630656146933507525668533136205047128103117143881811164118833017
+      - 公钥点 (y): 29285794666462434758625671527543576606916152957131054398696883184509813696598143288032497928449456666199054958364492
+
+    证书 3:
+      - 主题 (Subject): CN=Let's Encrypt Authority X3,O=Let's Encrypt,C=US
+      - 颁发者 (Issuer): CN=DST Root CA X3,O=Digital Signature Trust Co.
+      - 序列号 (Serial): 13298795840390663119752826058995181320
+      - 有效期: 2016-03-17 16:40:46 至 2021-03-17 16:40:46
+      - 公钥类型: RSA
+      - RSA 模数 (n): 19797248476075437682355852246492227182925025209894527646389863306257272162327717438476096960751529894413137923782807258828237626757946953550223743258656059351948211427799114263948499232121738590221774214131983890556391436336270214266656447169277800971416884432628642288505627878176138101439755752196484972290641499489076846352390454201028735981960275647482014359370041238010607728611828345534572152635280172155598035959878659370929022966413402097129857505568509453268467065766156311136296802046438183697980908977865999500405760226706893415483460747503705792669060406182022181441316967415301631965711690685520847684499
+      - RSA 指数 (e): 65537
+
+[OK] 数据已导出到 Tls13Client_CertificateVerify.hex
+[OK] CertificateVerify 已接收 (75 bytes)
+[OK] 数据已导出到 Tls13Client_ServerFinished.hex
+[OK] Server Finished 已接收 (48 bytes)
+[OK] Server Finished 验证成功
+[OK] 数据已导出到 Tls13Client_ClientFinished.hex
+[OK] Client Finished 已发送
+  - Finished MAC: b2d9abae657410e48fe8d5c1358cabebefe37fe53b96ff71ee80efafab09fcf49ca7cac06375ff1b72cbd82e9a96be6d
+[OK] 应用密钥已派生
+  - Client Application Key: 6c9269bc6e00c9363337d18d83bc0f7a36d5b21d7342940dc32f3505e5872b74
+  - Server Application Key: 7216ec48208e295327d38381587bfa2b3712715b267757019fe2b62374285bda
+
+============================================================
+[OK] TLS 1.3 握手完成
+============================================================
+[OK] 连接已关闭
