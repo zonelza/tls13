@@ -186,7 +186,13 @@ def derive_handshake_secret(shared_secret: bytes, hash_algorithm: str = 'sha256'
     early_secret = hkdf_extract(salt, ikm, hash_algorithm)
     
     # 2. Derived Secret = HKDF-Expand-Label(Early Secret, "derived", "", HashLen)
-    derived_secret = hkdf_expand_label(early_secret, "derived", b'', hash_len, hash_algorithm)
+    # 注意：Context 应该是 Hash("")，而不是空字节串
+    if hash_algorithm == 'sha256':
+        empty_hash = hashlib.sha256(b'').digest()
+    else:
+        empty_hash = hashlib.sha384(b'').digest()
+        
+    derived_secret = hkdf_expand_label(early_secret, "derived", empty_hash, hash_len, hash_algorithm)
     
     # 3. Handshake Secret = HKDF-Extract(salt=Derived Secret, IKM=Shared Secret)
     handshake_secret = hkdf_extract(derived_secret, shared_secret, hash_algorithm)
@@ -233,12 +239,12 @@ def derive_master_secret(handshake_secret: bytes, transcript_hash: bytes,
     派生主密钥（Master Secret）
     
     按照 TLS 1.3 规范：
-    1. Derived Secret = HKDF-Expand-Label(Handshake Secret, "derived", transcript_hash, HashLen)
+    1. Derived Secret = HKDF-Expand-Label(Handshake Secret, "derived", "", HashLen)
     2. Master Secret = HKDF-Extract(salt=Derived Secret, IKM=0)
     
     Args:
         handshake_secret: 握手密钥（Handshake Secret）
-        transcript_hash: Transcript Hash（握手完成后的哈希）
+        transcript_hash: Transcript Hash（握手完成后的哈希）- 注意：在此步骤中实际上不使用
         hash_algorithm: 哈希算法，'sha256' 或 'sha384'
     
     Returns:
@@ -246,8 +252,15 @@ def derive_master_secret(handshake_secret: bytes, transcript_hash: bytes,
     """
     hash_len = 32 if hash_algorithm == 'sha256' else 48
     
-    # 1. Derived Secret = HKDF-Expand-Label(Handshake Secret, "derived", transcript_hash, HashLen)
-    derived_secret = hkdf_expand_label(handshake_secret, "derived", transcript_hash, hash_len, hash_algorithm)
+    # 计算 Hash("")
+    if hash_algorithm == 'sha256':
+        empty_hash = hashlib.sha256(b'').digest()
+    else:
+        empty_hash = hashlib.sha384(b'').digest()
+    
+    # 1. Derived Secret = HKDF-Expand-Label(Handshake Secret, "derived", "", HashLen)
+    # 注意：Context 应该是 Hash("")
+    derived_secret = hkdf_expand_label(handshake_secret, "derived", empty_hash, hash_len, hash_algorithm)
     
     # 2. Master Secret = HKDF-Extract(salt=Derived Secret, IKM=0)
     ikm = b'\x00' * hash_len

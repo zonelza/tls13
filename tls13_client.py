@@ -10,7 +10,7 @@ import hashlib
 import secrets
 import time
 from typing import Optional, Tuple, Dict, List
-from cryptography.hazmat.primitives.asymmetric import x25519, ec
+from cryptography.hazmat.primitives.asymmetric import x25519, ec, rsa
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography import x509
@@ -61,16 +61,28 @@ except ImportError:
 class TLS13Client:
     """TLS 1.3 客户端"""
     
-    def __init__(self, hostname: str, port: int = 443):
+    def __init__(self, hostname: str, port: int = 443, log_file: Optional[str] = None):
         """
         初始化 TLS 1.3 客户端
         
         Args:
             hostname: 服务器主机名
             port: 服务器端口（默认 443）
+            log_file: 日志文件路径（可选）
         """
         self.hostname = hostname
         self.port = port
+        self.log_file = log_file
+        
+        # 如果指定了日志文件，清空它
+        if self.log_file:
+            try:
+                with open(self.log_file, 'w', encoding='utf-8') as f:
+                    f.write(f"=== TLS 1.3 Client Log: {hostname}:{port} ===\n")
+            except Exception as e:
+                print(f"[WARN] 无法创建日志文件: {e}")
+                self.log_file = None
+
         self.sock: Optional[socket.socket] = None
         
         # 握手状态
@@ -113,6 +125,17 @@ class TLS13Client:
         self.server_certificates: List[bytes] = []
         self.server_certificate_chain: List[x509.Certificate] = []
 
+    def _log(self, message: str, end: str = '\n', file_message: Optional[str] = None) -> None:
+        """输出日志到控制台和文件"""
+        print(message, end=end)
+        if self.log_file:
+            try:
+                content_to_write = file_message if file_message is not None else message
+                with open(self.log_file, 'a', encoding='utf-8') as f:
+                    f.write(str(content_to_write) + end)
+            except Exception:
+                pass
+
     @staticmethod
     def _cipher_suite_hash(cipher_suite: int) -> str:
         if cipher_suite == 0x1302:
@@ -144,9 +167,18 @@ class TLS13Client:
                 f.write(f"CLIENT_HANDSHAKE_TRAFFIC_SECRET {self.client_random.hex()} {self.client_handshake_traffic_secret.hex()}\n")
                 # 写入 SERVER_HANDSHAKE_TRAFFIC_SECRET
                 f.write(f"SERVER_HANDSHAKE_TRAFFIC_SECRET {self.client_random.hex()} {self.server_handshake_traffic_secret.hex()}\n")
-            print(f"\n[OK] 密钥已导出到 {key_log_file} (可用于 Wireshark 验证)")
+            self._log(f"\n[OK] 密钥已导出到 {key_log_file} (可用于 Wireshark 验证)")
         except Exception as e:
-            print(f"\n[WARN] 密钥导出失败: {e}")
+            self._log(f"\n[WARN] 密钥导出失败: {e}")
+
+    def _dump_hex_file(self, filename: str, data: bytes) -> None:
+        """将二进制数据以十六进制字符串形式写入文件"""
+        try:
+            with open(filename, 'w', encoding='utf-8') as f:
+                f.write(data.hex())
+            self._log(f"[OK] 数据已导出到 {filename}")
+        except Exception as e:
+            self._log(f"[WARN] 无法导出数据到 {filename}: {e}")
 
     # Alert 描述表
     ALERT_DESCRIPTIONS: Dict[int, str] = {
@@ -183,13 +215,13 @@ class TLS13Client:
         # 解析主机名获取 IP 地址
         try:
             ip = socket.gethostbyname(self.hostname)
-            print(f"[OK] 解析主机名: {self.hostname} -> {ip}")
+            self._log(f"[OK] 解析主机名: {self.hostname} -> {ip}")
         except socket.gaierror as e:
             raise ConnectionError(f"无法解析主机名 {self.hostname}: {e}")
         
         try:
             self.sock.connect((ip, self.port))
-            print(f"[OK] TCP 连接已建立: {ip}:{self.port}")
+            self._log(f"[OK] TCP 连接已建立: {ip}:{self.port}")
         except socket.error as e:
             raise ConnectionError(f"无法连接到 {ip}:{self.port}: {e}")
     
@@ -390,7 +422,7 @@ class TLS13Client:
             key_share_entries=key_share_entries,
             supported_versions=[TLS_VERSION_1_3, TLS_VERSION_1_2],
             server_name=self.hostname,
-            alpn_protocols=['h2', 'http/1.1'],
+            alpn_protocols=['http/1.1'],
             psk_key_exchange_modes=[0x01]
         )
         
@@ -400,22 +432,28 @@ class TLS13Client:
         # 不包括 Record 层头部
         self.transcript.add_message(client_hello)
         
+        # 导出 ClientHello 到文件
+        self._dump_hex_file("Tls13Client_ClientHello.hex", client_hello)
+        
         # 发送 Record（Record 的 Data 部分应该包含完整的握手消息，包括 Type + Length + Body）
         self.send_record(CONTENT_TYPE_HANDSHAKE, client_hello)
         
         # 调试：打印 ClientHello 的详细信息
-        if hasattr(self, '_debug_transcript'):
-            print(f"  [调试] ClientHello 添加到 transcript:")
-            print(f"    - 长度: {len(client_hello)} bytes")
-            print(f"    - 前16字节: {client_hello[:16].hex()}")
-            print(f"    - 类型: {client_hello[0]:02x} (应该是 0x01)")
+        # if hasattr(self, '_debug_transcript'):
+        #     print(f"  [调试] ClientHello 添加到 transcript:")
+        #     print(f"    - 长度: {len(client_hello)} bytes")
+        #     print(f"    - 前16字节: {client_hello[:16].hex()}")
+        #     print(f"    - 类型: {client_hello[0]:02x} (应该是 0x01)")
         
-        print(f"[OK] ClientHello 已发送 ({len(client_hello)} bytes)")
-        print(f"  - Client Random: {self.client_random.hex()[:32]}...")
-        print(f"  - Key Shares:")
+        self._log(f"[OK] ClientHello 已发送 ({len(client_hello)} bytes)")
+        self._log(f"  - Client Random: {self.client_random.hex()[:32]}...", 
+                  file_message=f"  - Client Random: {self.client_random.hex()}")
+        self._log(f"  - Key Shares:")
         for group_name, share in self.client_key_shares.items():
-            print(f"    * {group_name}: {share['public'].hex()[:32]}...")
-        print(f"  - Session ID: {session_id.hex()[:32]}...")
+            self._log(f"    * {group_name}: {share['public'].hex()[:32]}...",
+                      file_message=f"    * {group_name}: {share['public'].hex()}")
+        self._log(f"  - Session ID: {session_id.hex()[:32]}...",
+                  file_message=f"  - Session ID: {session_id.hex()}")
         
         return client_hello
     
@@ -450,26 +488,29 @@ class TLS13Client:
         handshake_data = data[4:4+handshake_length]
         server_hello = data[:4+handshake_length]
         
+        # 导出 ServerHello 到文件
+        self._dump_hex_file("Tls13Client_ServerHello.hex", server_hello)
+        
         # [关键调试] 验证 ServerHello 是否完整
         if len(data) != 4 + handshake_length:
-            print(f"  [警告] ServerHello Record 长度不匹配:")
-            print(f"    - 期望: {4 + handshake_length} bytes (Type+Length+Body)")
-            print(f"    - 实际: {len(data)} bytes")
-            print(f"    - 差异: {len(data) - (4 + handshake_length)} bytes")
-            print(f"    - 这可能意味着 Record 中包含多个握手消息，或者消息格式不匹配")
-            print(f"    - data 完整内容: {data.hex()}")
-            print(f"    - server_hello 提取: {server_hello.hex()}")
-        else:
-            print(f"  [调试] ServerHello Record 长度匹配: {len(data)} == {4 + handshake_length}")
+            self._log(f"  [警告] ServerHello Record 长度不匹配:")
+            self._log(f"    - 期望: {4 + handshake_length} bytes (Type+Length+Body)")
+            self._log(f"    - 实际: {len(data)} bytes")
+            self._log(f"    - 差异: {len(data) - (4 + handshake_length)} bytes")
+            self._log(f"    - 这可能意味着 Record 中包含多个握手消息，或者消息格式不匹配")
+            self._log(f"    - data 完整内容: {data.hex()}")
+            self._log(f"    - server_hello 提取: {server_hello.hex()}")
+        # else:
+        #     print(f"  [调试] ServerHello Record 长度匹配: {len(data)} == {4 + handshake_length}")
         
         # 保存 ServerHello 供后续使用
         self.last_server_hello = server_hello
         
         # [关键调试] 打印 ServerHello 的完整字节（用于对比 OpenSSL 服务器发送的）
-        print(f"  [调试] ServerHello 完整字节 ({len(server_hello)} bytes):")
-        print(f"    - 前32字节: {server_hello[:32].hex()}")
-        print(f"    - 后32字节: {server_hello[-32:].hex()}")
-        print(f"    - 完整hex: {server_hello.hex()}")
+        # print(f"  [调试] ServerHello 完整字节 ({len(server_hello)} bytes):")
+        # print(f"    - 前32字节: {server_hello[:32].hex()}")
+        # print(f"    - 后32字节: {server_hello[-32:].hex()}")
+        # print(f"    - 完整hex: {server_hello.hex()}")
         
         # 解析 ServerHello（先解析以获取密码套件）
         sh_data = parse_server_hello(server_hello)
@@ -493,11 +534,12 @@ class TLS13Client:
         
         # 调试：打印哈希算法切换信息
         if old_hash_alg != self.hash_algorithm:
-            print(f"  [调试] 哈希算法已切换: {old_hash_alg} -> {self.hash_algorithm}")
-            print(f"  [调试] ServerHello 添加到 transcript:")
-            print(f"    - 长度: {len(server_hello)} bytes")
-            print(f"    - 前16字节: {server_hello[:16].hex()}")
-            print(f"    - 类型: {server_hello[0]:02x} (应该是 0x02)")
+            # print(f"  [调试] 哈希算法已切换: {old_hash_alg} -> {self.hash_algorithm}")
+            # print(f"  [调试] ServerHello 添加到 transcript:")
+            # print(f"    - 长度: {len(server_hello)} bytes")
+            # print(f"    - 前16字节: {server_hello[:16].hex()}")
+            # print(f"    - 类型: {server_hello[0]:02x} (应该是 0x02)")
+            pass
         
         # 提取服务器公钥
         if sh_data.get('key_share'):
@@ -512,11 +554,13 @@ class TLS13Client:
             if self.selected_group not in self.client_key_shares:
                 raise ValueError(f"未找到客户端对组 {self.selected_group} 的密钥共享")
         
-        print(f"[OK] ServerHello 已接收 ({len(server_hello)} bytes)")
-        print(f"  - Server Random: {self.server_random.hex()[:32]}...")
-        print(f"  - Cipher Suite: 0x{self.cipher_suite:04x}")
-        print(f"  - Selected Group: {self.selected_group}")
-        print(f"  - Server Public Key: {self.server_public_key.hex()[:32] if self.server_public_key else 'N/A'}...")
+        self._log(f"[OK] ServerHello 已接收 ({len(server_hello)} bytes)")
+        self._log(f"  - Server Random: {self.server_random.hex()[:32]}...",
+                  file_message=f"  - Server Random: {self.server_random.hex()}")
+        self._log(f"  - Cipher Suite: 0x{self.cipher_suite:04x}")
+        self._log(f"  - Selected Group: {self.selected_group}")
+        self._log(f"  - Server Public Key: {self.server_public_key.hex()[:32] if self.server_public_key else 'N/A'}...",
+                  file_message=f"  - Server Public Key: {self.server_public_key.hex() if self.server_public_key else 'N/A'}")
         
         return sh_data
     
@@ -534,13 +578,13 @@ class TLS13Client:
         client_public = client_share['public']
         server_public = self.server_public_key
         
-        print(f"  [调试] X25519 密钥交换:")
-        print(f"    - Client Private Key 长度: {len(client_private)} bytes")
-        print(f"    - Client Public Key 长度: {len(client_public)} bytes")
-        print(f"    - Server Public Key 长度: {len(server_public)} bytes")
-        print(f"    - Client Private Key: {client_private.hex()[:32]}...")
-        print(f"    - Client Public Key: {client_public.hex()[:32]}...")
-        print(f"    - Server Public Key: {server_public.hex()[:32]}...")
+        # print(f"  [调试] X25519 密钥交换:")
+        # print(f"    - Client Private Key 长度: {len(client_private)} bytes")
+        # print(f"    - Client Public Key 长度: {len(client_public)} bytes")
+        # print(f"    - Server Public Key 长度: {len(server_public)} bytes")
+        # print(f"    - Client Private Key: {client_private.hex()[:32]}...")
+        # print(f"    - Client Public Key: {client_public.hex()[:32]}...")
+        # print(f"    - Server Public Key: {server_public.hex()[:32]}...")
         
         shared_secret = compute_shared_secret(
             self.selected_group,
@@ -548,9 +592,10 @@ class TLS13Client:
             server_public
         )
         
-        print(f"[OK] 共享密钥已计算: {shared_secret.hex()[:32]}...")
-        print(f"  [调试] Shared Secret 长度: {len(shared_secret)} bytes")
-        print(f"  [调试] Shared Secret (完整): {shared_secret.hex()}")
+        self._log(f"[OK] 共享密钥已计算: {shared_secret.hex()[:32]}...",
+                  file_message=f"[OK] 共享密钥已计算: {shared_secret.hex()}")
+        # print(f"  [调试] Shared Secret 长度: {len(shared_secret)} bytes")
+        # print(f"  [调试] Shared Secret (完整): {shared_secret.hex()}")
         return shared_secret
     
     def derive_handshake_keys(self) -> None:
@@ -581,28 +626,28 @@ class TLS13Client:
         transcript_hash = self.transcript.get_hash()
         
         # [关键修复] 精确验证 transcript hash
-        print(f"  [调试] 详细 Transcript 验证:")
-        print(f"    - ClientHello 长度: {len(self.transcript.messages) - len(server_hello)} bytes")
-        print(f"    - ServerHello 长度: {len(server_hello)} bytes")
-        print(f"    - 完整 transcript 长度: {len(full_transcript)} bytes")
-        print(f"    - Transcript (前64字节): {full_transcript[:64].hex()}")
-        print(f"    - Transcript (后64字节): {full_transcript[-64:].hex()}")
-        print(f"    - 计算的 Transcript Hash ({self.transcript.hash_algorithm}): {transcript_hash.hex()}")
+        # print(f"  [调试] 详细 Transcript 验证:")
+        # print(f"    - ClientHello 长度: {len(self.transcript.messages) - len(server_hello)} bytes")
+        # print(f"    - ServerHello 长度: {len(server_hello)} bytes")
+        # print(f"    - 完整 transcript 长度: {len(full_transcript)} bytes")
+        # print(f"    - Transcript (前64字节): {full_transcript[:64].hex()}")
+        # print(f"    - Transcript (后64字节): {full_transcript[-64:].hex()}")
+        # print(f"    - 计算的 Transcript Hash ({self.transcript.hash_algorithm}): {transcript_hash.hex()}")
         
         # 验证 transcript 内容：ClientHello 应该以 0x01 开头，ServerHello 应该以 0x02 开头
-        if len(full_transcript) >= 1:
-            print(f"    - ClientHello 类型: {full_transcript[0]:02x} (应该是 0x01)")
-        if len(full_transcript) >= len(server_hello) + 1:
-            sh_start = len(full_transcript) - len(server_hello)
-            print(f"    - ServerHello 在 transcript 中的位置: {sh_start}")
-            print(f"    - ServerHello 类型: {full_transcript[sh_start]:02x} (应该是 0x02)")
+        # if len(full_transcript) >= 1:
+        #     print(f"    - ClientHello 类型: {full_transcript[0]:02x} (应该是 0x01)")
+        # if len(full_transcript) >= len(server_hello) + 1:
+        #     sh_start = len(full_transcript) - len(server_hello)
+        #     print(f"    - ServerHello 在 transcript 中的位置: {sh_start}")
+        #     print(f"    - ServerHello 类型: {full_transcript[sh_start]:02x} (应该是 0x02)")
         
         # 验证 transcript hash 计算方式：使用一次性计算 vs 增量更新
-        import hashlib
-        direct_hash = hashlib.sha384(full_transcript).digest() if self.hash_algorithm == 'sha384' else hashlib.sha256(full_transcript).digest()
-        print(f"    - 直接计算 Transcript Hash: {direct_hash.hex()}")
-        print(f"    - 增量更新 Transcript Hash: {transcript_hash.hex()}")
-        print(f"    - 两种方法是否匹配: {direct_hash == transcript_hash}")
+        # import hashlib
+        # direct_hash = hashlib.sha384(full_transcript).digest() if self.hash_algorithm == 'sha384' else hashlib.sha256(full_transcript).digest()
+        # print(f"    - 直接计算 Transcript Hash: {direct_hash.hex()}")
+        # print(f"    - 增量更新 Transcript Hash: {transcript_hash.hex()}")
+        # print(f"    - 两种方法是否匹配: {direct_hash == transcript_hash}")
         
         # 使用正确的 transcript hash 计算 handshake keys
         # 关键：transcript hash 必须只包含 ClientHello 和 ServerHello
@@ -614,8 +659,10 @@ class TLS13Client:
             self.handshake_secret, transcript_hash, is_client=False, hash_algorithm=self.hash_algorithm
         )
         
-        print(f"    - Client Handshake Traffic Secret: {client_handshake_traffic_secret.hex()}")
-        print(f"    - Server Handshake Traffic Secret: {server_handshake_traffic_secret.hex()}")
+        self._log(f"    - Client Handshake Traffic Secret: {client_handshake_traffic_secret.hex()[:32]}...",
+                  file_message=f"    - Client Handshake Traffic Secret: {client_handshake_traffic_secret.hex()}")
+        self._log(f"    - Server Handshake Traffic Secret: {server_handshake_traffic_secret.hex()[:32]}...",
+                  file_message=f"    - Server Handshake Traffic Secret: {server_handshake_traffic_secret.hex()}")
         
         # 保存 transcript hash 用于后续验证
         self._handshake_transcript_hash = transcript_hash
@@ -635,12 +682,13 @@ class TLS13Client:
         self.client_handshake_traffic_secret = client_handshake_traffic_secret
         self.server_handshake_traffic_secret = server_handshake_traffic_secret
         
-        print(f"[OK] 握手密钥已派生")
-        print(f"  - Client Handshake Key: {self.client_handshake_key.hex()[:32]}...")
-        print(f"  - Server Handshake Key: {self.server_handshake_key.hex()[:32]}...")
-        print(f"  - Server Handshake IV: {self.server_handshake_iv.hex()}")
-        print(f"  - Client Handshake Traffic Secret: {self.client_handshake_traffic_secret.hex()}")
-        print(f"  - Server Handshake Traffic Secret: {self.server_handshake_traffic_secret.hex()}")
+        self._log(f"[OK] 握手密钥已派生")
+        self._log(f"  - Client Handshake Key: {self.client_handshake_key.hex()[:32]}...",
+                  file_message=f"  - Client Handshake Key: {self.client_handshake_key.hex()}")
+        self._log(f"  - Server Handshake Key: {self.server_handshake_key.hex()[:32]}...",
+                  file_message=f"  - Server Handshake Key: {self.server_handshake_key.hex()}")
+        self._log(f"  - Server Handshake IV: {self.server_handshake_iv.hex()}",
+                  file_message=f"  - Server Handshake IV: {self.server_handshake_iv.hex()}")
         
         # 导出密钥日志文件（用于 Wireshark 验证）
         self._export_key_log()
@@ -751,12 +799,16 @@ class TLS13Client:
             raise ValueError("解密得到空的 TLSInnerPlaintext")
 
         # TLSInnerPlaintext = content + content_type + padding
-        inner_type = plaintext[-1]
-        data = plaintext[:-1]
-
-        # 去除 padding（全为 0x00）
-        while data and data[-1] == 0x00:
-            data = data[:-1]
+        # 扫描末尾的 padding（全为 0x00），直到找到非零字节（Content Type）
+        i = len(plaintext) - 1
+        while i >= 0 and plaintext[i] == 0:
+            i -= 1
+            
+        if i < 0:
+            raise ValueError("解密失败: 全是零填充，未找到 Content Type")
+            
+        inner_type = plaintext[i]
+        data = plaintext[:i]
 
         return inner_type, data
 
@@ -807,6 +859,7 @@ class TLS13Client:
         
         # 读取 certificate_list 长度 (3 bytes)
         if len(body) < offset + 3:
+            self._log(f"  [WARN] 证书消息太短，无法读取列表长度")
             return
         cert_list_len = int.from_bytes(body[offset:offset+3], 'big')
         offset += 3
@@ -816,28 +869,23 @@ class TLS13Client:
         self.server_certificates = []
         self.server_certificate_chain = []
         
-        while offset < cert_list_end and offset + 3 <= cert_list_end:
-            # 读取证书条目长度 (3 bytes)
-            cert_entry_len = int.from_bytes(body[offset:offset+3], 'big')
+        while offset < cert_list_end:
+            # 1. 读取 cert_data 长度 (3 bytes)
+            if offset + 3 > cert_list_end:
+                self._log(f"  [WARN] 剩余数据不足以读取 cert_data 长度")
+                break
+                
+            cert_data_len = int.from_bytes(body[offset:offset+3], 'big')
             offset += 3
             
-            if offset + cert_entry_len > cert_list_end:
+            # 2. 读取 cert_data
+            if offset + cert_data_len > cert_list_end:
+                self._log(f"  [WARN] cert_data 长度超出范围")
                 break
+                
+            cert_der = body[offset:offset + cert_data_len]
+            offset += cert_data_len
             
-            cert_entry_end = offset + cert_entry_len
-            cert_entry_data = body[offset:cert_entry_end]
-            
-            # 读取证书数据长度 (3 bytes)
-            if len(cert_entry_data) < 3:
-                break
-            cert_data_len = int.from_bytes(cert_entry_data[0:3], 'big')
-            cert_data_offset = 3
-            
-            if cert_data_offset + cert_data_len > len(cert_entry_data):
-                break
-            
-            # 提取 DER 格式的证书
-            cert_der = cert_entry_data[cert_data_offset:cert_data_offset + cert_data_len]
             self.server_certificates.append(cert_der)
             
             # 解析证书
@@ -845,19 +893,27 @@ class TLS13Client:
                 cert = x509.load_der_x509_certificate(cert_der, default_backend())
                 self.server_certificate_chain.append(cert)
             except Exception as e:
-                print(f"  [WARN] 解析证书失败: {e}")
+                self._log(f"  [WARN] 解析证书失败: {e}")
             
-            # 跳过扩展 (2 bytes length + extension_data)
-            ext_offset = cert_data_offset + cert_data_len
-            if ext_offset + 2 <= len(cert_entry_data):
-                ext_len = int.from_bytes(cert_entry_data[ext_offset:ext_offset+2], 'big')
-                ext_offset += 2 + ext_len
+            # 3. 读取 extensions 长度 (2 bytes)
+            if offset + 2 > cert_list_end:
+                self._log(f"  [WARN] 剩余数据不足以读取 extensions 长度")
+                break
+                
+            extensions_len = int.from_bytes(body[offset:offset+2], 'big')
+            offset += 2
             
-            offset = cert_entry_end
+            # 4. 读取 extensions
+            if offset + extensions_len > cert_list_end:
+                self._log(f"  [WARN] extensions 长度超出范围")
+                break
+                
+            # extensions = body[offset:offset + extensions_len]
+            offset += extensions_len
         
         # 打印证书信息
         if self.server_certificate_chain:
-            print(f"  📜 证书链包含 {len(self.server_certificate_chain)} 个证书:")
+            self._log(f"  📜 证书链包含 {len(self.server_certificate_chain)} 个证书:")
             for i, cert in enumerate(self.server_certificate_chain, 1):
                 try:
                     subject = cert.subject.rfc4514_string()
@@ -866,29 +922,29 @@ class TLS13Client:
                     not_before = cert.not_valid_before
                     not_after = cert.not_valid_after
                     
-                    print(f"    证书 {i}:")
-                    print(f"      - 主题 (Subject): {subject}")
-                    print(f"      - 颁发者 (Issuer): {issuer}")
-                    print(f"      - 序列号 (Serial): {serial}")
-                    print(f"      - 有效期: {not_before} 至 {not_after}")
+                    self._log(f"    证书 {i}:")
+                    self._log(f"      - 主题 (Subject): {subject}")
+                    self._log(f"      - 颁发者 (Issuer): {issuer}")
+                    self._log(f"      - 序列号 (Serial): {serial}")
+                    self._log(f"      - 有效期: {not_before} 至 {not_after}")
                     
                     # 提取公钥信息
                     public_key = cert.public_key()
-                    if isinstance(public_key, x509.rsa.RSAPublicKey):
+                    if isinstance(public_key, rsa.RSAPublicKey):
                         public_numbers = public_key.public_numbers()
-                        print(f"      - 公钥类型: RSA")
-                        print(f"      - RSA 模数 (n): {public_numbers.n}")
-                        print(f"      - RSA 指数 (e): {public_numbers.e}")
-                    elif isinstance(public_key, x509.ec.EllipticCurvePublicKey):
+                        self._log(f"      - 公钥类型: RSA")
+                        self._log(f"      - RSA 模数 (n): {public_numbers.n}")
+                        self._log(f"      - RSA 指数 (e): {public_numbers.e}")
+                    elif isinstance(public_key, ec.EllipticCurvePublicKey):
                         public_numbers = public_key.public_numbers()
-                        print(f"      - 公钥类型: ECDSA")
-                        print(f"      - 曲线: {public_key.curve.name}")
-                        print(f"      - 公钥点 (x): {public_numbers.x}")
-                        print(f"      - 公钥点 (y): {public_numbers.y}")
+                        self._log(f"      - 公钥类型: ECDSA")
+                        self._log(f"      - 曲线: {public_key.curve.name}")
+                        self._log(f"      - 公钥点 (x): {public_numbers.x}")
+                        self._log(f"      - 公钥点 (y): {public_numbers.y}")
                     
-                    print()
+                    self._log("")
                 except Exception as e:
-                    print(f"      [WARN] 解析证书 {i} 信息失败: {e}")
+                    self._log(f"      [WARN] 解析证书 {i} 信息失败: {e}")
 
     # ------------------------------------------------------------------
     # 加密握手/应用数据收发
@@ -917,7 +973,7 @@ class TLS13Client:
                 content_type, version, ciphertext, record_header = self.recv_record()
                 record_count += 1
 
-                print(f"  [调试] 接收 Record #{record_count}: content_type={content_type:02x}, length={len(ciphertext)} bytes")
+                # print(f"  [调试] 接收 Record #{record_count}: content_type={content_type:02x}, length={len(ciphertext)} bytes")
 
                 if content_type == CONTENT_TYPE_ALERT:
                     self._handle_alert(ciphertext)
@@ -925,9 +981,9 @@ class TLS13Client:
 
                 if content_type == CONTENT_TYPE_CHANGE_CIPHER_SPEC:
                     # TLS 1.3 允许发送兼容性的 ChangeCipherSpec，占位单字节 0x01
-                    print(f"  [调试] 跳过 ChangeCipherSpec record")
+                    # print(f"  [调试] 跳过 ChangeCipherSpec record")
                     # ChangeCipherSpec 不递增序列号，Application Data 从 0 开始
-                    print(f"  [调试] ChangeCipherSpec 收到，序列号保持为 {self.server_handshake_seq}")
+                    # print(f"  [调试] ChangeCipherSpec 收到，序列号保持为 {self.server_handshake_seq}")
                     continue
 
                 if content_type != CONTENT_TYPE_APPLICATION_DATA:
@@ -939,9 +995,10 @@ class TLS13Client:
                 # 关键调试：检查 ciphertext 长度
                 # 23 字节太短了（16 字节 tag + 7 字节数据），可能只是部分消息
                 if len(ciphertext) < 32:
-                    print(f"  [警告] Ciphertext 长度异常短: {len(ciphertext)} bytes")
-                    print(f"    - 这可能是服务器发送的第一个 Record 的一部分")
-                    print(f"    - 继续读取更多 Record...")
+                    # print(f"  [警告] Ciphertext 长度异常短: {len(ciphertext)} bytes")
+                    # print(f"    - 这可能是服务器发送的第一个 Record 的一部分")
+                    # print(f"    - 继续读取更多 Record...")
+                    pass
                 
                 # 尝试解密
                 # 关键：在解密前，确保使用正确的密钥和 IV
@@ -951,37 +1008,38 @@ class TLS13Client:
                     nonce = self._build_nonce(self.server_handshake_iv, self.server_handshake_seq)
                     current_transcript_hash = self.transcript.get_hash()
                     
-                    print(f"  [调试] 解密前检查:")
-                    print(f"    - Sequence: {self.server_handshake_seq}")
-                    print(f"    - IV: {self.server_handshake_iv.hex()}")
-                    print(f"    - Nonce: {nonce.hex()}")
-                    print(f"    - Key: {self.server_handshake_key.hex()}")
-                    print(f"    - Key 长度: {len(self.server_handshake_key)} bytes")
-                    print(f"    - Header/AAD: {header.hex()}")
-                    print(f"    - Ciphertext 长度: {len(ciphertext)} bytes")
-                    print(f"    - Ciphertext (完整): {ciphertext.hex()}")
-                    print(f"    - 当前 Transcript Hash: {current_transcript_hash.hex()}")
+                    # print(f"  [调试] 解密前检查:")
+                    # print(f"    - Sequence: {self.server_handshake_seq}")
+                    # print(f"    - IV: {self.server_handshake_iv.hex()}")
+                    # print(f"    - Nonce: {nonce.hex()}")
+                    # print(f"    - Key: {self.server_handshake_key.hex()}")
+                    # print(f"    - Key 长度: {len(self.server_handshake_key)} bytes")
+                    # print(f"    - Header/AAD: {header.hex()}")
+                    # print(f"    - Ciphertext 长度: {len(ciphertext)} bytes")
+                    # print(f"    - Ciphertext (完整): {ciphertext.hex()}")
+                    # print(f"    - 当前 Transcript Hash: {current_transcript_hash.hex()}")
                     if hasattr(self, '_handshake_transcript_hash'):
-                        print(f"    - 握手时 Transcript Hash: {self._handshake_transcript_hash.hex()}")
+                        # print(f"    - 握手时 Transcript Hash: {self._handshake_transcript_hash.hex()}")
                         if current_transcript_hash != self._handshake_transcript_hash:
-                            print(f"    - [警告] Transcript Hash 已改变！这会导致解密失败！")
-                            print(f"    - Transcript 长度: {len(self.transcript.messages)} bytes")
-                            print(f"    - Transcript 前64字节: {self.transcript.messages[:64].hex()}")
-                    print(f"    - Server Handshake Traffic Secret: {self.server_handshake_traffic_secret.hex()}")
+                            self._log(f"    - [警告] Transcript Hash 已改变！这会导致解密失败！")
+                            # print(f"    - Transcript 长度: {len(self.transcript.messages)} bytes")
+                            # print(f"    - Transcript 前64字节: {self.transcript.messages[:64].hex()}")
+                            pass
+                    # print(f"    - Server Handshake Traffic Secret: {self.server_handshake_traffic_secret.hex()}")
                     
                     # 关键调试：打印完整的密钥派生信息
-                    print(f"    - [密钥派生验证]:")
-                    print(f"      - Handshake Secret: {self.handshake_secret.hex()}")
-                    print(f"      - Transcript Hash (用于派生): {self._handshake_transcript_hash.hex()}")
-                    print(f"      - Label: 's hs traffic'")
-                    print(f"      - Context: {self._handshake_transcript_hash.hex()}")
+                    # print(f"    - [密钥派生验证]:")
+                    # print(f"      - Handshake Secret: {self.handshake_secret.hex()}")
+                    # print(f"      - Transcript Hash (用于派生): {self._handshake_transcript_hash.hex()}")
+                    # print(f"      - Label: 's hs traffic'")
+                    # print(f"      - Context: {self._handshake_transcript_hash.hex()}")
                     
                     inner_type, plaintext = self._decrypt_tls_ciphertext(
                         header, ciphertext, self.server_handshake_key, self.server_handshake_iv,
                         'server_handshake_seq'
                     )
                     
-                    print(f"  [调试] 解密成功: inner_type={inner_type:02x}, plaintext={len(plaintext)} bytes")
+                    # print(f"  [调试] 解密成功: inner_type={inner_type:02x}, plaintext={len(plaintext)} bytes")
                     
                     if inner_type == CONTENT_TYPE_HANDSHAKE:
                         # 累积握手消息
@@ -994,54 +1052,54 @@ class TLS13Client:
                             has_finished = any(msg_type == HANDSHAKE_TYPE_FINISHED 
                                              for msg_type, _, _ in messages)
                             if has_finished:
-                                print(f"  [调试] 已收到完整的握手消息（包含 Finished）")
+                                # print(f"  [调试] 已收到完整的握手消息（包含 Finished）")
                                 return messages
                             else:
-                                print(f"  [调试] 已解析 {len(messages)} 个握手消息，继续等待...")
+                                # print(f"  [调试] 已解析 {len(messages)} 个握手消息，继续等待...")
                                 # 继续读取更多 Record
                                 continue
                         except ValueError as parse_err:
                             # 解析失败可能是因为消息不完整，继续读取
-                            print(f"  [调试] 消息可能不完整，继续读取: {parse_err}")
+                            # print(f"  [调试] 消息可能不完整，继续读取: {parse_err}")
                             continue
                     else:
                         # 非握手消息，可能是应用数据（不应该在握手阶段出现）
                         raise ValueError(f"在握手阶段收到非握手消息: inner_type={inner_type:02x}")
                         
                 except Exception as e:
-                    print(f"  [错误] 解密失败: {e}")
-                    print(f"  [调试] 解密参数:")
-                    print(f"    - Content Type: {content_type:02x}")
-                    print(f"    - Version: {version.hex()}")
-                    print(f"    - Ciphertext 长度: {len(ciphertext)} bytes")
-                    print(f"    - Sequence: {self.server_handshake_seq}")
-                    print(f"    - IV: {self.server_handshake_iv.hex()}")
-                    print(f"    - Key: {self.server_handshake_key.hex()}")
-                    print(f"    - Header/AAD: {header.hex()}")
-                    print(f"    - Transcript Hash: {self.transcript.get_hash().hex()}")
+                    self._log(f"  [错误] 解密失败: {e}")
+                    # print(f"  [调试] 解密参数:")
+                    # print(f"    - Content Type: {content_type:02x}")
+                    # print(f"    - Version: {version.hex()}")
+                    # print(f"    - Ciphertext 长度: {len(ciphertext)} bytes")
+                    # print(f"    - Sequence: {self.server_handshake_seq}")
+                    # print(f"    - IV: {self.server_handshake_iv.hex()}")
+                    # print(f"    - Key: {self.server_handshake_key.hex()}")
+                    # print(f"    - Header/AAD: {header.hex()}")
+                    # print(f"    - Transcript Hash: {self.transcript.get_hash().hex()}")
                     
                     # 关键：如果 ciphertext 太短（< 32 字节），可能是服务器发送了多个 Record
                     # 或者第一个 Record 不是完整的握手消息
                     # 尝试继续读取更多 Record，看看是否能获得完整的握手消息
                     if len(ciphertext) < 32:
-                        print(f"  [提示] Ciphertext 太短 ({len(ciphertext)} bytes)，可能是服务器发送了多个 Record")
-                        print(f"  [提示] 继续读取更多 Record...")
+                        # print(f"  [提示] Ciphertext 太短 ({len(ciphertext)} bytes)，可能是服务器发送了多个 Record")
+                        # print(f"  [提示] 继续读取更多 Record...")
                         # 不立即抛出异常，继续循环尝试读取更多 Record
                         continue
                     
                     # 尝试手动验证解密参数
-                    print(f"  [调试] 手动验证解密参数:")
-                    print(f"    - AAD 格式验证:")
-                    print(f"      * ContentType: {header[0]:02x} (应该是 0x17 for Application Data)")
-                    print(f"      * LegacyVersion: {header[1:3].hex()} (应该是 0x0303)")
-                    print(f"      * Length: {struct.unpack('!H', header[3:5])[0]} bytes (应该是 {len(ciphertext)})")
-                    print(f"    - Nonce 构建验证:")
-                    seq_bytes = self.server_handshake_seq.to_bytes(8, 'big')
-                    nonce_manual = self.server_handshake_iv[:4] + bytes(a ^ b for a, b in zip(self.server_handshake_iv[4:], seq_bytes))
-                    print(f"      * Sequence bytes: {seq_bytes.hex()}")
-                    print(f"      * Nonce (手动计算): {nonce_manual.hex()}")
-                    print(f"      * Nonce (方法计算): {self._build_nonce(self.server_handshake_iv, self.server_handshake_seq).hex()}")
-                    print(f"      * 匹配: {nonce_manual.hex() == self._build_nonce(self.server_handshake_iv, self.server_handshake_seq).hex()}")
+                    # print(f"  [调试] 手动验证解密参数:")
+                    # print(f"    - AAD 格式验证:")
+                    # print(f"      * ContentType: {header[0]:02x} (应该是 0x17 for Application Data)")
+                    # print(f"      * LegacyVersion: {header[1:3].hex()} (应该是 0x0303)")
+                    # print(f"      * Length: {struct.unpack('!H', header[3:5])[0]} bytes (应该是 {len(ciphertext)})")
+                    # print(f"    - Nonce 构建验证:")
+                    # seq_bytes = self.server_handshake_seq.to_bytes(8, 'big')
+                    # nonce_manual = self.server_handshake_iv[:4] + bytes(a ^ b for a, b in zip(self.server_handshake_iv[4:], seq_bytes))
+                    # print(f"      * Sequence bytes: {seq_bytes.hex()}")
+                    # print(f"      * Nonce (手动计算): {nonce_manual.hex()}")
+                    # print(f"      * Nonce (方法计算): {self._build_nonce(self.server_handshake_iv, self.server_handshake_seq).hex()}")
+                    # print(f"      * 匹配: {nonce_manual.hex() == self._build_nonce(self.server_handshake_iv, self.server_handshake_seq).hex()}")
                     
                     # 将详细信息写入文件
                     try:
@@ -1060,18 +1118,18 @@ class TLS13Client:
                             f.write(f"Sequence: {self.server_handshake_seq}\n")
                             f.write(f"Header/AAD: {header.hex()}\n")
                             f.write(f"Ciphertext 长度: {len(ciphertext)} bytes\n")
-                        print(f"  [提示] 详细调试信息已保存到 tls13_debug.log")
+                        self._log(f"  [提示] 详细调试信息已保存到 tls13_debug.log")
                     except Exception as log_error:
-                        print(f"  [警告] 无法写入调试日志: {log_error}")
+                        self._log(f"  [警告] 无法写入调试日志: {log_error}")
                     
                     # 如果已经尝试了多个 Record 仍然失败，才抛出异常
                     if record_count >= 3:
                         raise ValueError(f"解密失败，已尝试 {record_count} 个 Record: {e}")
                     else:
-                        print(f"  [提示] 继续尝试读取更多 Record...")
+                        # print(f"  [提示] 继续尝试读取更多 Record...")
                         # Increment sequence even on failure to try next sequence number
                         self.server_handshake_seq += 1
-                        print(f"  [调试] 递增序列号至 {self.server_handshake_seq}")
+                        # print(f"  [调试] 递增序列号至 {self.server_handshake_seq}")
                         continue
                     
             except socket.timeout:
@@ -1079,7 +1137,7 @@ class TLS13Client:
                     # 如果已经收到一些数据，尝试解析
                     try:
                         messages = self._parse_handshake_messages(all_plaintext)
-                        print(f"  [调试] 超时，但已收到 {len(messages)} 个握手消息")
+                        # print(f"  [调试] 超时，但已收到 {len(messages)} 个握手消息")
                         return messages
                     except ValueError:
                         pass
@@ -1089,7 +1147,7 @@ class TLS13Client:
                     # 如果已经收到一些数据，尝试解析
                     try:
                         messages = self._parse_handshake_messages(all_plaintext)
-                        print(f"  [调试] 连接错误，但已收到 {len(messages)} 个握手消息")
+                        # print(f"  [调试] 连接错误，但已收到 {len(messages)} 个握手消息")
                         return messages
                     except ValueError:
                         pass
@@ -1099,7 +1157,7 @@ class TLS13Client:
         if all_plaintext:
             try:
                 messages = self._parse_handshake_messages(all_plaintext)
-                print(f"  [警告] 达到最大 Record 数，但已收到 {len(messages)} 个握手消息")
+                # print(f"  [警告] 达到最大 Record 数，但已收到 {len(messages)} 个握手消息")
                 return messages
             except ValueError:
                 pass
@@ -1135,25 +1193,64 @@ class TLS13Client:
         self.sock.sendall(record)
 
     def recv_encrypted_application_data(self) -> bytes:
-        content_type, version, ciphertext, record_header = self.recv_record()
+        """
+        接收应用数据（解密）
+        
+        注意：握手完成后，服务器可能会发送 NewSessionTicket 等握手消息（Type 22），
+        这些消息被加密在 Application Data (Type 23) 记录中。
+        我们需要处理这些消息，直到收到真正的应用数据。
+        """
+        while True:
+            content_type, version, ciphertext, record_header = self.recv_record()
 
-        if content_type != CONTENT_TYPE_APPLICATION_DATA:
-            raise ValueError(f"期望 Application Data，收到内容类型: {content_type}")
+            if content_type != CONTENT_TYPE_APPLICATION_DATA:
+                # 如果收到 Alert，处理它
+                if content_type == CONTENT_TYPE_ALERT:
+                    self._handle_alert(ciphertext)
+                
+                # 如果收到 ChangeCipherSpec，忽略它
+                if content_type == CONTENT_TYPE_CHANGE_CIPHER_SPEC:
+                    continue
+                    
+                raise ValueError(f"期望 Application Data，收到内容类型: {content_type}")
 
-        if not self.server_application_key or not self.server_application_iv:
-            raise RuntimeError("应用密钥未派生")
+            if not self.server_application_key or not self.server_application_iv:
+                raise RuntimeError("应用密钥未派生")
 
-        # 使用服务器发送的原始 record header 作为 AAD
-        header = record_header
-        inner_type, plaintext = self._decrypt_tls_ciphertext(
-            header, ciphertext, self.server_application_key, self.server_application_iv,
-            'server_application_seq'
-        )
+            # 使用服务器发送的原始 record header 作为 AAD
+            header = record_header
+            inner_type, plaintext = self._decrypt_tls_ciphertext(
+                header, ciphertext, self.server_application_key, self.server_application_iv,
+                'server_application_seq'
+            )
 
-        if inner_type != CONTENT_TYPE_APPLICATION_DATA:
-            raise ValueError(f"期望应用数据，实际类型: {inner_type}")
+            if inner_type == CONTENT_TYPE_HANDSHAKE:
+                # 这是一个握手消息（如 NewSessionTicket），我们暂时忽略它
+                # 但需要解析它以确保它是完整的
+                # print(f"  [调试] 收到握手消息 (Type {inner_type})，忽略并继续等待应用数据...")
+                continue
+            
+            if inner_type == CONTENT_TYPE_ALERT:
+                # 处理加密的 Alert
+                if len(plaintext) >= 2:
+                    level = plaintext[0]
+                    description = plaintext[1]
+                    if level == 1 and description == 0: # warning, close_notify
+                        # print(f"  [调试] 收到 CloseNotify，关闭连接")
+                        return b''
+                    else:
+                        # 其他 Alert
+                        level_str = {1: "warning", 2: "fatal"}.get(level, f"unknown({level})")
+                        desc_str = self.ALERT_DESCRIPTIONS.get(description, f"unknown({description})")
+                        self._log(f"  [警告] 收到加密 Alert: {level_str}, {desc_str}")
+                        if level == 2:
+                            raise TLSAlert(level_str, desc_str, plaintext)
+                return b''
+            
+            if inner_type != CONTENT_TYPE_APPLICATION_DATA:
+                raise ValueError(f"期望应用数据，实际类型: {inner_type}")
 
-        return plaintext
+            return plaintext
     
     def send_finished(self) -> None:
         """发送 Client Finished 消息"""
@@ -1175,14 +1272,18 @@ class TLS13Client:
         handshake_msg += to_bytes_uint24(len(finished_data))
         handshake_msg += finished_data
 
+        # 导出 Client Finished 到文件
+        self._dump_hex_file("Tls13Client_ClientFinished.hex", handshake_msg)
+
         # 加密并发送
         self.send_encrypted_handshake_message(handshake_msg)
 
         # 发送后将消息加入 Transcript
         self.transcript.add_message(handshake_msg)
 
-        print(f"[OK] Client Finished 已发送")
-        print(f"  - Finished MAC: {finished_mac.hex()[:32]}...")
+        self._log(f"[OK] Client Finished 已发送")
+        self._log(f"  - Finished MAC: {finished_mac.hex()[:32]}...",
+                  file_message=f"  - Finished MAC: {finished_mac.hex()}")
     
     def verify_server_finished(self, finished_data: bytes) -> bool:
         """
@@ -1207,18 +1308,29 @@ class TLS13Client:
         
         # 验证
         if hmac.compare_digest(finished_data, expected_mac):
-            print(f"[OK] Server Finished 验证成功")
+            self._log(f"[OK] Server Finished 验证成功")
             return True
         else:
-            print(f"[FAIL] Server Finished 验证失败")
-            print(f"  期望: {expected_mac.hex()[:32]}...")
-            print(f"  实际: {finished_data.hex()[:32]}...")
+            self._log(f"[FAIL] Server Finished 验证失败")
+            self._log(f"  期望: {expected_mac.hex()[:32]}...",
+                      file_message=f"  期望: {expected_mac.hex()}")
+            self._log(f"  实际: {finished_data.hex()[:32]}...",
+                      file_message=f"  实际: {finished_data.hex()}")
             return False
     
-    def derive_application_keys(self) -> None:
-        """派生应用阶段的密钥"""
-        # 计算 Transcript Hash（握手完成）
-        transcript_hash = self.transcript.get_hash()
+    def derive_application_keys(self, transcript_hash: Optional[bytes] = None) -> None:
+        """
+        派生应用阶段的密钥
+        
+        Args:
+            transcript_hash: 用于派生密钥的 Transcript Hash (ClientHello...ServerFinished)
+                           如果为 None，则使用当前 transcript 的 hash (可能包含 ClientFinished)
+        """
+        # 如果未提供 transcript_hash，则计算当前的 hash
+        # 注意：根据 RFC 8446，应用密钥派生应该使用 ClientHello...ServerFinished 的 hash
+        # 不应该包含 ClientFinished
+        if transcript_hash is None:
+            transcript_hash = self.transcript.get_hash()
         
         # 派生 Master Secret
         _, self.master_secret = derive_master_secret(self.handshake_secret, transcript_hash, hash_algorithm=self.hash_algorithm)
@@ -1242,9 +1354,11 @@ class TLS13Client:
             self.server_application_traffic_secret, key_len, iv_len, hash_algorithm=self.hash_algorithm
         )
         
-        print(f"[OK] 应用密钥已派生")
-        print(f"  - Client Application Key: {self.client_application_key.hex()[:32]}...")
-        print(f"  - Server Application Key: {self.server_application_key.hex()[:32]}...")
+        self._log(f"[OK] 应用密钥已派生")
+        self._log(f"  - Client Application Key: {self.client_application_key.hex()[:32]}...",
+                  file_message=f"  - Client Application Key: {self.client_application_key.hex()}")
+        self._log(f"  - Server Application Key: {self.server_application_key.hex()[:32]}...",
+                  file_message=f"  - Server Application Key: {self.server_application_key.hex()}")
     
     def handshake(self) -> None:
         """
@@ -1260,9 +1374,9 @@ class TLS13Client:
         7. 发送 Client Finished
         8. 派生应用密钥
         """
-        print("=" * 60)
-        print("开始 TLS 1.3 握手")
-        print("=" * 60)
+        self._log("=" * 60)
+        self._log("开始 TLS 1.3 握手")
+        self._log("=" * 60)
         
         try:
             # 1. 建立 TCP 连接
@@ -1291,7 +1405,7 @@ class TLS13Client:
             
             # 6. 接收加密的握手消息（EncryptedExtensions, Certificate, CertificateVerify, Server Finished）
             # 参考 OpenSSL：需要持续读取直到收到 Finished 消息
-            print("\n接收加密的握手消息...")
+            self._log("\n接收加密的握手消息...")
             server_finished_received = False
             max_attempts = 5  # 最多尝试 5 次
             attempt = 0
@@ -1304,17 +1418,21 @@ class TLS13Client:
                     for handshake_type, handshake_msg, body in handshake_messages:
                         if handshake_type == HANDSHAKE_TYPE_ENCRYPTED_EXTENSIONS:
                             self.transcript.add_message(handshake_msg)
-                            print(f"[OK] EncryptedExtensions 已接收 ({len(body)} bytes)")
+                            self._dump_hex_file("Tls13Client_EncryptedExtensions.hex", handshake_msg)
+                            self._log(f"[OK] EncryptedExtensions 已接收 ({len(body)} bytes)")
                         elif handshake_type == HANDSHAKE_TYPE_CERTIFICATE:
                             self.transcript.add_message(handshake_msg)
-                            print(f"[OK] Certificate 已接收 ({len(body)} bytes)")
+                            self._dump_hex_file("Tls13Client_Certificate.hex", handshake_msg)
+                            self._log(f"[OK] Certificate 已接收 ({len(body)} bytes)")
                             # 解析证书信息
                             self._parse_certificate_message(body)
                         elif handshake_type == HANDSHAKE_TYPE_CERTIFICATE_VERIFY:
                             self.transcript.add_message(handshake_msg)
-                            print(f"[OK] CertificateVerify 已接收 ({len(body)} bytes)")
+                            self._dump_hex_file("Tls13Client_CertificateVerify.hex", handshake_msg)
+                            self._log(f"[OK] CertificateVerify 已接收 ({len(body)} bytes)")
                         elif handshake_type == HANDSHAKE_TYPE_FINISHED:
-                            print(f"[OK] Server Finished 已接收 ({len(body)} bytes)")
+                            self._dump_hex_file("Tls13Client_ServerFinished.hex", handshake_msg)
+                            self._log(f"[OK] Server Finished 已接收 ({len(body)} bytes)")
                             if not self.verify_server_finished(body):
                                 raise ValueError("Server Finished 校验失败")
                             # 校验通过后再将消息加入 Transcript
@@ -1323,14 +1441,14 @@ class TLS13Client:
                             break
                         else:
                             self.transcript.add_message(handshake_msg)
-                            print(f"[WARN] 收到未知的握手消息类型: {handshake_type}")
+                            self._log(f"[WARN] 收到未知的握手消息类型: {handshake_type}")
                     
                     if server_finished_received:
                         break
                         
                 except (TimeoutError, ConnectionError) as e:
                     if attempt < max_attempts:
-                        print(f"[WARN] 接收握手消息失败（尝试 {attempt}/{max_attempts}）: {e}")
+                        self._log(f"[WARN] 接收握手消息失败（尝试 {attempt}/{max_attempts}）: {e}")
                         time.sleep(0.5)  # 短暂等待后重试
                         continue
                     else:
@@ -1339,20 +1457,26 @@ class TLS13Client:
             if not server_finished_received:
                 raise RuntimeError("未收到 Server Finished 消息")
             
+            # 关键：在发送 Client Finished 之前，保存当前的 Transcript Hash
+            # 因为应用密钥派生需要 ClientHello...ServerFinished 的 Hash
+            # 而 send_finished 会将 Client Finished 加入 Transcript
+            transcript_hash_up_to_server_finished = self.transcript.get_hash()
+            
             # 7. 发送 Client Finished
             self.send_finished()
             
             # 8. 派生应用密钥
-            self.derive_application_keys()
+            # 使用之前保存的 Hash (ClientHello...ServerFinished)
+            self.derive_application_keys(transcript_hash_up_to_server_finished)
             
-            print("\n" + "=" * 60)
-            print("[OK] TLS 1.3 握手完成")
-            print("=" * 60)
+            self._log("\n" + "=" * 60)
+            self._log("[OK] TLS 1.3 握手完成")
+            self._log("=" * 60)
             
         except Exception as e:
-            print("\n" + "=" * 60)
-            print(f"[FAIL] TLS 1.3 握手失败: {e}")
-            print("=" * 60)
+            self._log("\n" + "=" * 60)
+            self._log(f"[FAIL] TLS 1.3 握手失败: {e}")
+            self._log("=" * 60)
             import traceback
             traceback.print_exc()
             raise
@@ -1380,7 +1504,7 @@ class TLS13Client:
         if self.sock:
             self.sock.close()
             self.sock = None
-            print("[OK] 连接已关闭")
+            self._log("[OK] 连接已关闭")
 
     # ------------------------------------------------------------------
     # Alert 处理
