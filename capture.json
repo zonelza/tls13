@@ -1,0 +1,1732 @@
+[
+  {
+    "_index": "packets-2025-11-07",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.section_number": "1",
+          "frame.interface_id": "0",
+          "frame.interface_id_tree": {
+            "frame.interface_name": "\\Device\\NPF_{23648A5D-B0D0-436C-BC8F-DDE5C6B39479}",
+            "frame.interface_description": "WLAN"
+          },
+          "frame.encap_type": "1",
+          "frame.time": "Nov  7, 2025 14:18:52.247004000 中国标准时间",
+          "frame.offset_shift": "0.000000000",
+          "frame.time_epoch": "1762496332.247004000",
+          "frame.time_delta": "0.000000000",
+          "frame.time_delta_displayed": "0.000000000",
+          "frame.time_relative": "0.046593000",
+          "frame.number": "5",
+          "frame.len": "480",
+          "frame.cap_len": "480",
+          "frame.marked": "0",
+          "frame.ignored": "0",
+          "frame.protocols": "eth:ethertype:ip:tcp:tls",
+          "frame.coloring_rule.name": "TCP",
+          "frame.coloring_rule.string": "tcp"
+        },
+        "eth": {
+          "eth.dst": "c6:f0:99:9d:38:5c",
+          "eth.dst_tree": {
+            "eth.dst_resolved": "c6:f0:99:9d:38:5c",
+            "eth.dst.oui": "13037721",
+            "eth.addr": "c6:f0:99:9d:38:5c",
+            "eth.addr_resolved": "c6:f0:99:9d:38:5c",
+            "eth.addr.oui": "13037721",
+            "eth.dst.lg": "1",
+            "eth.lg": "1",
+            "eth.dst.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.src": "40:1a:58:78:1e:80",
+          "eth.src_tree": {
+            "eth.src_resolved": "WistronN_78:1e:80",
+            "eth.src.oui": "4201048",
+            "eth.src.oui_resolved": "Wistron Neweb Corporation",
+            "eth.addr": "40:1a:58:78:1e:80",
+            "eth.addr_resolved": "WistronN_78:1e:80",
+            "eth.addr.oui": "4201048",
+            "eth.addr.oui_resolved": "Wistron Neweb Corporation",
+            "eth.src.lg": "0",
+            "eth.lg": "0",
+            "eth.src.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.type": "0x0800"
+        },
+        "ip": {
+          "ip.version": "4",
+          "ip.hdr_len": "20",
+          "ip.dsfield": "0x00",
+          "ip.dsfield_tree": {
+            "ip.dsfield.dscp": "0",
+            "ip.dsfield.ecn": "0"
+          },
+          "ip.len": "466",
+          "ip.id": "0xfe03",
+          "ip.flags": "0x02",
+          "ip.flags_tree": {
+            "ip.flags.rb": "0",
+            "ip.flags.df": "1",
+            "ip.flags.mf": "0"
+          },
+          "ip.frag_offset": "0",
+          "ip.ttl": "64",
+          "ip.proto": "6",
+          "ip.checksum": "0x3bd6",
+          "ip.checksum.status": "2",
+          "ip.src": "192.168.43.111",
+          "ip.addr": "192.168.43.111",
+          "ip.src_host": "192.168.43.111",
+          "ip.host": "192.168.43.111",
+          "ip.dst": "121.43.154.9",
+          "ip.addr": "121.43.154.9",
+          "ip.dst_host": "121.43.154.9",
+          "ip.host": "121.43.154.9"
+        },
+        "tcp": {
+          "tcp.srcport": "59186",
+          "tcp.dstport": "443",
+          "tcp.port": "59186",
+          "tcp.port": "443",
+          "tcp.stream": "0",
+          "tcp.completeness": "31",
+          "tcp.len": "426",
+          "tcp.seq": "1361",
+          "tcp.seq_raw": "1338624905",
+          "tcp.nxtseq": "1787",
+          "tcp.ack": "1",
+          "tcp.ack_raw": "3212684703",
+          "tcp.hdr_len": "20",
+          "tcp.flags": "0x0018",
+          "tcp.flags_tree": {
+            "tcp.flags.res": "0",
+            "tcp.flags.ae": "0",
+            "tcp.flags.cwr": "0",
+            "tcp.flags.ece": "0",
+            "tcp.flags.urg": "0",
+            "tcp.flags.ack": "1",
+            "tcp.flags.push": "1",
+            "tcp.flags.reset": "0",
+            "tcp.flags.syn": "0",
+            "tcp.flags.fin": "0",
+            "tcp.flags.str": "·······AP···"
+          },
+          "tcp.window_size_value": "260",
+          "tcp.window_size": "66560",
+          "tcp.window_size_scalefactor": "256",
+          "tcp.checksum": "0x3d96",
+          "tcp.checksum.status": "2",
+          "tcp.urgent_pointer": "0",
+          "Timestamps": {
+            "tcp.time_relative": "0.046593000",
+            "tcp.time_delta": "0.000000000"
+          },
+          "tcp.analysis": {
+            "tcp.analysis.initial_rtt": "0.046163000",
+            "tcp.analysis.bytes_in_flight": "1786",
+            "tcp.analysis.push_bytes_sent": "1786"
+          },
+          "tcp.payload": "cc:4d:91:a8:15:ec:1b:34:6c:72:29:41:25:68:4e:d2:ec:47:47:0e:84:71:f4:c4:88:8a:3f:d4:e3:36:e5:13:6d:e8:d2:59:58:e7:0f:11:b0:3a:d8:bf:8b:70:4b:4c:c0:dd:21:a9:f0:27:4a:a6:3d:0b:28:86:89:fd:58:46:02:00:1d:00:20:8d:4c:69:34:49:f5:ce:b6:06:04:0d:71:86:ef:e1:46:4c:1e:d0:55:e0:8b:06:cf:5c:b3:ae:b3:ef:c8:b7:7f:00:0b:00:02:01:00:00:17:00:00:00:0d:00:12:00:10:04:03:08:04:04:01:05:03:08:05:05:01:08:06:06:01:00:05:00:05:01:00:00:00:00:00:0a:00:0c:00:0a:fa:fa:11:ec:00:1d:00:17:00:18:00:12:00:00:fe:0d:00:fa:00:00:01:00:01:06:00:20:ad:35:e4:93:db:f9:5c:20:cc:ee:05:38:27:0d:35:e7:1f:aa:83:aa:a8:51:83:24:05:a8:5b:7f:a7:c5:9e:17:00:d0:39:41:f6:3a:2d:51:ff:34:fc:31:3b:39:3f:6f:69:17:51:37:a9:82:68:44:62:34:1e:51:46:a6:02:09:d2:16:ac:b3:3b:77:a7:ec:6c:30:8f:88:46:06:35:cf:15:2f:11:f7:40:0a:89:cc:d8:30:d8:c2:8b:c2:b7:b1:ea:98:b2:1b:81:eb:32:78:ef:b6:dc:bc:1f:cf:cd:51:2a:68:15:dc:4c:ce:48:b8:54:a9:9c:8c:01:71:30:7e:e8:bf:b3:fb:1a:6b:9d:14:d8:ed:2a:28:df:1b:8a:31:c4:b9:e6:b5:f1:47:75:c0:d7:da:74:ae:3e:5e:22:50:a7:b5:e1:0f:d1:2e:c8:a0:1b:17:02:23:b1:5c:a8:2d:5a:bf:1d:7d:0f:65:6d:2d:0f:bb:6d:2e:15:95:2e:56:af:48:00:c6:aa:37:76:40:50:ab:59:4b:94:b1:3b:a1:74:48:72:ef:f8:3b:20:53:ee:3f:71:21:1f:52:2f:40:42:0c:22:fc:63:19:26:6b:c4:78:11:9f:3a:6f:e2:be:53:44:ff:01:00:01:00:0a:0a:00:01:00",
+          "tcp.segment_data": "cc:4d:91:a8:15:ec:1b:34:6c:72:29:41:25:68:4e:d2:ec:47:47:0e:84:71:f4:c4:88:8a:3f:d4:e3:36:e5:13:6d:e8:d2:59:58:e7:0f:11:b0:3a:d8:bf:8b:70:4b:4c:c0:dd:21:a9:f0:27:4a:a6:3d:0b:28:86:89:fd:58:46:02:00:1d:00:20:8d:4c:69:34:49:f5:ce:b6:06:04:0d:71:86:ef:e1:46:4c:1e:d0:55:e0:8b:06:cf:5c:b3:ae:b3:ef:c8:b7:7f:00:0b:00:02:01:00:00:17:00:00:00:0d:00:12:00:10:04:03:08:04:04:01:05:03:08:05:05:01:08:06:06:01:00:05:00:05:01:00:00:00:00:00:0a:00:0c:00:0a:fa:fa:11:ec:00:1d:00:17:00:18:00:12:00:00:fe:0d:00:fa:00:00:01:00:01:06:00:20:ad:35:e4:93:db:f9:5c:20:cc:ee:05:38:27:0d:35:e7:1f:aa:83:aa:a8:51:83:24:05:a8:5b:7f:a7:c5:9e:17:00:d0:39:41:f6:3a:2d:51:ff:34:fc:31:3b:39:3f:6f:69:17:51:37:a9:82:68:44:62:34:1e:51:46:a6:02:09:d2:16:ac:b3:3b:77:a7:ec:6c:30:8f:88:46:06:35:cf:15:2f:11:f7:40:0a:89:cc:d8:30:d8:c2:8b:c2:b7:b1:ea:98:b2:1b:81:eb:32:78:ef:b6:dc:bc:1f:cf:cd:51:2a:68:15:dc:4c:ce:48:b8:54:a9:9c:8c:01:71:30:7e:e8:bf:b3:fb:1a:6b:9d:14:d8:ed:2a:28:df:1b:8a:31:c4:b9:e6:b5:f1:47:75:c0:d7:da:74:ae:3e:5e:22:50:a7:b5:e1:0f:d1:2e:c8:a0:1b:17:02:23:b1:5c:a8:2d:5a:bf:1d:7d:0f:65:6d:2d:0f:bb:6d:2e:15:95:2e:56:af:48:00:c6:aa:37:76:40:50:ab:59:4b:94:b1:3b:a1:74:48:72:ef:f8:3b:20:53:ee:3f:71:21:1f:52:2f:40:42:0c:22:fc:63:19:26:6b:c4:78:11:9f:3a:6f:e2:be:53:44:ff:01:00:01:00:0a:0a:00:01:00"
+        },
+        "tcp.segments": {
+          "tcp.segment": "4",
+          "tcp.segment": "5",
+          "tcp.segment.count": "2",
+          "tcp.reassembled.length": "1786",
+          "tcp.reassembled.data": "16:03:01:06:f5:01:00:06:f1:03:03:43:87:80:72:ba:7b:b1:0e:41:11:7b:85:86:ee:a2:b3:38:10:e9:df:49:5b:67:12:af:c1:4a:a7:79:ae:74:70:20:73:ef:0b:a2:28:00:81:4e:bf:38:03:f5:8a:b9:ad:71:3a:21:fd:a1:ff:a4:b4:86:38:bd:92:1f:f8:24:3c:30:00:20:9a:9a:13:01:13:02:13:03:c0:2b:c0:2f:c0:2c:c0:30:cc:a9:cc:a8:c0:13:c0:14:00:9c:00:9d:00:2f:00:35:01:00:06:88:1a:1a:00:00:00:2d:00:02:01:01:00:1b:00:03:02:00:02:00:2b:00:07:06:3a:3a:03:04:03:03:44:cd:00:05:00:03:02:68:32:00:00:00:11:00:0f:00:00:0c:68:61:6c:66:72:6f:73:74:2e:63:6f:6d:00:23:00:00:00:10:00:0e:00:0c:02:68:32:08:68:74:74:70:2f:31:2e:31:00:33:04:ef:04:ed:fa:fa:00:01:00:11:ec:04:c0:db:39:1b:f5:77:21:bd:e9:c5:a0:a7:c0:7e:f1:80:2b:db:a1:ce:5a:20:14:41:15:74:67:38:69:72:20:41:35:62:18:86:57:ba:16:a7:d5:b4:91:73:26:a7:fd:da:2f:aa:35:b3:9e:1c:ab:6f:02:7e:e2:62:94:88:90:11:02:5c:0e:0b:dc:a8:b9:59:7a:87:b3:bc:8b:40:8a:1a:44:0d:b7:41:35:a7:96:c2:df:5b:ab:da:18:78:c3:6b:c8:b3:ec:2a:7b:06:76:f6:51:1c:c7:12:bb:bc:da:ca:d4:ab:4e:0d:e7:86:49:5b:62:8b:c1:68:a1:27:93:58:d1:00:20:32:92:46:16:3f:1e:d5:4c:de:b2:55:d6:d8:99:c8:23:3d:78:da:83:15:29:be:57:4a:7f:32:7b:85:52:92:7b:00:21:41:75:62:11:90:b2:0d:22:84:18:5a:b6:5d:3f:d1:68:cd:d7:b9:94:92:91:30:d0:a9:23:69:52:39:90:62:57:d2:16:d2:1b:53:43:4b:82:c1:fa:1e:b9:7b:a7:3c:d1:45:30:c4:36:25:13:09:1d:b3:3c:f4:ac:ae:49:dc:69:97:73:5b:a3:90:3e:b9:96:03:2c:52:02:72:8a:8a:a8:0c:86:ea:04:4a:3c:18:12:d2:7b:c8:a8:cb:9e:b1:ba:04:3d:79:a5:46:5b:98:34:89:81:b9:44:66:e7:22:06:61:7b:66:d0:a4:15:71:ca:2c:de:f2:2e:d7:c0:12:ae:63:bd:6c:f6:a3:e0:d6:1e:cd:95:6a:45:4b:3a:55:28:58:5f:55:7d:3e:f3:2c:5f:26:68:f2:03:6d:b0:db:73:4d:5a:70:f8:4b:48:56:37:40:99:55:6e:c4:c0:2d:82:ba:07:8a:7b:05:9d:cb:ca:17:86:34:bd:eb:0c:88:f8:9c:a6:49:6d:54:c7:80:7c:89:98:f8:79:6d:46:88:b8:b2:c2:52:f1:ba:ac:a9:d1:aa:07:f4:5d:76:a8:88:59:a6:46:3a:e8:2b:b4:f3:15:f1:30:b6:fd:ab:c1:9e:7a:3c:07:4a:6f:d2:80:b9:3a:aa:81:58:2c:57:a2:25:ba:d6:60:bd:4d:91:c3:c2:44:59:92:34:8f:9d:c9:0d:1c:78:26:2c:f8:b1:c1:52:65:c4:34:b5:ea:48:29:ca:a0:74:96:f6:3e:50:30:35:c0:27:b4:d8:94:00:4e:b0:97:cd:7c:9f:4a:e9:62:25:50:2e:5d:5b:ad:5c:26:cd:22:35:2e:9b:a2:60:4a:0c:26:1f:44:00:70:27:33:7a:d0:97:0e:8b:84:f6:66:ad:ab:08:cf:7f:f8:67:c7:a1:79:c4:73:3e:14:73:cc:e1:25:2a:e4:b0:3e:50:44:3d:b9:83:4a:69:82:97:14:c6:bd:99:e5:2c:14:b4:91:07:6a:0e:72:86:4e:20:81:88:a0:98:b0:d3:a0:95:56:99:91:55:d6:7c:a5:47:24:a5:1b:cb:91:d7:b8:fc:93:02:94:f4:7a:7f:e3:5e:af:80:11:da:85:5c:cb:fa:73:59:06:34:41:40:84:62:08:a7:07:43:5c:17:e9:18:a3:62:28:3c:46:1a:fd:bb:5f:20:c4:c0:d3:f7:67:a3:b1:6c:89:a2:b9:55:93:71:dd:76:55:05:d2:c7:1e:8a:49:a6:f3:50:4c:2b:0b:e8:69:4f:3a:3b:b3:d1:52:be:04:cb:a7:08:a1:6c:c6:87:c5:54:61:5a:58:f8:07:9a:57:4e:49:1a:09:73:98:2f:4a:e2:2e:3a:3c:7c:88:d4:a5:94:49:5d:22:31:6d:b7:fc:c7:51:6c:79:14:eb:27:08:40:b7:4b:0b:3a:c2:93:05:cc:47:b6:bc:f9:cc:31:8b:6b:55:4a:4c:a1:ca:47:e4:e3:2c:71:8c:c6:22:d4:89:55:e7:0a:f3:d6:4e:bc:99:39:77:ea:47:bc:e7:ae:d5:b1:9a:d5:f2:b5:0a:63:4f:a4:34:34:ea:29:0a:7c:91:94:a3:bc:43:eb:63:b9:b1:d6:38:88:42:30:74:0a:b8:52:fa:ab:a5:3b:ac:d6:09:0c:05:e9:4f:62:27:3d:54:c6:b0:79:8b:2e:fb:b7:bf:fb:99:ce:f4:c5:72:5a:e4:88:68:f6:71:53:90:a3:71:16:92:86:99:5d:21:f6:aa:8f:ba:22:e2:c2:18:40:b0:3b:20:15:65:12:80:37:75:10:1a:89:b8:21:9c:61:b3:81:5b:a0:a7:ca:26:f3:d7:81:15:5c:16:65:f8:0d:7a:7b:06:e3:c3:c7:1a:86:1e:59:42:05:22:0a:26:9f:1a:c3:18:ea:12:d0:23:9b:4f:73:a4:15:b2:6a:f9:67:5b:39:0a:42:a9:27:61:5a:f7:26:9b:9b:66:cc:a0:27:4e:90:bc:e7:76:6f:32:87:6e:83:17:57:72:62:1e:07:b5:1c:10:e6:c9:20:07:6a:07:d5:3d:88:75:48:3f:ea:86:fe:17:88:3a:57:3b:6c:80:81:44:71:05:f1:b4:62:2c:14:32:98:70:a4:aa:31:28:7a:50:29:8d:d8:b1:c2:b2:36:50:15:65:90:f0:84:8f:9c:ba:0e:8a:87:8f:42:46:8b:c3:7b:1f:14:3a:ce:5a:55:a1:eb:79:77:d8:37:d2:2c:50:6a:e1:cd:9b:d8:84:9f:d1:3d:cd:5a:71:8b:f3:99:43:26:c2:cc:87:ac:9a:3c:08:bb:2a:84:5d:11:a8:c9:2a:6d:41:99:84:0e:ab:0d:67:c8:7c:f0:eb:15:8f:f7:b5:e5:10:4a:c9:70:82:04:74:6b:6d:97:34:c2:61:6f:89:79:9a:7b:f6:a7:54:f2:2b:b7:41:92:64:10:a9:b7:02:35:35:f9:21:18:f2:47:83:30:6a:27:aa:b5:de:e4:40:21:85:b9:89:c2:5a:d2:f2:90:3b:23:92:9f:e3:30:13:95:91:5d:c1:c3:0e:d8:b6:8c:7c:86:c9:05:04:49:eb:93:c2:02:cc:4d:91:a8:15:ec:1b:34:6c:72:29:41:25:68:4e:d2:ec:47:47:0e:84:71:f4:c4:88:8a:3f:d4:e3:36:e5:13:6d:e8:d2:59:58:e7:0f:11:b0:3a:d8:bf:8b:70:4b:4c:c0:dd:21:a9:f0:27:4a:a6:3d:0b:28:86:89:fd:58:46:02:00:1d:00:20:8d:4c:69:34:49:f5:ce:b6:06:04:0d:71:86:ef:e1:46:4c:1e:d0:55:e0:8b:06:cf:5c:b3:ae:b3:ef:c8:b7:7f:00:0b:00:02:01:00:00:17:00:00:00:0d:00:12:00:10:04:03:08:04:04:01:05:03:08:05:05:01:08:06:06:01:00:05:00:05:01:00:00:00:00:00:0a:00:0c:00:0a:fa:fa:11:ec:00:1d:00:17:00:18:00:12:00:00:fe:0d:00:fa:00:00:01:00:01:06:00:20:ad:35:e4:93:db:f9:5c:20:cc:ee:05:38:27:0d:35:e7:1f:aa:83:aa:a8:51:83:24:05:a8:5b:7f:a7:c5:9e:17:00:d0:39:41:f6:3a:2d:51:ff:34:fc:31:3b:39:3f:6f:69:17:51:37:a9:82:68:44:62:34:1e:51:46:a6:02:09:d2:16:ac:b3:3b:77:a7:ec:6c:30:8f:88:46:06:35:cf:15:2f:11:f7:40:0a:89:cc:d8:30:d8:c2:8b:c2:b7:b1:ea:98:b2:1b:81:eb:32:78:ef:b6:dc:bc:1f:cf:cd:51:2a:68:15:dc:4c:ce:48:b8:54:a9:9c:8c:01:71:30:7e:e8:bf:b3:fb:1a:6b:9d:14:d8:ed:2a:28:df:1b:8a:31:c4:b9:e6:b5:f1:47:75:c0:d7:da:74:ae:3e:5e:22:50:a7:b5:e1:0f:d1:2e:c8:a0:1b:17:02:23:b1:5c:a8:2d:5a:bf:1d:7d:0f:65:6d:2d:0f:bb:6d:2e:15:95:2e:56:af:48:00:c6:aa:37:76:40:50:ab:59:4b:94:b1:3b:a1:74:48:72:ef:f8:3b:20:53:ee:3f:71:21:1f:52:2f:40:42:0c:22:fc:63:19:26:6b:c4:78:11:9f:3a:6f:e2:be:53:44:ff:01:00:01:00:0a:0a:00:01:00"
+        },
+        "tls": {
+          "tls.record": {
+            "tls.record.content_type": "22",
+            "tls.record.version": "0x0301",
+            "tls.record.length": "1781",
+            "tls.handshake": {
+              "tls.handshake.type": "1",
+              "tls.handshake.length": "1777",
+              "tls.handshake.version": "0x0303",
+              "tls.handshake.random": "43:87:80:72:ba:7b:b1:0e:41:11:7b:85:86:ee:a2:b3:38:10:e9:df:49:5b:67:12:af:c1:4a:a7:79:ae:74:70",
+              "tls.handshake.session_id_length": "32",
+              "tls.handshake.session_id": "73:ef:0b:a2:28:00:81:4e:bf:38:03:f5:8a:b9:ad:71:3a:21:fd:a1:ff:a4:b4:86:38:bd:92:1f:f8:24:3c:30",
+              "tls.handshake.cipher_suites_length": "32",
+              "tls.handshake.ciphersuites": {
+                "tls.handshake.ciphersuite": "0x9a9a",
+                "tls.handshake.ciphersuite": "0x1301",
+                "tls.handshake.ciphersuite": "0x1302",
+                "tls.handshake.ciphersuite": "0x1303",
+                "tls.handshake.ciphersuite": "0xc02b",
+                "tls.handshake.ciphersuite": "0xc02f",
+                "tls.handshake.ciphersuite": "0xc02c",
+                "tls.handshake.ciphersuite": "0xc030",
+                "tls.handshake.ciphersuite": "0xcca9",
+                "tls.handshake.ciphersuite": "0xcca8",
+                "tls.handshake.ciphersuite": "0xc013",
+                "tls.handshake.ciphersuite": "0xc014",
+                "tls.handshake.ciphersuite": "0x009c",
+                "tls.handshake.ciphersuite": "0x009d",
+                "tls.handshake.ciphersuite": "0x002f",
+                "tls.handshake.ciphersuite": "0x0035"
+              },
+              "tls.handshake.comp_methods_length": "1",
+              "tls.handshake.comp_methods": {
+                "tls.handshake.comp_method": "0"
+              },
+              "tls.handshake.extensions_length": "1672",
+              "Extension: Reserved (GREASE) (len=0)": {
+                "tls.handshake.extension.type": "6682",
+                "tls.handshake.extension.len": "0",
+                "tls.handshake.extension.data": ""
+              },
+              "Extension: psk_key_exchange_modes (len=2)": {
+                "tls.handshake.extension.type": "45",
+                "tls.handshake.extension.len": "2",
+                "tls.extension.psk_ke_modes_length": "1",
+                "tls.extension.psk_ke_mode": "1"
+              },
+              "Extension: compress_certificate (len=3)": {
+                "tls.handshake.extension.type": "27",
+                "tls.handshake.extension.len": "3",
+                "tls.compress_certificate.algorithms_length": "2",
+                "tls.compress_certificate.algorithm": "2"
+              },
+              "Extension: supported_versions (len=7)": {
+                "tls.handshake.extension.type": "43",
+                "tls.handshake.extension.len": "7",
+                "tls.handshake.extensions.supported_versions_len": "6",
+                "tls.handshake.extensions.supported_version": "0x3a3a",
+                "tls.handshake.extensions.supported_version": "0x0304",
+                "tls.handshake.extensions.supported_version": "0x0303"
+              },
+              "Extension: Unknown type 17613 (len=5)": {
+                "tls.handshake.extension.type": "17613",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extension.data": "00:03:02:68:32"
+              },
+              "Extension: server_name (len=17)": {
+                "tls.handshake.extension.type": "0",
+                "tls.handshake.extension.len": "17",
+                "Server Name Indication extension": {
+                  "tls.handshake.extensions_server_name_list_len": "15",
+                  "tls.handshake.extensions_server_name_type": "0",
+                  "tls.handshake.extensions_server_name_len": "12",
+                  "tls.handshake.extensions_server_name": "halfrost.com"
+                }
+              },
+              "Extension: session_ticket (len=0)": {
+                "tls.handshake.extension.type": "35",
+                "tls.handshake.extension.len": "0",
+                "tls.handshake.extension.data": ""
+              },
+              "Extension: application_layer_protocol_negotiation (len=14)": {
+                "tls.handshake.extension.type": "16",
+                "tls.handshake.extension.len": "14",
+                "tls.handshake.extensions_alpn_len": "12",
+                "tls.handshake.extensions_alpn_list": {
+                  "tls.handshake.extensions_alpn_str_len": "2",
+                  "tls.handshake.extensions_alpn_str": "h2",
+                  "tls.handshake.extensions_alpn_str_len": "8",
+                  "tls.handshake.extensions_alpn_str": "http/1.1"
+                }
+              },
+              "Extension: key_share (len=1263)": {
+                "tls.handshake.extension.type": "51",
+                "tls.handshake.extension.len": "1263",
+                "Key Share extension": {
+                  "tls.handshake.extensions_key_share_client_length": "1261",
+                  "Key Share Entry: Group: Reserved (GREASE), Key Exchange length: 1": {
+                    "tls.handshake.extensions_key_share_group": "64250",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "1",
+                    "tls.handshake.extensions_key_share_key_exchange": "00"
+                  },
+                  "Key Share Entry: Group: Unknown (4588), Key Exchange length: 1216": {
+                    "tls.handshake.extensions_key_share_group": "4588",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "1216",
+                    "tls.handshake.extensions_key_share_key_exchange": "db:39:1b:f5:77:21:bd:e9:c5:a0:a7:c0:7e:f1:80:2b:db:a1:ce:5a:20:14:41:15:74:67:38:69:72:20:41:35:62:18:86:57:ba:16:a7:d5:b4:91:73:26:a7:fd:da:2f:aa:35:b3:9e:1c:ab:6f:02:7e:e2:62:94:88:90:11:02:5c:0e:0b:dc:a8:b9:59:7a:87:b3:bc:8b:40:8a:1a:44:0d:b7:41:35:a7:96:c2:df:5b:ab:da:18:78:c3:6b:c8:b3:ec:2a:7b:06:76:f6:51:1c:c7:12:bb:bc:da:ca:d4:ab:4e:0d:e7:86:49:5b:62:8b:c1:68:a1:27:93:58:d1:00:20:32:92:46:16:3f:1e:d5:4c:de:b2:55:d6:d8:99:c8:23:3d:78:da:83:15:29:be:57:4a:7f:32:7b:85:52:92:7b:00:21:41:75:62:11:90:b2:0d:22:84:18:5a:b6:5d:3f:d1:68:cd:d7:b9:94:92:91:30:d0:a9:23:69:52:39:90:62:57:d2:16:d2:1b:53:43:4b:82:c1:fa:1e:b9:7b:a7:3c:d1:45:30:c4:36:25:13:09:1d:b3:3c:f4:ac:ae:49:dc:69:97:73:5b:a3:90:3e:b9:96:03:2c:52:02:72:8a:8a:a8:0c:86:ea:04:4a:3c:18:12:d2:7b:c8:a8:cb:9e:b1:ba:04:3d:79:a5:46:5b:98:34:89:81:b9:44:66:e7:22:06:61:7b:66:d0:a4:15:71:ca:2c:de:f2:2e:d7:c0:12:ae:63:bd:6c:f6:a3:e0:d6:1e:cd:95:6a:45:4b:3a:55:28:58:5f:55:7d:3e:f3:2c:5f:26:68:f2:03:6d:b0:db:73:4d:5a:70:f8:4b:48:56:37:40:99:55:6e:c4:c0:2d:82:ba:07:8a:7b:05:9d:cb:ca:17:86:34:bd:eb:0c:88:f8:9c:a6:49:6d:54:c7:80:7c:89:98:f8:79:6d:46:88:b8:b2:c2:52:f1:ba:ac:a9:d1:aa:07:f4:5d:76:a8:88:59:a6:46:3a:e8:2b:b4:f3:15:f1:30:b6:fd:ab:c1:9e:7a:3c:07:4a:6f:d2:80:b9:3a:aa:81:58:2c:57:a2:25:ba:d6:60:bd:4d:91:c3:c2:44:59:92:34:8f:9d:c9:0d:1c:78:26:2c:f8:b1:c1:52:65:c4:34:b5:ea:48:29:ca:a0:74:96:f6:3e:50:30:35:c0:27:b4:d8:94:00:4e:b0:97:cd:7c:9f:4a:e9:62:25:50:2e:5d:5b:ad:5c:26:cd:22:35:2e:9b:a2:60:4a:0c:26:1f:44:00:70:27:33:7a:d0:97:0e:8b:84:f6:66:ad:ab:08:cf:7f:f8:67:c7:a1:79:c4:73:3e:14:73:cc:e1:25:2a:e4:b0:3e:50:44:3d:b9:83:4a:69:82:97:14:c6:bd:99:e5:2c:14:b4:91:07:6a:0e:72:86:4e:20:81:88:a0:98:b0:d3:a0:95:56:99:91:55:d6:7c:a5:47:24:a5:1b:cb:91:d7:b8:fc:93:02:94:f4:7a:7f:e3:5e:af:80:11:da:85:5c:cb:fa:73:59:06:34:41:40:84:62:08:a7:07:43:5c:17:e9:18:a3:62:28:3c:46:1a:fd:bb:5f:20:c4:c0:d3:f7:67:a3:b1:6c:89:a2:b9:55:93:71:dd:76:55:05:d2:c7:1e:8a:49:a6:f3:50:4c:2b:0b:e8:69:4f:3a:3b:b3:d1:52:be:04:cb:a7:08:a1:6c:c6:87:c5:54:61:5a:58:f8:07:9a:57:4e:49:1a:09:73:98:2f:4a:e2:2e:3a:3c:7c:88:d4:a5:94:49:5d:22:31:6d:b7:fc:c7:51:6c:79:14:eb:27:08:40:b7:4b:0b:3a:c2:93:05:cc:47:b6:bc:f9:cc:31:8b:6b:55:4a:4c:a1:ca:47:e4:e3:2c:71:8c:c6:22:d4:89:55:e7:0a:f3:d6:4e:bc:99:39:77:ea:47:bc:e7:ae:d5:b1:9a:d5:f2:b5:0a:63:4f:a4:34:34:ea:29:0a:7c:91:94:a3:bc:43:eb:63:b9:b1:d6:38:88:42:30:74:0a:b8:52:fa:ab:a5:3b:ac:d6:09:0c:05:e9:4f:62:27:3d:54:c6:b0:79:8b:2e:fb:b7:bf:fb:99:ce:f4:c5:72:5a:e4:88:68:f6:71:53:90:a3:71:16:92:86:99:5d:21:f6:aa:8f:ba:22:e2:c2:18:40:b0:3b:20:15:65:12:80:37:75:10:1a:89:b8:21:9c:61:b3:81:5b:a0:a7:ca:26:f3:d7:81:15:5c:16:65:f8:0d:7a:7b:06:e3:c3:c7:1a:86:1e:59:42:05:22:0a:26:9f:1a:c3:18:ea:12:d0:23:9b:4f:73:a4:15:b2:6a:f9:67:5b:39:0a:42:a9:27:61:5a:f7:26:9b:9b:66:cc:a0:27:4e:90:bc:e7:76:6f:32:87:6e:83:17:57:72:62:1e:07:b5:1c:10:e6:c9:20:07:6a:07:d5:3d:88:75:48:3f:ea:86:fe:17:88:3a:57:3b:6c:80:81:44:71:05:f1:b4:62:2c:14:32:98:70:a4:aa:31:28:7a:50:29:8d:d8:b1:c2:b2:36:50:15:65:90:f0:84:8f:9c:ba:0e:8a:87:8f:42:46:8b:c3:7b:1f:14:3a:ce:5a:55:a1:eb:79:77:d8:37:d2:2c:50:6a:e1:cd:9b:d8:84:9f:d1:3d:cd:5a:71:8b:f3:99:43:26:c2:cc:87:ac:9a:3c:08:bb:2a:84:5d:11:a8:c9:2a:6d:41:99:84:0e:ab:0d:67:c8:7c:f0:eb:15:8f:f7:b5:e5:10:4a:c9:70:82:04:74:6b:6d:97:34:c2:61:6f:89:79:9a:7b:f6:a7:54:f2:2b:b7:41:92:64:10:a9:b7:02:35:35:f9:21:18:f2:47:83:30:6a:27:aa:b5:de:e4:40:21:85:b9:89:c2:5a:d2:f2:90:3b:23:92:9f:e3:30:13:95:91:5d:c1:c3:0e:d8:b6:8c:7c:86:c9:05:04:49:eb:93:c2:02:cc:4d:91:a8:15:ec:1b:34:6c:72:29:41:25:68:4e:d2:ec:47:47:0e:84:71:f4:c4:88:8a:3f:d4:e3:36:e5:13:6d:e8:d2:59:58:e7:0f:11:b0:3a:d8:bf:8b:70:4b:4c:c0:dd:21:a9:f0:27:4a:a6:3d:0b:28:86:89:fd:58:46:02"
+                  },
+                  "Key Share Entry: Group: x25519, Key Exchange length: 32": {
+                    "tls.handshake.extensions_key_share_group": "29",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "32",
+                    "tls.handshake.extensions_key_share_key_exchange": "8d:4c:69:34:49:f5:ce:b6:06:04:0d:71:86:ef:e1:46:4c:1e:d0:55:e0:8b:06:cf:5c:b3:ae:b3:ef:c8:b7:7f"
+                  }
+                }
+              },
+              "Extension: ec_point_formats (len=2)": {
+                "tls.handshake.extension.type": "11",
+                "tls.handshake.extension.len": "2",
+                "tls.handshake.extensions_ec_point_formats_length": "1",
+                "tls.handshake.extensions_ec_point_formats": {
+                  "tls.handshake.extensions_ec_point_format": "0"
+                }
+              },
+              "Extension: extended_master_secret (len=0)": {
+                "tls.handshake.extension.type": "23",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: signature_algorithms (len=18)": {
+                "tls.handshake.extension.type": "13",
+                "tls.handshake.extension.len": "18",
+                "tls.handshake.sig_hash_alg_len": "16",
+                "tls.handshake.sig_hash_algs": {
+                  "tls.handshake.sig_hash_alg": "0x0403",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "4",
+                    "tls.handshake.sig_hash_sig": "3"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0804",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "4"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0401",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "4",
+                    "tls.handshake.sig_hash_sig": "1"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0503",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "5",
+                    "tls.handshake.sig_hash_sig": "3"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0805",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "5"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0501",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "5",
+                    "tls.handshake.sig_hash_sig": "1"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0806",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "6"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0601",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "6",
+                    "tls.handshake.sig_hash_sig": "1"
+                  }
+                }
+              },
+              "Extension: status_request (len=5)": {
+                "tls.handshake.extension.type": "5",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extensions_status_request_type": "1",
+                "tls.handshake.extensions_status_request_responder_ids_len": "0",
+                "tls.handshake.extensions_status_request_exts_len": "0"
+              },
+              "Extension: supported_groups (len=12)": {
+                "tls.handshake.extension.type": "10",
+                "tls.handshake.extension.len": "12",
+                "tls.handshake.extensions_supported_groups_length": "10",
+                "tls.handshake.extensions_supported_groups": {
+                  "tls.handshake.extensions_supported_group": "0xfafa",
+                  "tls.handshake.extensions_supported_group": "0x11ec",
+                  "tls.handshake.extensions_supported_group": "0x001d",
+                  "tls.handshake.extensions_supported_group": "0x0017",
+                  "tls.handshake.extensions_supported_group": "0x0018"
+                }
+              },
+              "Extension: signed_certificate_timestamp (len=0)": {
+                "tls.handshake.extension.type": "18",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: Unknown type 65037 (len=250)": {
+                "tls.handshake.extension.type": "65037",
+                "tls.handshake.extension.len": "250",
+                "tls.handshake.extension.data": "00:00:01:00:01:06:00:20:ad:35:e4:93:db:f9:5c:20:cc:ee:05:38:27:0d:35:e7:1f:aa:83:aa:a8:51:83:24:05:a8:5b:7f:a7:c5:9e:17:00:d0:39:41:f6:3a:2d:51:ff:34:fc:31:3b:39:3f:6f:69:17:51:37:a9:82:68:44:62:34:1e:51:46:a6:02:09:d2:16:ac:b3:3b:77:a7:ec:6c:30:8f:88:46:06:35:cf:15:2f:11:f7:40:0a:89:cc:d8:30:d8:c2:8b:c2:b7:b1:ea:98:b2:1b:81:eb:32:78:ef:b6:dc:bc:1f:cf:cd:51:2a:68:15:dc:4c:ce:48:b8:54:a9:9c:8c:01:71:30:7e:e8:bf:b3:fb:1a:6b:9d:14:d8:ed:2a:28:df:1b:8a:31:c4:b9:e6:b5:f1:47:75:c0:d7:da:74:ae:3e:5e:22:50:a7:b5:e1:0f:d1:2e:c8:a0:1b:17:02:23:b1:5c:a8:2d:5a:bf:1d:7d:0f:65:6d:2d:0f:bb:6d:2e:15:95:2e:56:af:48:00:c6:aa:37:76:40:50:ab:59:4b:94:b1:3b:a1:74:48:72:ef:f8:3b:20:53:ee:3f:71:21:1f:52:2f:40:42:0c:22:fc:63:19:26:6b:c4:78:11:9f:3a:6f:e2:be:53:44"
+              },
+              "Extension: renegotiation_info (len=1)": {
+                "tls.handshake.extension.type": "65281",
+                "tls.handshake.extension.len": "1",
+                "Renegotiation Info extension": {
+                  "tls.handshake.extensions_reneg_info_len": "0"
+                }
+              },
+              "Extension: Reserved (GREASE) (len=1)": {
+                "tls.handshake.extension.type": "2570",
+                "tls.handshake.extension.len": "1",
+                "tls.handshake.extension.data": "00"
+              },
+              "tls.handshake.ja3_full": "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,45-27-43-17613-0-35-16-51-11-23-13-5-10-18-65037-65281,4588-29-23-24,0",
+              "tls.handshake.ja3": "df506ed7fca7f57f3d2fa32e50200ab1"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_index": "packets-2025-11-07",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.section_number": "1",
+          "frame.interface_id": "0",
+          "frame.interface_id_tree": {
+            "frame.interface_name": "\\Device\\NPF_{23648A5D-B0D0-436C-BC8F-DDE5C6B39479}",
+            "frame.interface_description": "WLAN"
+          },
+          "frame.encap_type": "1",
+          "frame.time": "Nov  7, 2025 14:18:52.328185000 中国标准时间",
+          "frame.offset_shift": "0.000000000",
+          "frame.time_epoch": "1762496332.328185000",
+          "frame.time_delta": "0.081181000",
+          "frame.time_delta_displayed": "0.081181000",
+          "frame.time_relative": "0.127774000",
+          "frame.number": "6",
+          "frame.len": "1414",
+          "frame.cap_len": "1414",
+          "frame.marked": "0",
+          "frame.ignored": "0",
+          "frame.protocols": "eth:ethertype:ip:tcp:tls",
+          "frame.coloring_rule.name": "TCP",
+          "frame.coloring_rule.string": "tcp"
+        },
+        "eth": {
+          "eth.dst": "40:1a:58:78:1e:80",
+          "eth.dst_tree": {
+            "eth.dst_resolved": "WistronN_78:1e:80",
+            "eth.dst.oui": "4201048",
+            "eth.dst.oui_resolved": "Wistron Neweb Corporation",
+            "eth.addr": "40:1a:58:78:1e:80",
+            "eth.addr_resolved": "WistronN_78:1e:80",
+            "eth.addr.oui": "4201048",
+            "eth.addr.oui_resolved": "Wistron Neweb Corporation",
+            "eth.dst.lg": "0",
+            "eth.lg": "0",
+            "eth.dst.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.src": "c6:f0:99:9d:38:5c",
+          "eth.src_tree": {
+            "eth.src_resolved": "c6:f0:99:9d:38:5c",
+            "eth.src.oui": "13037721",
+            "eth.addr": "c6:f0:99:9d:38:5c",
+            "eth.addr_resolved": "c6:f0:99:9d:38:5c",
+            "eth.addr.oui": "13037721",
+            "eth.src.lg": "1",
+            "eth.lg": "1",
+            "eth.src.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.type": "0x0800"
+        },
+        "ip": {
+          "ip.version": "4",
+          "ip.hdr_len": "20",
+          "ip.dsfield": "0x00",
+          "ip.dsfield_tree": {
+            "ip.dsfield.dscp": "0",
+            "ip.dsfield.ecn": "0"
+          },
+          "ip.len": "1400",
+          "ip.id": "0xb590",
+          "ip.flags": "0x02",
+          "ip.flags_tree": {
+            "ip.flags.rb": "0",
+            "ip.flags.df": "1",
+            "ip.flags.mf": "0"
+          },
+          "ip.frag_offset": "0",
+          "ip.ttl": "50",
+          "ip.proto": "6",
+          "ip.checksum": "0x8ea3",
+          "ip.checksum.status": "2",
+          "ip.src": "121.43.154.9",
+          "ip.addr": "121.43.154.9",
+          "ip.src_host": "121.43.154.9",
+          "ip.host": "121.43.154.9",
+          "ip.dst": "192.168.43.111",
+          "ip.addr": "192.168.43.111",
+          "ip.dst_host": "192.168.43.111",
+          "ip.host": "192.168.43.111"
+        },
+        "tcp": {
+          "tcp.srcport": "443",
+          "tcp.dstport": "59186",
+          "tcp.port": "443",
+          "tcp.port": "59186",
+          "tcp.stream": "0",
+          "tcp.completeness": "31",
+          "tcp.len": "1360",
+          "tcp.seq": "1",
+          "tcp.seq_raw": "3212684703",
+          "tcp.nxtseq": "1361",
+          "tcp.ack": "1787",
+          "tcp.ack_raw": "1338625331",
+          "tcp.hdr_len": "20",
+          "tcp.flags": "0x0010",
+          "tcp.flags_tree": {
+            "tcp.flags.res": "0",
+            "tcp.flags.ae": "0",
+            "tcp.flags.cwr": "0",
+            "tcp.flags.ece": "0",
+            "tcp.flags.urg": "0",
+            "tcp.flags.ack": "1",
+            "tcp.flags.push": "0",
+            "tcp.flags.reset": "0",
+            "tcp.flags.syn": "0",
+            "tcp.flags.fin": "0",
+            "tcp.flags.str": "·······A····"
+          },
+          "tcp.window_size_value": "257",
+          "tcp.window_size": "32896",
+          "tcp.window_size_scalefactor": "128",
+          "tcp.checksum": "0xf215",
+          "tcp.checksum.status": "2",
+          "tcp.urgent_pointer": "0",
+          "Timestamps": {
+            "tcp.time_relative": "0.127774000",
+            "tcp.time_delta": "0.081181000"
+          },
+          "tcp.analysis": {
+            "tcp.analysis.acks_frame": "5",
+            "tcp.analysis.ack_rtt": "0.081181000",
+            "tcp.analysis.initial_rtt": "0.046163000",
+            "tcp.analysis.bytes_in_flight": "1360",
+            "tcp.analysis.push_bytes_sent": "1360"
+          },
+          "tcp.payload": "16:03:03:00:7a:02:00:00:76:03:03:58:91:d8:7b:fc:a5:d4:58:88:ac:b9:d7:ad:32:17:f8:31:53:08:a5:3d:37:46:9d:35:7c:67:e0:8e:a5:3f:58:20:73:ef:0b:a2:28:00:81:4e:bf:38:03:f5:8a:b9:ad:71:3a:21:fd:a1:ff:a4:b4:86:38:bd:92:1f:f8:24:3c:30:13:01:00:00:2e:00:2b:00:02:03:04:00:33:00:24:00:1d:00:20:7b:88:55:3a:d6:79:da:ed:fb:e4:85:7b:20:75:96:6b:56:67:e7:c3:d3:9b:b5:c3:b4:2e:85:af:13:88:a2:36:14:03:03:00:01:01:17:03:03:00:24:52:62:d1:7c:1c:9d:a9:b3:67:c7:78:87:63:89:93:90:e9:97:93:16:4d:91:62:ad:77:ef:37:94:4d:bd:b1:a7:c5:82:a3:d5:17:03:03:0c:b4:af:a1:34:12:0c:2d:37:c4:de:7a:71:6a:0d:4e:f0:b6:cb:ff:92:58:fe:a4:e9:86:3c:0b:c0:43:1d:87:f7:ef:94:f0:db:b4:eb:c5:8b:ed:47:4d:67:ac:6c:f9:c5:e7:4b:75:96:15:64:1d:1b:3b:35:db:4c:64:4e:4c:4f:b2:59:cd:ad:35:2b:98:7e:1f:31:18:cc:2a:bc:6e:d1:00:42:f2:2e:60:1b:dd:f8:b2:24:ab:f5:01:d8:33:8e:1b:b8:0c:cb:27:c9:63:7f:c6:d1:4b:a9:15:67:63:55:a7:82:9f:a4:d6:71:ee:50:4a:0e:e8:4b:49:e2:c0:8d:65:38:8d:02:75:4c:de:b2:43:93:84:f6:93:a3:da:71:b1:5e:af:c3:62:be:8f:d5:17:54:56:dc:b2:12:91:7a:bf:74:19:42:fc:06:90:cf:ea:ab:ac:7e:70:63:17:db:ff:aa:84:a5:fb:25:2d:6d:98:94:e4:d0:11:30:87:e1:db:bb:fd:04:85:f0:0c:77:5a:12:5f:16:e5:5c:01:84:fa:49:23:9a:61:b7:14:ce:d9:81:1f:9c:df:6a:a0:3a:8b:7d:6b:b1:d2:b6:53:c9:0d:7c:1f:74:f9:65:3d:9e:87:20:39:70:a3:be:d1:98:fa:77:9f:bd:a0:ed:19:34:d6:1e:33:2b:2c:a0:42:8d:02:0f:da:dd:f0:78:48:c3:3d:c5:3f:34:23:90:b5:c4:27:50:8c:cb:f7:19:af:f2:72:3b:a4:89:59:db:6d:85:b4:92:e3:d8:d3:b8:ca:6b:4c:dd:46:ff:80:15:f6:48:8a:f4:51:c0:e2:4c:bd:2e:4e:10:ff:f1:8f:4d:2d:4a:bf:2e:f7:51:35:9d:56:f0:95:6b:ac:f5:f1:20:ef:c2:90:fe:b1:f6:51:26:96:74:a6:25:5c:bf:bc:89:ec:cb:a2:6e:20:d5:7f:e2:92:02:5c:5e:8e:f5:a4:ad:91:45:67:f6:ab:3b:0b:1b:f7:c5:63:c4:71:a9:be:8e:2b:b3:33:f3:c4:42:c9:14:f7:5b:60:b0:5a:fb:44:eb:32:11:a1:bc:b2:ee:02:97:d7:eb:67:2d:65:1a:e1:a1:30:06:44:55:35:47:63:76:16:07:bd:79:27:62:9a:66:6e:90:9f:2b:a3:29:e8:6f:db:c2:63:86:8e:30:6b:53:17:32:42:36:f9:3c:90:7c:6d:88:63:5e:59:a0:fa:c4:0b:4e:ff:b0:24:4a:ee:4f:e4:42:86:ef:13:31:01:f9:38:bb:19:9f:3d:f7:2b:7c:61:16:37:0e:ed:30:16:fa:9a:db:57:fb:92:a6:05:6e:70:43:05:20:67:ad:8e:18:b8:35:d6:6f:7d:b4:4f:84:88:7d:fa:fb:03:65:ee:33:b8:2a:8e:78:eb:d6:db:c6:be:3c:7b:68:43:81:50:1d:84:10:dc:ea:60:85:9b:f4:2b:30:1b:82:38:37:35:3a:cf:ef:a5:61:e1:1f:3e:cb:6d:5d:0e:10:b0:ae:85:67:4e:f0:75:1c:69:3f:ae:e8:fe:2c:3e:55:5c:a9:33:eb:a5:da:f6:bb:c9:70:b9:65:04:d7:69:18:44:81:d8:be:c4:e2:36:4b:1f:81:a5:ff:f2:4a:cf:a7:0e:81:ad:91:32:09:7a:10:73:06:94:13:ea:fc:d1:42:e4:35:4e:7e:83:f2:b5:1c:06:5f:dc:87:fc:35:23:e1:17:5a:ed:59:91:a7:1c:e8:aa:3d:e7:de:81:70:f0:2e:a6:53:c4:ee:4c:07:b5:8f:88:08:3e:7d:89:16:77:05:3c:58:21:44:2e:f8:6b:94:e4:ce:01:f1:88:54:4d:d7:15:1b:25:62:4c:08:9a:5b:d4:43:cd:9e:fa:91:89:f3:40:5d:93:bf:8d:f9:68:4a:e5:52:77:88:0c:a6:25:30:78:5e:c2:1e:f3:6f:e5:3e:75:e8:49:3b:92:10:a8:bb:dc:90:27:94:ec:85:a6:98:4a:96:ff:04:79:d6:45:32:fa:aa:5e:6d:25:85:17:0c:e3:c5:75:66:50:43:03:bb:60:19:b7:6d:94:6f:5b:e5:4b:ab:40:32:f1:17:f1:a6:a0:40:73:07:78:fb:81:1f:06:3d:71:0e:cf:45:8a:a6:37:e2:de:3e:2e:51:93:2e:87:cf:a8:40:ee:06:2d:e0:90:66:35:34:4e:73:ab:58:4f:0b:e8:15:bf:ac:15:5d:ac:62:e0:de:d7:c9:61:12:f2:b9:40:a7:d3:89:da:81:81:5d:29:fc:a9:99:d7:53:d7:b7:08:a5:51:b8:28:cc:91:80:8e:3d:74:a2:2d:a1:de:89:fd:ab:a2:b2:22:47:b6:8f:d7:ad:84:94:66:ea:56:b0:85:ea:f6:1a:9e:31:2c:d0:8c:81:61:67:4e:ec:0f:b9:42:44:05:48:b6:2e:0a:f7:d8:b3:ce:72:20:97:93:cd:b5:36:ea:56:83:3d:64:dd:ae:cb:7d:80:d3:22:ff:c8:58:de:c3:80:3d:c3:51:d4:39:80:14:57:75:0d:11:88:88:ec:88:ea:d3:07:5c:37:0c:57:25:82:6a:44:9b:1f:9a:10:de:b0:62:c8:d9:3e:a6:b6:1c:90:00:8d:a9:b5:c9:17:b2:4c:4f:08:ba:75:30:e2:2f:e5:11:61:36:90:8c:d8:ed:cf:27:95:d3:80:e7:8f:a3:bc:b7:52:35:4b:8e:6d:75:05:53:d1:3a:91:be:7f:db:92:1e:b4:08:0a:31:83:09:31:6c:7c:f7:5b:17:f6:27:68:0b:da:7c:19:fc:73:fd:e5:25:41:d6:ab:2e:c9:60:5a:dd:06:41:71:82:92:da:09:2c:43:41:4d:84:87:dc:12:13:9d:b2:2d:51:c1:28:29:f0:d3:ba:64:c0:f4:7a:58:5a:97:d9:6d:03:f8:40:74:49:e6:10:a2:9a:24:25:7b:64:9c:1c:02:9b:ee:ad:d6:09:48:49:66:c5:be:61:b3:9e:6d:3b:8f:c2:01:c7:ea:d3:e5:71:38:7f:f6:c7:65:52:e0:7d:e0:19:71:46:4d:72:27:c2:94:e8:ce:2e:17:6d:b9:05:67:75:06",
+          "tcp.reassembled_in": "8",
+          "tcp.segment_data": "17:03:03:0c:b4:af:a1:34:12:0c:2d:37:c4:de:7a:71:6a:0d:4e:f0:b6:cb:ff:92:58:fe:a4:e9:86:3c:0b:c0:43:1d:87:f7:ef:94:f0:db:b4:eb:c5:8b:ed:47:4d:67:ac:6c:f9:c5:e7:4b:75:96:15:64:1d:1b:3b:35:db:4c:64:4e:4c:4f:b2:59:cd:ad:35:2b:98:7e:1f:31:18:cc:2a:bc:6e:d1:00:42:f2:2e:60:1b:dd:f8:b2:24:ab:f5:01:d8:33:8e:1b:b8:0c:cb:27:c9:63:7f:c6:d1:4b:a9:15:67:63:55:a7:82:9f:a4:d6:71:ee:50:4a:0e:e8:4b:49:e2:c0:8d:65:38:8d:02:75:4c:de:b2:43:93:84:f6:93:a3:da:71:b1:5e:af:c3:62:be:8f:d5:17:54:56:dc:b2:12:91:7a:bf:74:19:42:fc:06:90:cf:ea:ab:ac:7e:70:63:17:db:ff:aa:84:a5:fb:25:2d:6d:98:94:e4:d0:11:30:87:e1:db:bb:fd:04:85:f0:0c:77:5a:12:5f:16:e5:5c:01:84:fa:49:23:9a:61:b7:14:ce:d9:81:1f:9c:df:6a:a0:3a:8b:7d:6b:b1:d2:b6:53:c9:0d:7c:1f:74:f9:65:3d:9e:87:20:39:70:a3:be:d1:98:fa:77:9f:bd:a0:ed:19:34:d6:1e:33:2b:2c:a0:42:8d:02:0f:da:dd:f0:78:48:c3:3d:c5:3f:34:23:90:b5:c4:27:50:8c:cb:f7:19:af:f2:72:3b:a4:89:59:db:6d:85:b4:92:e3:d8:d3:b8:ca:6b:4c:dd:46:ff:80:15:f6:48:8a:f4:51:c0:e2:4c:bd:2e:4e:10:ff:f1:8f:4d:2d:4a:bf:2e:f7:51:35:9d:56:f0:95:6b:ac:f5:f1:20:ef:c2:90:fe:b1:f6:51:26:96:74:a6:25:5c:bf:bc:89:ec:cb:a2:6e:20:d5:7f:e2:92:02:5c:5e:8e:f5:a4:ad:91:45:67:f6:ab:3b:0b:1b:f7:c5:63:c4:71:a9:be:8e:2b:b3:33:f3:c4:42:c9:14:f7:5b:60:b0:5a:fb:44:eb:32:11:a1:bc:b2:ee:02:97:d7:eb:67:2d:65:1a:e1:a1:30:06:44:55:35:47:63:76:16:07:bd:79:27:62:9a:66:6e:90:9f:2b:a3:29:e8:6f:db:c2:63:86:8e:30:6b:53:17:32:42:36:f9:3c:90:7c:6d:88:63:5e:59:a0:fa:c4:0b:4e:ff:b0:24:4a:ee:4f:e4:42:86:ef:13:31:01:f9:38:bb:19:9f:3d:f7:2b:7c:61:16:37:0e:ed:30:16:fa:9a:db:57:fb:92:a6:05:6e:70:43:05:20:67:ad:8e:18:b8:35:d6:6f:7d:b4:4f:84:88:7d:fa:fb:03:65:ee:33:b8:2a:8e:78:eb:d6:db:c6:be:3c:7b:68:43:81:50:1d:84:10:dc:ea:60:85:9b:f4:2b:30:1b:82:38:37:35:3a:cf:ef:a5:61:e1:1f:3e:cb:6d:5d:0e:10:b0:ae:85:67:4e:f0:75:1c:69:3f:ae:e8:fe:2c:3e:55:5c:a9:33:eb:a5:da:f6:bb:c9:70:b9:65:04:d7:69:18:44:81:d8:be:c4:e2:36:4b:1f:81:a5:ff:f2:4a:cf:a7:0e:81:ad:91:32:09:7a:10:73:06:94:13:ea:fc:d1:42:e4:35:4e:7e:83:f2:b5:1c:06:5f:dc:87:fc:35:23:e1:17:5a:ed:59:91:a7:1c:e8:aa:3d:e7:de:81:70:f0:2e:a6:53:c4:ee:4c:07:b5:8f:88:08:3e:7d:89:16:77:05:3c:58:21:44:2e:f8:6b:94:e4:ce:01:f1:88:54:4d:d7:15:1b:25:62:4c:08:9a:5b:d4:43:cd:9e:fa:91:89:f3:40:5d:93:bf:8d:f9:68:4a:e5:52:77:88:0c:a6:25:30:78:5e:c2:1e:f3:6f:e5:3e:75:e8:49:3b:92:10:a8:bb:dc:90:27:94:ec:85:a6:98:4a:96:ff:04:79:d6:45:32:fa:aa:5e:6d:25:85:17:0c:e3:c5:75:66:50:43:03:bb:60:19:b7:6d:94:6f:5b:e5:4b:ab:40:32:f1:17:f1:a6:a0:40:73:07:78:fb:81:1f:06:3d:71:0e:cf:45:8a:a6:37:e2:de:3e:2e:51:93:2e:87:cf:a8:40:ee:06:2d:e0:90:66:35:34:4e:73:ab:58:4f:0b:e8:15:bf:ac:15:5d:ac:62:e0:de:d7:c9:61:12:f2:b9:40:a7:d3:89:da:81:81:5d:29:fc:a9:99:d7:53:d7:b7:08:a5:51:b8:28:cc:91:80:8e:3d:74:a2:2d:a1:de:89:fd:ab:a2:b2:22:47:b6:8f:d7:ad:84:94:66:ea:56:b0:85:ea:f6:1a:9e:31:2c:d0:8c:81:61:67:4e:ec:0f:b9:42:44:05:48:b6:2e:0a:f7:d8:b3:ce:72:20:97:93:cd:b5:36:ea:56:83:3d:64:dd:ae:cb:7d:80:d3:22:ff:c8:58:de:c3:80:3d:c3:51:d4:39:80:14:57:75:0d:11:88:88:ec:88:ea:d3:07:5c:37:0c:57:25:82:6a:44:9b:1f:9a:10:de:b0:62:c8:d9:3e:a6:b6:1c:90:00:8d:a9:b5:c9:17:b2:4c:4f:08:ba:75:30:e2:2f:e5:11:61:36:90:8c:d8:ed:cf:27:95:d3:80:e7:8f:a3:bc:b7:52:35:4b:8e:6d:75:05:53:d1:3a:91:be:7f:db:92:1e:b4:08:0a:31:83:09:31:6c:7c:f7:5b:17:f6:27:68:0b:da:7c:19:fc:73:fd:e5:25:41:d6:ab:2e:c9:60:5a:dd:06:41:71:82:92:da:09:2c:43:41:4d:84:87:dc:12:13:9d:b2:2d:51:c1:28:29:f0:d3:ba:64:c0:f4:7a:58:5a:97:d9:6d:03:f8:40:74:49:e6:10:a2:9a:24:25:7b:64:9c:1c:02:9b:ee:ad:d6:09:48:49:66:c5:be:61:b3:9e:6d:3b:8f:c2:01:c7:ea:d3:e5:71:38:7f:f6:c7:65:52:e0:7d:e0:19:71:46:4d:72:27:c2:94:e8:ce:2e:17:6d:b9:05:67:75:06"
+        },
+        "tls": {
+          "tls.record": {
+            "tls.record.content_type": "22",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "122",
+            "tls.handshake": {
+              "tls.handshake.type": "2",
+              "tls.handshake.length": "118",
+              "tls.handshake.version": "0x0303",
+              "tls.handshake.random": "58:91:d8:7b:fc:a5:d4:58:88:ac:b9:d7:ad:32:17:f8:31:53:08:a5:3d:37:46:9d:35:7c:67:e0:8e:a5:3f:58",
+              "tls.handshake.session_id_length": "32",
+              "tls.handshake.session_id": "73:ef:0b:a2:28:00:81:4e:bf:38:03:f5:8a:b9:ad:71:3a:21:fd:a1:ff:a4:b4:86:38:bd:92:1f:f8:24:3c:30",
+              "tls.handshake.ciphersuite": "0x1301",
+              "tls.handshake.comp_method": "0",
+              "tls.handshake.extensions_length": "46",
+              "Extension: supported_versions (len=2)": {
+                "tls.handshake.extension.type": "43",
+                "tls.handshake.extension.len": "2",
+                "tls.handshake.extensions.supported_version": "0x0304"
+              },
+              "Extension: key_share (len=36)": {
+                "tls.handshake.extension.type": "51",
+                "tls.handshake.extension.len": "36",
+                "Key Share extension": {
+                  "Key Share Entry: Group: x25519, Key Exchange length: 32": {
+                    "tls.handshake.extensions_key_share_group": "29",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "32",
+                    "tls.handshake.extensions_key_share_key_exchange": "7b:88:55:3a:d6:79:da:ed:fb:e4:85:7b:20:75:96:6b:56:67:e7:c3:d3:9b:b5:c3:b4:2e:85:af:13:88:a2:36"
+                  }
+                }
+              },
+              "tls.handshake.ja3s_full": "771,4865,43-51",
+              "tls.handshake.ja3s": "f4febc55ea12b31ae17cfb7e614afda8"
+            }
+          },
+          "tls.record": {
+            "tls.record.content_type": "20",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "1",
+            "tls.change_cipher_spec": ""
+          },
+          "tls.record": {
+            "tls.record.opaque_type": "23",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "36",
+            "tls.record.content_type": "22",
+            "tls.handshake": {
+              "tls.handshake.type": "8",
+              "tls.handshake.length": "15",
+              "tls.handshake.extensions_length": "13",
+              "Extension: server_name (len=0)": {
+                "tls.handshake.extension.type": "0",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: application_layer_protocol_negotiation (len=5)": {
+                "tls.handshake.extension.type": "16",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extensions_alpn_len": "3",
+                "tls.handshake.extensions_alpn_list": {
+                  "tls.handshake.extensions_alpn_str_len": "2",
+                  "tls.handshake.extensions_alpn_str": "h2"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_index": "packets-2025-11-07",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.section_number": "1",
+          "frame.interface_id": "0",
+          "frame.interface_id_tree": {
+            "frame.interface_name": "\\Device\\NPF_{23648A5D-B0D0-436C-BC8F-DDE5C6B39479}",
+            "frame.interface_description": "WLAN"
+          },
+          "frame.encap_type": "1",
+          "frame.time": "Nov  7, 2025 14:18:53.712382000 中国标准时间",
+          "frame.offset_shift": "0.000000000",
+          "frame.time_epoch": "1762496333.712382000",
+          "frame.time_delta": "0.000000000",
+          "frame.time_delta_displayed": "1.384197000",
+          "frame.time_relative": "1.511971000",
+          "frame.number": "69",
+          "frame.len": "416",
+          "frame.cap_len": "416",
+          "frame.marked": "0",
+          "frame.ignored": "0",
+          "frame.protocols": "eth:ethertype:ip:tcp:tls",
+          "frame.coloring_rule.name": "TCP",
+          "frame.coloring_rule.string": "tcp"
+        },
+        "eth": {
+          "eth.dst": "c6:f0:99:9d:38:5c",
+          "eth.dst_tree": {
+            "eth.dst_resolved": "c6:f0:99:9d:38:5c",
+            "eth.dst.oui": "13037721",
+            "eth.addr": "c6:f0:99:9d:38:5c",
+            "eth.addr_resolved": "c6:f0:99:9d:38:5c",
+            "eth.addr.oui": "13037721",
+            "eth.dst.lg": "1",
+            "eth.lg": "1",
+            "eth.dst.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.src": "40:1a:58:78:1e:80",
+          "eth.src_tree": {
+            "eth.src_resolved": "WistronN_78:1e:80",
+            "eth.src.oui": "4201048",
+            "eth.src.oui_resolved": "Wistron Neweb Corporation",
+            "eth.addr": "40:1a:58:78:1e:80",
+            "eth.addr_resolved": "WistronN_78:1e:80",
+            "eth.addr.oui": "4201048",
+            "eth.addr.oui_resolved": "Wistron Neweb Corporation",
+            "eth.src.lg": "0",
+            "eth.lg": "0",
+            "eth.src.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.type": "0x0800"
+        },
+        "ip": {
+          "ip.version": "4",
+          "ip.hdr_len": "20",
+          "ip.dsfield": "0x00",
+          "ip.dsfield_tree": {
+            "ip.dsfield.dscp": "0",
+            "ip.dsfield.ecn": "0"
+          },
+          "ip.len": "402",
+          "ip.id": "0xfe21",
+          "ip.flags": "0x02",
+          "ip.flags_tree": {
+            "ip.flags.rb": "0",
+            "ip.flags.df": "1",
+            "ip.flags.mf": "0"
+          },
+          "ip.frag_offset": "0",
+          "ip.ttl": "64",
+          "ip.proto": "6",
+          "ip.checksum": "0x3bf8",
+          "ip.checksum.status": "2",
+          "ip.src": "192.168.43.111",
+          "ip.addr": "192.168.43.111",
+          "ip.src_host": "192.168.43.111",
+          "ip.host": "192.168.43.111",
+          "ip.dst": "121.43.154.9",
+          "ip.addr": "121.43.154.9",
+          "ip.dst_host": "121.43.154.9",
+          "ip.host": "121.43.154.9"
+        },
+        "tcp": {
+          "tcp.srcport": "59198",
+          "tcp.dstport": "443",
+          "tcp.port": "59198",
+          "tcp.port": "443",
+          "tcp.stream": "1",
+          "tcp.completeness": "31",
+          "tcp.len": "362",
+          "tcp.seq": "1361",
+          "tcp.seq_raw": "1169317746",
+          "tcp.nxtseq": "1723",
+          "tcp.ack": "1",
+          "tcp.ack_raw": "1707551258",
+          "tcp.hdr_len": "20",
+          "tcp.flags": "0x0018",
+          "tcp.flags_tree": {
+            "tcp.flags.res": "0",
+            "tcp.flags.ae": "0",
+            "tcp.flags.cwr": "0",
+            "tcp.flags.ece": "0",
+            "tcp.flags.urg": "0",
+            "tcp.flags.ack": "1",
+            "tcp.flags.push": "1",
+            "tcp.flags.reset": "0",
+            "tcp.flags.syn": "0",
+            "tcp.flags.fin": "0",
+            "tcp.flags.str": "·······AP···"
+          },
+          "tcp.window_size_value": "260",
+          "tcp.window_size": "66560",
+          "tcp.window_size_scalefactor": "256",
+          "tcp.checksum": "0xd2e4",
+          "tcp.checksum.status": "2",
+          "tcp.urgent_pointer": "0",
+          "Timestamps": {
+            "tcp.time_relative": "0.080677000",
+            "tcp.time_delta": "0.000000000"
+          },
+          "tcp.analysis": {
+            "tcp.analysis.initial_rtt": "0.080243000",
+            "tcp.analysis.bytes_in_flight": "1722",
+            "tcp.analysis.push_bytes_sent": "1722"
+          },
+          "tcp.payload": "15:f6:21:1e:55:a1:5f:69:0e:b9:d4:19:b4:47:5d:6b:f8:5c:e2:18:65:30:81:80:43:a9:95:a0:e7:c7:cc:06:56:d1:65:bc:0c:9b:3c:9b:f9:aa:53:31:19:ab:d7:2b:a9:f1:b3:af:dc:92:73:86:6b:0c:73:3b:db:8a:b1:fc:90:77:aa:1a:b5:c7:9c:3d:fd:c4:97:f4:9a:80:16:54:48:8d:c9:08:de:82:67:02:e0:bb:d6:b9:21:0a:6b:8f:5a:96:15:4b:3c:ac:f1:92:a4:46:eb:12:cd:68:3d:c8:36:83:ff:10:10:c1:5a:62:11:17:a8:8a:7a:3c:0b:4c:97:03:36:c6:47:1c:16:80:ca:3f:b0:1c:11:38:62:7d:88:25:3f:01:55:83:61:d5:c4:7c:53:4d:df:54:cd:e1:7c:66:5c:64:92:1d:46:5d:f5:78:96:52:ca:3b:b3:65:0d:fd:14:a8:23:89:fa:ac:60:51:57:c5:9a:d0:2b:32:3c:d6:46:62:a5:17:a3:82:c4:6d:33:c0:e9:e0:8a:97:21:4a:a7:9c:e7:4f:ac:58:80:a5:98:a9:2a:59:51:8e:70:48:c4:8b:96:a1:2a:ac:ee:9a:21:cc:2a:05:00:1d:00:20:c6:32:4b:d0:e5:ac:97:ee:a9:80:4f:b8:8b:cc:c3:b3:ec:e3:91:60:dd:6f:ba:6f:24:30:eb:b6:cd:4a:82:13:00:00:00:11:00:0f:00:00:0c:68:61:6c:66:72:6f:73:74:2e:63:6f:6d:00:0b:00:02:01:00:00:10:00:0e:00:0c:02:68:32:08:68:74:74:70:2f:31:2e:31:00:0a:00:0c:00:0a:fa:fa:11:ec:00:1d:00:17:00:18:00:05:00:05:01:00:00:00:00:44:cd:00:05:00:03:02:68:32:00:12:00:00:ca:ca:00:01:00",
+          "tcp.segment_data": "15:f6:21:1e:55:a1:5f:69:0e:b9:d4:19:b4:47:5d:6b:f8:5c:e2:18:65:30:81:80:43:a9:95:a0:e7:c7:cc:06:56:d1:65:bc:0c:9b:3c:9b:f9:aa:53:31:19:ab:d7:2b:a9:f1:b3:af:dc:92:73:86:6b:0c:73:3b:db:8a:b1:fc:90:77:aa:1a:b5:c7:9c:3d:fd:c4:97:f4:9a:80:16:54:48:8d:c9:08:de:82:67:02:e0:bb:d6:b9:21:0a:6b:8f:5a:96:15:4b:3c:ac:f1:92:a4:46:eb:12:cd:68:3d:c8:36:83:ff:10:10:c1:5a:62:11:17:a8:8a:7a:3c:0b:4c:97:03:36:c6:47:1c:16:80:ca:3f:b0:1c:11:38:62:7d:88:25:3f:01:55:83:61:d5:c4:7c:53:4d:df:54:cd:e1:7c:66:5c:64:92:1d:46:5d:f5:78:96:52:ca:3b:b3:65:0d:fd:14:a8:23:89:fa:ac:60:51:57:c5:9a:d0:2b:32:3c:d6:46:62:a5:17:a3:82:c4:6d:33:c0:e9:e0:8a:97:21:4a:a7:9c:e7:4f:ac:58:80:a5:98:a9:2a:59:51:8e:70:48:c4:8b:96:a1:2a:ac:ee:9a:21:cc:2a:05:00:1d:00:20:c6:32:4b:d0:e5:ac:97:ee:a9:80:4f:b8:8b:cc:c3:b3:ec:e3:91:60:dd:6f:ba:6f:24:30:eb:b6:cd:4a:82:13:00:00:00:11:00:0f:00:00:0c:68:61:6c:66:72:6f:73:74:2e:63:6f:6d:00:0b:00:02:01:00:00:10:00:0e:00:0c:02:68:32:08:68:74:74:70:2f:31:2e:31:00:0a:00:0c:00:0a:fa:fa:11:ec:00:1d:00:17:00:18:00:05:00:05:01:00:00:00:00:44:cd:00:05:00:03:02:68:32:00:12:00:00:ca:ca:00:01:00"
+        },
+        "tcp.segments": {
+          "tcp.segment": "68",
+          "tcp.segment": "69",
+          "tcp.segment.count": "2",
+          "tcp.reassembled.length": "1722",
+          "tcp.reassembled.data": "16:03:01:06:b5:01:00:06:b1:03:03:95:11:34:41:10:d1:6f:c2:96:b9:22:5e:39:39:43:21:d3:69:ce:19:d8:d7:7f:9a:6a:03:50:21:e0:04:be:8e:20:21:60:a4:81:24:54:0b:67:c0:47:35:4b:aa:94:97:83:30:c8:7a:5d:12:a0:f5:df:00:64:cf:a1:fc:02:81:d0:00:20:ca:ca:13:01:13:02:13:03:c0:2b:c0:2f:c0:2c:c0:30:cc:a9:cc:a8:c0:13:c0:14:00:9c:00:9d:00:2f:00:35:01:00:06:48:5a:5a:00:00:00:2b:00:07:06:9a:9a:03:04:03:03:00:17:00:00:00:0d:00:12:00:10:04:03:08:04:04:01:05:03:08:05:05:01:08:06:06:01:00:23:00:00:00:1b:00:03:02:00:02:fe:0d:00:ba:00:00:01:00:01:2f:00:20:38:d6:2c:bf:5f:0d:10:e6:73:d9:34:c6:11:b9:3c:e0:e9:b4:6e:a7:07:8c:0d:44:cf:a0:09:68:9e:c1:b6:72:00:90:5e:ce:af:2e:8d:49:19:93:e6:02:11:55:71:75:d1:a4:3a:21:bb:d6:95:34:db:23:6a:e5:0b:d9:02:7e:fa:9b:98:e5:f3:42:9c:f8:76:5d:09:10:d3:b5:c3:e3:ef:98:d5:0e:89:7e:be:e0:61:60:83:1f:8b:aa:a2:ae:35:96:ca:62:20:e7:3e:bf:23:a8:c1:a6:34:c1:49:46:94:af:da:ce:03:7d:fd:e4:66:9e:c9:79:01:8f:64:e7:57:76:27:59:73:d2:24:e5:b1:5d:5f:be:16:eb:c2:05:83:51:c5:13:9a:72:8a:7e:70:c7:a0:16:bd:5d:a5:2f:87:ff:38:79:f6:34:25:1c:1b:a4:80:5d:7e:74:9c:62:05:93:ff:01:00:01:00:00:2d:00:02:01:01:00:33:04:ef:04:ed:fa:fa:00:01:00:11:ec:04:c0:6c:e1:a8:9f:c0:3e:b3:db:12:e9:00:88:98:93:ac:8a:5a:66:82:67:ad:01:9c:b9:60:07:89:55:27:c8:f7:e7:16:ea:07:93:5f:92:66:e8:f7:00:dd:d8:a6:b7:6b:66:cf:b6:6c:60:98:cf:bb:b1:b1:05:db:bb:d2:11:7e:9a:b4:18:e4:c5:b3:b7:6c:04:75:cc:a2:e5:20:71:df:39:37:e6:03:7e:1f:e7:35:41:90:c8:18:84:87:39:43:9f:3a:e1:67:c6:ac:8f:eb:b6:3c:58:09:46:41:52:57:41:35:32:ed:23:c9:72:92:be:f0:7b:ca:19:95:20:9b:9c:94:6b:72:8a:b8:ca:5c:65:da:67:b2:76:30:eb:25:54:fa:b9:7c:3b:68:85:b3:da:12:55:ca:a8:96:79:6e:43:16:c8:38:cb:7e:a6:51:08:f1:86:00:fe:37:c1:3e:32:3c:b0:eb:8d:6f:89:46:6d:b8:2f:bf:69:ae:c6:e3:35:8a:38:06:3f:0b:37:0a:1c:c9:bc:12:74:55:a2:40:ef:f0:c8:eb:71:63:b1:96:92:2e:59:53:2f:d3:90:27:c9:39:1f:c2:a2:b1:ec:a1:7e:e0:10:4e:33:1b:71:d5:72:5f:00:96:ba:9c:78:84:f8:12:3b:c2:c8:87:ec:ba:32:53:8a:75:e3:b6:e6:34:b1:24:83:01:e3:5a:8b:22:ca:1e:3d:fb:2d:5f:a6:4a:0c:6a:94:f5:b9:b3:9c:d8:a8:24:b2:87:af:52:29:2e:4b:60:a9:71:a7:32:d1:7e:c7:18:56:8a:97:ab:0e:c8:24:52:f8:6e:91:b6:ba:7e:d8:7c:00:32:5a:ba:a3:3b:a6:14:4a:d3:77:5c:0c:fa:ab:30:58:95:82:a0:a4:5d:8b:32:26:f2:c0:db:6c:07:79:56:82:b7:29:93:6d:a2:c3:8c:61:cf:f6:d0:c4:e7:39:64:15:1c:b7:de:4a:49:9a:50:53:38:88:21:1c:61:1c:c7:57:6a:1b:d1:64:f5:d1:9a:16:27:75:15:3c:38:65:51:2a:c2:02:05:0f:78:0f:a5:e3:c8:52:b8:69:cf:00:8d:da:7b:2f:e0:51:45:87:94:7b:aa:67:aa:2c:14:b0:d6:b0:30:f9:23:c9:5d:94:04:c2:eb:bf:97:5a:b4:a6:13:6c:79:24:1a:07:1a:29:46:08:c6:dc:28:4f:b6:db:8f:66:01:7c:16:27:9f:8b:a7:46:ca:59:ca:96:04:50:76:11:01:6e:fb:c4:44:0c:55:a2:84:4a:94:91:1f:df:7b:5d:5c:29:1f:bb:04:b6:77:07:4e:53:e9:a9:c0:ca:a8:34:a2:1c:15:27:45:19:b1:99:2e:f7:b7:c1:2b:a8:17:10:07:0d:0c:98:64:aa:82:04:14:9c:a7:bb:c5:69:d5:2a:5c:b8:57:31:31:8d:c4:ca:c8:fc:f2:7f:ca:f7:81:80:29:6a:a2:fb:0f:7f:64:92:71:34:4d:ff:eb:57:94:21:02:f7:3a:bf:ea:19:bc:cc:f7:b5:18:c3:09:12:e6:20:a9:f3:35:96:66:06:92:bb:ab:18:77:61:89:8c:64:81:74:98:2f:b1:6c:bc:f7:3b:f1:2a:0b:5f:1b:44:d2:3b:95:c8:e4:8c:03:32:b5:28:c2:29:b6:9c:78:6d:87:2c:36:fb:9c:72:16:b7:66:b8:4f:a0:f7:a0:9a:04:c1:d1:9b:3b:db:e1:80:f6:93:31:2d:71:4c:d7:12:69:94:2b:13:ca:ea:3a:48:85:1c:73:f8:13:e0:b9:b6:f4:d6:19:e8:a9:30:7c:18:67:37:70:11:15:73:6d:b7:a1:24:ff:41:c1:1a:c3:4d:3a:82:bf:2b:63:b2:c5:b0:96:c3:59:cd:06:95:96:0c:a8:9e:5e:17:60:9a:66:6d:1c:1c:35:11:08:a0:02:6c:13:32:fc:05:ef:51:94:2b:c4:92:73:3c:24:6c:93:2f:ed:63:3a:36:89:17:20:fb:34:55:50:38:03:c5:cf:c4:84:44:88:13:9c:12:f0:4f:0b:d8:a6:73:20:1e:a4:bb:30:92:41:b8:0e:41:c4:a0:a8:92:0e:26:8e:95:77:85:09:a6:61:b3:7a:16:47:fa:04:ad:2b:55:ad:59:5a:cf:1b:a7:61:2b:18:ba:d3:8d:00:f5:58:c6:89:02:ee:30:67:db:ba:9b:92:74:86:e5:ab:6e:fb:85:29:3c:20:75:e2:66:5b:10:6a:7b:8c:77:4e:ce:44:01:25:a0:9b:89:31:4d:46:a0:9a:41:4b:2c:9b:25:43:24:bb:1d:7e:56:a3:92:a5:cb:e7:40:4d:77:90:54:64:b6:00:9c:57:af:ef:30:5f:0f:31:99:fa:33:04:4c:72:5f:92:c5:4e:94:87:3d:40:01:79:48:41:7d:7a:8b:90:44:3c:22:6f:03:71:df:56:16:54:d9:c5:81:22:5e:3f:17:25:4f:12:50:45:bb:76:ec:37:bf:a4:c7:bc:2e:85:2a:ef:94:40:b5:d3:41:30:ba:8e:f1:e2:0c:b1:a0:bc:15:f6:21:1e:55:a1:5f:69:0e:b9:d4:19:b4:47:5d:6b:f8:5c:e2:18:65:30:81:80:43:a9:95:a0:e7:c7:cc:06:56:d1:65:bc:0c:9b:3c:9b:f9:aa:53:31:19:ab:d7:2b:a9:f1:b3:af:dc:92:73:86:6b:0c:73:3b:db:8a:b1:fc:90:77:aa:1a:b5:c7:9c:3d:fd:c4:97:f4:9a:80:16:54:48:8d:c9:08:de:82:67:02:e0:bb:d6:b9:21:0a:6b:8f:5a:96:15:4b:3c:ac:f1:92:a4:46:eb:12:cd:68:3d:c8:36:83:ff:10:10:c1:5a:62:11:17:a8:8a:7a:3c:0b:4c:97:03:36:c6:47:1c:16:80:ca:3f:b0:1c:11:38:62:7d:88:25:3f:01:55:83:61:d5:c4:7c:53:4d:df:54:cd:e1:7c:66:5c:64:92:1d:46:5d:f5:78:96:52:ca:3b:b3:65:0d:fd:14:a8:23:89:fa:ac:60:51:57:c5:9a:d0:2b:32:3c:d6:46:62:a5:17:a3:82:c4:6d:33:c0:e9:e0:8a:97:21:4a:a7:9c:e7:4f:ac:58:80:a5:98:a9:2a:59:51:8e:70:48:c4:8b:96:a1:2a:ac:ee:9a:21:cc:2a:05:00:1d:00:20:c6:32:4b:d0:e5:ac:97:ee:a9:80:4f:b8:8b:cc:c3:b3:ec:e3:91:60:dd:6f:ba:6f:24:30:eb:b6:cd:4a:82:13:00:00:00:11:00:0f:00:00:0c:68:61:6c:66:72:6f:73:74:2e:63:6f:6d:00:0b:00:02:01:00:00:10:00:0e:00:0c:02:68:32:08:68:74:74:70:2f:31:2e:31:00:0a:00:0c:00:0a:fa:fa:11:ec:00:1d:00:17:00:18:00:05:00:05:01:00:00:00:00:44:cd:00:05:00:03:02:68:32:00:12:00:00:ca:ca:00:01:00"
+        },
+        "tls": {
+          "tls.record": {
+            "tls.record.content_type": "22",
+            "tls.record.version": "0x0301",
+            "tls.record.length": "1717",
+            "tls.handshake": {
+              "tls.handshake.type": "1",
+              "tls.handshake.length": "1713",
+              "tls.handshake.version": "0x0303",
+              "tls.handshake.random": "95:11:34:41:10:d1:6f:c2:96:b9:22:5e:39:39:43:21:d3:69:ce:19:d8:d7:7f:9a:6a:03:50:21:e0:04:be:8e",
+              "tls.handshake.session_id_length": "32",
+              "tls.handshake.session_id": "21:60:a4:81:24:54:0b:67:c0:47:35:4b:aa:94:97:83:30:c8:7a:5d:12:a0:f5:df:00:64:cf:a1:fc:02:81:d0",
+              "tls.handshake.cipher_suites_length": "32",
+              "tls.handshake.ciphersuites": {
+                "tls.handshake.ciphersuite": "0xcaca",
+                "tls.handshake.ciphersuite": "0x1301",
+                "tls.handshake.ciphersuite": "0x1302",
+                "tls.handshake.ciphersuite": "0x1303",
+                "tls.handshake.ciphersuite": "0xc02b",
+                "tls.handshake.ciphersuite": "0xc02f",
+                "tls.handshake.ciphersuite": "0xc02c",
+                "tls.handshake.ciphersuite": "0xc030",
+                "tls.handshake.ciphersuite": "0xcca9",
+                "tls.handshake.ciphersuite": "0xcca8",
+                "tls.handshake.ciphersuite": "0xc013",
+                "tls.handshake.ciphersuite": "0xc014",
+                "tls.handshake.ciphersuite": "0x009c",
+                "tls.handshake.ciphersuite": "0x009d",
+                "tls.handshake.ciphersuite": "0x002f",
+                "tls.handshake.ciphersuite": "0x0035"
+              },
+              "tls.handshake.comp_methods_length": "1",
+              "tls.handshake.comp_methods": {
+                "tls.handshake.comp_method": "0"
+              },
+              "tls.handshake.extensions_length": "1608",
+              "Extension: Reserved (GREASE) (len=0)": {
+                "tls.handshake.extension.type": "23130",
+                "tls.handshake.extension.len": "0",
+                "tls.handshake.extension.data": ""
+              },
+              "Extension: supported_versions (len=7)": {
+                "tls.handshake.extension.type": "43",
+                "tls.handshake.extension.len": "7",
+                "tls.handshake.extensions.supported_versions_len": "6",
+                "tls.handshake.extensions.supported_version": "0x9a9a",
+                "tls.handshake.extensions.supported_version": "0x0304",
+                "tls.handshake.extensions.supported_version": "0x0303"
+              },
+              "Extension: extended_master_secret (len=0)": {
+                "tls.handshake.extension.type": "23",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: signature_algorithms (len=18)": {
+                "tls.handshake.extension.type": "13",
+                "tls.handshake.extension.len": "18",
+                "tls.handshake.sig_hash_alg_len": "16",
+                "tls.handshake.sig_hash_algs": {
+                  "tls.handshake.sig_hash_alg": "0x0403",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "4",
+                    "tls.handshake.sig_hash_sig": "3"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0804",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "4"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0401",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "4",
+                    "tls.handshake.sig_hash_sig": "1"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0503",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "5",
+                    "tls.handshake.sig_hash_sig": "3"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0805",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "5"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0501",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "5",
+                    "tls.handshake.sig_hash_sig": "1"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0806",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "6"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0601",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "6",
+                    "tls.handshake.sig_hash_sig": "1"
+                  }
+                }
+              },
+              "Extension: session_ticket (len=0)": {
+                "tls.handshake.extension.type": "35",
+                "tls.handshake.extension.len": "0",
+                "tls.handshake.extension.data": ""
+              },
+              "Extension: compress_certificate (len=3)": {
+                "tls.handshake.extension.type": "27",
+                "tls.handshake.extension.len": "3",
+                "tls.compress_certificate.algorithms_length": "2",
+                "tls.compress_certificate.algorithm": "2"
+              },
+              "Extension: Unknown type 65037 (len=186)": {
+                "tls.handshake.extension.type": "65037",
+                "tls.handshake.extension.len": "186",
+                "tls.handshake.extension.data": "00:00:01:00:01:2f:00:20:38:d6:2c:bf:5f:0d:10:e6:73:d9:34:c6:11:b9:3c:e0:e9:b4:6e:a7:07:8c:0d:44:cf:a0:09:68:9e:c1:b6:72:00:90:5e:ce:af:2e:8d:49:19:93:e6:02:11:55:71:75:d1:a4:3a:21:bb:d6:95:34:db:23:6a:e5:0b:d9:02:7e:fa:9b:98:e5:f3:42:9c:f8:76:5d:09:10:d3:b5:c3:e3:ef:98:d5:0e:89:7e:be:e0:61:60:83:1f:8b:aa:a2:ae:35:96:ca:62:20:e7:3e:bf:23:a8:c1:a6:34:c1:49:46:94:af:da:ce:03:7d:fd:e4:66:9e:c9:79:01:8f:64:e7:57:76:27:59:73:d2:24:e5:b1:5d:5f:be:16:eb:c2:05:83:51:c5:13:9a:72:8a:7e:70:c7:a0:16:bd:5d:a5:2f:87:ff:38:79:f6:34:25:1c:1b:a4:80:5d:7e:74:9c:62:05:93"
+              },
+              "Extension: renegotiation_info (len=1)": {
+                "tls.handshake.extension.type": "65281",
+                "tls.handshake.extension.len": "1",
+                "Renegotiation Info extension": {
+                  "tls.handshake.extensions_reneg_info_len": "0"
+                }
+              },
+              "Extension: psk_key_exchange_modes (len=2)": {
+                "tls.handshake.extension.type": "45",
+                "tls.handshake.extension.len": "2",
+                "tls.extension.psk_ke_modes_length": "1",
+                "tls.extension.psk_ke_mode": "1"
+              },
+              "Extension: key_share (len=1263)": {
+                "tls.handshake.extension.type": "51",
+                "tls.handshake.extension.len": "1263",
+                "Key Share extension": {
+                  "tls.handshake.extensions_key_share_client_length": "1261",
+                  "Key Share Entry: Group: Reserved (GREASE), Key Exchange length: 1": {
+                    "tls.handshake.extensions_key_share_group": "64250",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "1",
+                    "tls.handshake.extensions_key_share_key_exchange": "00"
+                  },
+                  "Key Share Entry: Group: Unknown (4588), Key Exchange length: 1216": {
+                    "tls.handshake.extensions_key_share_group": "4588",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "1216",
+                    "tls.handshake.extensions_key_share_key_exchange": "6c:e1:a8:9f:c0:3e:b3:db:12:e9:00:88:98:93:ac:8a:5a:66:82:67:ad:01:9c:b9:60:07:89:55:27:c8:f7:e7:16:ea:07:93:5f:92:66:e8:f7:00:dd:d8:a6:b7:6b:66:cf:b6:6c:60:98:cf:bb:b1:b1:05:db:bb:d2:11:7e:9a:b4:18:e4:c5:b3:b7:6c:04:75:cc:a2:e5:20:71:df:39:37:e6:03:7e:1f:e7:35:41:90:c8:18:84:87:39:43:9f:3a:e1:67:c6:ac:8f:eb:b6:3c:58:09:46:41:52:57:41:35:32:ed:23:c9:72:92:be:f0:7b:ca:19:95:20:9b:9c:94:6b:72:8a:b8:ca:5c:65:da:67:b2:76:30:eb:25:54:fa:b9:7c:3b:68:85:b3:da:12:55:ca:a8:96:79:6e:43:16:c8:38:cb:7e:a6:51:08:f1:86:00:fe:37:c1:3e:32:3c:b0:eb:8d:6f:89:46:6d:b8:2f:bf:69:ae:c6:e3:35:8a:38:06:3f:0b:37:0a:1c:c9:bc:12:74:55:a2:40:ef:f0:c8:eb:71:63:b1:96:92:2e:59:53:2f:d3:90:27:c9:39:1f:c2:a2:b1:ec:a1:7e:e0:10:4e:33:1b:71:d5:72:5f:00:96:ba:9c:78:84:f8:12:3b:c2:c8:87:ec:ba:32:53:8a:75:e3:b6:e6:34:b1:24:83:01:e3:5a:8b:22:ca:1e:3d:fb:2d:5f:a6:4a:0c:6a:94:f5:b9:b3:9c:d8:a8:24:b2:87:af:52:29:2e:4b:60:a9:71:a7:32:d1:7e:c7:18:56:8a:97:ab:0e:c8:24:52:f8:6e:91:b6:ba:7e:d8:7c:00:32:5a:ba:a3:3b:a6:14:4a:d3:77:5c:0c:fa:ab:30:58:95:82:a0:a4:5d:8b:32:26:f2:c0:db:6c:07:79:56:82:b7:29:93:6d:a2:c3:8c:61:cf:f6:d0:c4:e7:39:64:15:1c:b7:de:4a:49:9a:50:53:38:88:21:1c:61:1c:c7:57:6a:1b:d1:64:f5:d1:9a:16:27:75:15:3c:38:65:51:2a:c2:02:05:0f:78:0f:a5:e3:c8:52:b8:69:cf:00:8d:da:7b:2f:e0:51:45:87:94:7b:aa:67:aa:2c:14:b0:d6:b0:30:f9:23:c9:5d:94:04:c2:eb:bf:97:5a:b4:a6:13:6c:79:24:1a:07:1a:29:46:08:c6:dc:28:4f:b6:db:8f:66:01:7c:16:27:9f:8b:a7:46:ca:59:ca:96:04:50:76:11:01:6e:fb:c4:44:0c:55:a2:84:4a:94:91:1f:df:7b:5d:5c:29:1f:bb:04:b6:77:07:4e:53:e9:a9:c0:ca:a8:34:a2:1c:15:27:45:19:b1:99:2e:f7:b7:c1:2b:a8:17:10:07:0d:0c:98:64:aa:82:04:14:9c:a7:bb:c5:69:d5:2a:5c:b8:57:31:31:8d:c4:ca:c8:fc:f2:7f:ca:f7:81:80:29:6a:a2:fb:0f:7f:64:92:71:34:4d:ff:eb:57:94:21:02:f7:3a:bf:ea:19:bc:cc:f7:b5:18:c3:09:12:e6:20:a9:f3:35:96:66:06:92:bb:ab:18:77:61:89:8c:64:81:74:98:2f:b1:6c:bc:f7:3b:f1:2a:0b:5f:1b:44:d2:3b:95:c8:e4:8c:03:32:b5:28:c2:29:b6:9c:78:6d:87:2c:36:fb:9c:72:16:b7:66:b8:4f:a0:f7:a0:9a:04:c1:d1:9b:3b:db:e1:80:f6:93:31:2d:71:4c:d7:12:69:94:2b:13:ca:ea:3a:48:85:1c:73:f8:13:e0:b9:b6:f4:d6:19:e8:a9:30:7c:18:67:37:70:11:15:73:6d:b7:a1:24:ff:41:c1:1a:c3:4d:3a:82:bf:2b:63:b2:c5:b0:96:c3:59:cd:06:95:96:0c:a8:9e:5e:17:60:9a:66:6d:1c:1c:35:11:08:a0:02:6c:13:32:fc:05:ef:51:94:2b:c4:92:73:3c:24:6c:93:2f:ed:63:3a:36:89:17:20:fb:34:55:50:38:03:c5:cf:c4:84:44:88:13:9c:12:f0:4f:0b:d8:a6:73:20:1e:a4:bb:30:92:41:b8:0e:41:c4:a0:a8:92:0e:26:8e:95:77:85:09:a6:61:b3:7a:16:47:fa:04:ad:2b:55:ad:59:5a:cf:1b:a7:61:2b:18:ba:d3:8d:00:f5:58:c6:89:02:ee:30:67:db:ba:9b:92:74:86:e5:ab:6e:fb:85:29:3c:20:75:e2:66:5b:10:6a:7b:8c:77:4e:ce:44:01:25:a0:9b:89:31:4d:46:a0:9a:41:4b:2c:9b:25:43:24:bb:1d:7e:56:a3:92:a5:cb:e7:40:4d:77:90:54:64:b6:00:9c:57:af:ef:30:5f:0f:31:99:fa:33:04:4c:72:5f:92:c5:4e:94:87:3d:40:01:79:48:41:7d:7a:8b:90:44:3c:22:6f:03:71:df:56:16:54:d9:c5:81:22:5e:3f:17:25:4f:12:50:45:bb:76:ec:37:bf:a4:c7:bc:2e:85:2a:ef:94:40:b5:d3:41:30:ba:8e:f1:e2:0c:b1:a0:bc:15:f6:21:1e:55:a1:5f:69:0e:b9:d4:19:b4:47:5d:6b:f8:5c:e2:18:65:30:81:80:43:a9:95:a0:e7:c7:cc:06:56:d1:65:bc:0c:9b:3c:9b:f9:aa:53:31:19:ab:d7:2b:a9:f1:b3:af:dc:92:73:86:6b:0c:73:3b:db:8a:b1:fc:90:77:aa:1a:b5:c7:9c:3d:fd:c4:97:f4:9a:80:16:54:48:8d:c9:08:de:82:67:02:e0:bb:d6:b9:21:0a:6b:8f:5a:96:15:4b:3c:ac:f1:92:a4:46:eb:12:cd:68:3d:c8:36:83:ff:10:10:c1:5a:62:11:17:a8:8a:7a:3c:0b:4c:97:03:36:c6:47:1c:16:80:ca:3f:b0:1c:11:38:62:7d:88:25:3f:01:55:83:61:d5:c4:7c:53:4d:df:54:cd:e1:7c:66:5c:64:92:1d:46:5d:f5:78:96:52:ca:3b:b3:65:0d:fd:14:a8:23:89:fa:ac:60:51:57:c5:9a:d0:2b:32:3c:d6:46:62:a5:17:a3:82:c4:6d:33:c0:e9:e0:8a:97:21:4a:a7:9c:e7:4f:ac:58:80:a5:98:a9:2a:59:51:8e:70:48:c4:8b:96:a1:2a:ac:ee:9a:21:cc:2a:05"
+                  },
+                  "Key Share Entry: Group: x25519, Key Exchange length: 32": {
+                    "tls.handshake.extensions_key_share_group": "29",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "32",
+                    "tls.handshake.extensions_key_share_key_exchange": "c6:32:4b:d0:e5:ac:97:ee:a9:80:4f:b8:8b:cc:c3:b3:ec:e3:91:60:dd:6f:ba:6f:24:30:eb:b6:cd:4a:82:13"
+                  }
+                }
+              },
+              "Extension: server_name (len=17)": {
+                "tls.handshake.extension.type": "0",
+                "tls.handshake.extension.len": "17",
+                "Server Name Indication extension": {
+                  "tls.handshake.extensions_server_name_list_len": "15",
+                  "tls.handshake.extensions_server_name_type": "0",
+                  "tls.handshake.extensions_server_name_len": "12",
+                  "tls.handshake.extensions_server_name": "halfrost.com"
+                }
+              },
+              "Extension: ec_point_formats (len=2)": {
+                "tls.handshake.extension.type": "11",
+                "tls.handshake.extension.len": "2",
+                "tls.handshake.extensions_ec_point_formats_length": "1",
+                "tls.handshake.extensions_ec_point_formats": {
+                  "tls.handshake.extensions_ec_point_format": "0"
+                }
+              },
+              "Extension: application_layer_protocol_negotiation (len=14)": {
+                "tls.handshake.extension.type": "16",
+                "tls.handshake.extension.len": "14",
+                "tls.handshake.extensions_alpn_len": "12",
+                "tls.handshake.extensions_alpn_list": {
+                  "tls.handshake.extensions_alpn_str_len": "2",
+                  "tls.handshake.extensions_alpn_str": "h2",
+                  "tls.handshake.extensions_alpn_str_len": "8",
+                  "tls.handshake.extensions_alpn_str": "http/1.1"
+                }
+              },
+              "Extension: supported_groups (len=12)": {
+                "tls.handshake.extension.type": "10",
+                "tls.handshake.extension.len": "12",
+                "tls.handshake.extensions_supported_groups_length": "10",
+                "tls.handshake.extensions_supported_groups": {
+                  "tls.handshake.extensions_supported_group": "0xfafa",
+                  "tls.handshake.extensions_supported_group": "0x11ec",
+                  "tls.handshake.extensions_supported_group": "0x001d",
+                  "tls.handshake.extensions_supported_group": "0x0017",
+                  "tls.handshake.extensions_supported_group": "0x0018"
+                }
+              },
+              "Extension: status_request (len=5)": {
+                "tls.handshake.extension.type": "5",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extensions_status_request_type": "1",
+                "tls.handshake.extensions_status_request_responder_ids_len": "0",
+                "tls.handshake.extensions_status_request_exts_len": "0"
+              },
+              "Extension: Unknown type 17613 (len=5)": {
+                "tls.handshake.extension.type": "17613",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extension.data": "00:03:02:68:32"
+              },
+              "Extension: signed_certificate_timestamp (len=0)": {
+                "tls.handshake.extension.type": "18",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: Reserved (GREASE) (len=1)": {
+                "tls.handshake.extension.type": "51914",
+                "tls.handshake.extension.len": "1",
+                "tls.handshake.extension.data": "00"
+              },
+              "tls.handshake.ja3_full": "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,43-23-13-35-27-65037-65281-45-51-0-11-16-10-5-17613-18,4588-29-23-24,0",
+              "tls.handshake.ja3": "4544477a6b7b7f8f13757631966067f2"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_index": "packets-2025-11-07",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.section_number": "1",
+          "frame.interface_id": "0",
+          "frame.interface_id_tree": {
+            "frame.interface_name": "\\Device\\NPF_{23648A5D-B0D0-436C-BC8F-DDE5C6B39479}",
+            "frame.interface_description": "WLAN"
+          },
+          "frame.encap_type": "1",
+          "frame.time": "Nov  7, 2025 14:18:53.792436000 中国标准时间",
+          "frame.offset_shift": "0.000000000",
+          "frame.time_epoch": "1762496333.792436000",
+          "frame.time_delta": "0.080054000",
+          "frame.time_delta_displayed": "0.080054000",
+          "frame.time_relative": "1.592025000",
+          "frame.number": "70",
+          "frame.len": "1414",
+          "frame.cap_len": "1414",
+          "frame.marked": "0",
+          "frame.ignored": "0",
+          "frame.protocols": "eth:ethertype:ip:tcp:tls",
+          "frame.coloring_rule.name": "TCP",
+          "frame.coloring_rule.string": "tcp"
+        },
+        "eth": {
+          "eth.dst": "40:1a:58:78:1e:80",
+          "eth.dst_tree": {
+            "eth.dst_resolved": "WistronN_78:1e:80",
+            "eth.dst.oui": "4201048",
+            "eth.dst.oui_resolved": "Wistron Neweb Corporation",
+            "eth.addr": "40:1a:58:78:1e:80",
+            "eth.addr_resolved": "WistronN_78:1e:80",
+            "eth.addr.oui": "4201048",
+            "eth.addr.oui_resolved": "Wistron Neweb Corporation",
+            "eth.dst.lg": "0",
+            "eth.lg": "0",
+            "eth.dst.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.src": "c6:f0:99:9d:38:5c",
+          "eth.src_tree": {
+            "eth.src_resolved": "c6:f0:99:9d:38:5c",
+            "eth.src.oui": "13037721",
+            "eth.addr": "c6:f0:99:9d:38:5c",
+            "eth.addr_resolved": "c6:f0:99:9d:38:5c",
+            "eth.addr.oui": "13037721",
+            "eth.src.lg": "1",
+            "eth.lg": "1",
+            "eth.src.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.type": "0x0800"
+        },
+        "ip": {
+          "ip.version": "4",
+          "ip.hdr_len": "20",
+          "ip.dsfield": "0x00",
+          "ip.dsfield_tree": {
+            "ip.dsfield.dscp": "0",
+            "ip.dsfield.ecn": "0"
+          },
+          "ip.len": "1400",
+          "ip.id": "0x37ea",
+          "ip.flags": "0x02",
+          "ip.flags_tree": {
+            "ip.flags.rb": "0",
+            "ip.flags.df": "1",
+            "ip.flags.mf": "0"
+          },
+          "ip.frag_offset": "0",
+          "ip.ttl": "50",
+          "ip.proto": "6",
+          "ip.checksum": "0x0c4a",
+          "ip.checksum.status": "2",
+          "ip.src": "121.43.154.9",
+          "ip.addr": "121.43.154.9",
+          "ip.src_host": "121.43.154.9",
+          "ip.host": "121.43.154.9",
+          "ip.dst": "192.168.43.111",
+          "ip.addr": "192.168.43.111",
+          "ip.dst_host": "192.168.43.111",
+          "ip.host": "192.168.43.111"
+        },
+        "tcp": {
+          "tcp.srcport": "443",
+          "tcp.dstport": "59198",
+          "tcp.port": "443",
+          "tcp.port": "59198",
+          "tcp.stream": "1",
+          "tcp.completeness": "31",
+          "tcp.len": "1360",
+          "tcp.seq": "1",
+          "tcp.seq_raw": "1707551258",
+          "tcp.nxtseq": "1361",
+          "tcp.ack": "1723",
+          "tcp.ack_raw": "1169318108",
+          "tcp.hdr_len": "20",
+          "tcp.flags": "0x0010",
+          "tcp.flags_tree": {
+            "tcp.flags.res": "0",
+            "tcp.flags.ae": "0",
+            "tcp.flags.cwr": "0",
+            "tcp.flags.ece": "0",
+            "tcp.flags.urg": "0",
+            "tcp.flags.ack": "1",
+            "tcp.flags.push": "0",
+            "tcp.flags.reset": "0",
+            "tcp.flags.syn": "0",
+            "tcp.flags.fin": "0",
+            "tcp.flags.str": "·······A····"
+          },
+          "tcp.window_size_value": "271",
+          "tcp.window_size": "34688",
+          "tcp.window_size_scalefactor": "128",
+          "tcp.checksum": "0x1b5b",
+          "tcp.checksum.status": "2",
+          "tcp.urgent_pointer": "0",
+          "Timestamps": {
+            "tcp.time_relative": "0.160731000",
+            "tcp.time_delta": "0.080054000"
+          },
+          "tcp.analysis": {
+            "tcp.analysis.acks_frame": "69",
+            "tcp.analysis.ack_rtt": "0.080054000",
+            "tcp.analysis.initial_rtt": "0.080243000",
+            "tcp.analysis.bytes_in_flight": "1360",
+            "tcp.analysis.push_bytes_sent": "1360"
+          },
+          "tcp.payload": "16:03:03:00:7a:02:00:00:76:03:03:d5:a6:43:ad:ff:2f:77:1b:84:86:b7:d9:95:ed:e2:8f:31:73:13:da:5a:f7:d9:69:47:3d:8c:97:60:46:58:66:20:21:60:a4:81:24:54:0b:67:c0:47:35:4b:aa:94:97:83:30:c8:7a:5d:12:a0:f5:df:00:64:cf:a1:fc:02:81:d0:13:01:00:00:2e:00:2b:00:02:03:04:00:33:00:24:00:1d:00:20:8c:9e:98:04:d8:21:5f:1a:10:10:4c:86:9f:40:9c:d5:91:00:9b:5f:1d:c7:da:2b:89:44:8f:7e:5b:72:21:74:14:03:03:00:01:01:17:03:03:00:24:02:41:c5:6c:62:82:bc:65:82:9b:65:bf:b5:ea:fc:20:84:1f:7f:b5:3f:ef:cd:85:a3:08:89:d7:09:bb:9e:ab:12:b1:1f:44:17:03:03:0c:b4:af:64:c8:56:69:b5:22:d8:1e:80:07:33:c7:7d:cd:f0:c6:44:35:34:95:6a:dc:8e:07:60:08:44:9a:9e:3f:a3:d2:86:fd:b2:2a:0a:bc:c9:89:bc:2a:90:66:c4:52:3f:0b:da:09:b5:fd:fa:3a:37:ae:45:8b:ab:97:2f:3f:af:e8:c7:d8:0e:8f:b4:de:38:2b:17:5f:76:16:90:2a:d5:d9:c9:17:a3:de:d4:e1:1d:f0:67:68:b3:c9:86:f3:7d:84:7f:cf:b5:e2:93:c5:ae:2a:19:c8:23:36:c2:34:15:6b:08:74:6b:1a:60:83:50:8d:27:7e:b2:a5:ba:de:8b:2e:78:16:21:9c:f1:6b:b2:ac:c6:2f:72:be:9f:7b:a1:9d:b7:40:f9:81:f6:e0:cd:e4:a9:3c:98:c5:0f:18:4d:ed:37:5b:0c:e0:17:48:1c:f0:a9:48:bf:14:6b:ba:4d:76:86:6b:09:93:b9:30:e6:35:04:ca:68:71:65:2f:be:5d:97:ca:7a:2f:cd:d0:84:54:f1:3d:17:e4:54:01:39:b4:06:25:61:50:1a:37:98:79:34:4e:4e:9e:c0:d5:57:70:da:f2:b9:08:aa:8c:30:ee:9c:fb:82:de:bb:da:00:31:29:16:a3:1e:6c:4f:bf:88:85:eb:3e:02:36:58:03:6d:30:b7:34:58:75:d7:fa:a6:4f:e1:3f:13:1d:f7:b3:31:08:88:b5:7a:d6:e3:e0:15:ce:32:19:53:3e:3c:c5:62:a5:53:60:55:59:39:1d:97:3d:81:34:17:96:ec:f4:a4:cf:8d:c8:fe:69:f9:53:ce:b5:21:02:74:0f:77:e0:4c:9c:75:aa:55:21:43:75:7d:63:95:97:6a:cc:f9:a7:63:8b:5c:56:cc:5a:dd:4c:91:a3:8e:97:ec:40:cf:0c:f5:f1:d8:f1:ef:e5:64:6d:be:c2:d9:f6:e2:7a:07:32:7a:85:02:b9:9c:ec:5b:30:58:6f:07:dd:5f:53:22:7b:a1:f1:a4:ac:78:0b:1d:33:c1:32:37:a2:e4:f2:05:3b:86:52:ad:f2:c5:e9:67:f7:8d:e2:87:94:2e:a6:83:db:12:11:d4:39:ac:1c:04:e6:c5:87:ba:37:7a:fb:29:a4:25:1d:a5:83:41:86:49:a3:cf:93:98:cf:be:3b:83:48:e0:3d:a5:c4:54:01:88:90:e6:91:fa:37:22:93:cb:dc:fb:43:5a:94:95:1f:53:e6:fe:26:d2:63:5a:26:a4:b3:b7:d9:ea:41:32:cd:ee:2c:b8:43:e4:ba:13:47:d9:4e:3c:7d:df:46:c5:5e:22:4c:f6:4f:11:30:fe:d5:b2:df:be:6d:d4:f3:46:2e:d2:7b:68:60:26:91:68:d1:e8:5e:48:b0:c9:12:ed:33:b7:71:93:60:39:27:74:75:c8:e3:50:ee:7f:0a:be:c5:57:f6:fe:30:bf:10:8b:97:06:4d:6d:ef:8a:1c:1e:73:fd:cd:32:83:3f:37:ef:99:50:43:cc:7e:2e:78:a9:b7:0d:b4:5b:21:0e:06:d4:0e:83:b9:52:a1:01:88:bd:87:cd:92:4c:85:19:30:72:35:1b:b5:53:24:02:b7:1d:d2:28:8f:9e:de:25:15:fa:7f:2f:d3:34:79:38:56:e1:27:41:27:bf:b4:07:cf:07:6e:bc:a7:63:5e:8a:a1:27:62:2d:fb:4a:03:d1:db:d4:4e:eb:67:49:76:fd:0d:31:01:2c:a6:80:a5:57:5d:44:17:c4:cc:ec:2e:fd:8a:d7:41:8f:d4:99:19:ee:88:71:d8:60:7a:0e:73:b4:6e:7e:0f:d0:dc:e4:f3:af:56:dd:68:c2:0c:f9:3f:6a:10:d7:d5:be:48:2d:e5:68:3d:bd:e4:5b:ea:44:de:03:dc:ae:42:a8:d0:4d:90:af:79:e4:1e:6b:6b:ef:11:c3:e6:56:38:86:34:96:ba:f3:30:3c:18:22:4f:3c:86:d3:01:bf:e5:f2:a8:96:18:20:68:f5:ef:80:ca:34:b8:76:a3:9a:01:64:ad:77:f5:81:bc:e7:a0:82:6d:f0:e1:c2:77:c1:f3:88:8b:2e:dc:44:d5:06:ad:88:12:2b:2c:2b:96:67:99:63:b9:3f:f4:1f:80:40:e2:f5:5c:d9:36:57:b6:0f:62:fe:b8:7d:0f:1e:cd:73:d1:f7:e8:83:91:2c:9e:7a:b6:14:a1:6f:29:54:3c:ca:3c:0e:65:38:a2:7d:ee:d5:3f:3a:8e:01:b5:16:2a:c9:83:8b:79:ed:65:0e:b0:90:55:58:e9:f4:91:75:49:b3:d7:da:4c:7c:58:69:dc:e8:8e:e7:e6:74:39:3d:bb:1d:5f:12:b9:b1:45:6c:e1:9f:83:6f:29:35:d3:f8:f9:a5:50:4c:0b:bb:1b:03:bb:4e:ef:fa:f4:de:d0:41:d2:3d:bc:62:d5:ec:08:05:1d:bb:f7:17:de:d5:8d:d2:08:6c:20:26:84:2b:58:cc:ba:ef:c7:8e:ef:dc:8b:d2:dc:49:f9:6e:9e:1f:3d:2e:21:28:90:74:59:98:be:98:d3:db:9a:55:01:b8:e8:d0:88:10:28:35:0d:2c:bf:ea:25:51:e2:0b:81:b7:09:55:e4:f9:73:00:96:10:ae:b4:13:b5:6c:8b:f5:4b:81:a2:07:b5:2e:23:b3:53:c4:0b:5a:f3:7d:5e:63:28:25:d0:fd:9e:a7:61:de:7d:1d:91:e7:80:66:3a:f5:3b:31:05:ec:66:de:87:cd:ea:be:d6:e1:dc:3b:bc:a0:eb:38:de:a2:cc:9f:cc:8a:3f:5d:a5:ee:65:0c:64:b4:49:b8:98:9d:20:21:96:db:b0:6c:a4:ad:02:63:3e:5a:83:00:0b:10:19:31:b7:f0:08:fe:a7:fb:0d:b1:a8:3a:41:9a:a6:53:a6:61:a5:68:3e:51:a2:af:90:6e:ad:ef:c2:00:d6:39:b7:92:e3:87:34:85:bb:cb:1e:1b:63:db:43:65:b3:a6:43:c5:7f:33:ae:20:a1:59:0d:e8:c4:3c:2d:4a:13:f0:df:54:e2:10:2e:aa:8f:e1:a4:24:bf:87:65:23:fe:00:54:0d:d3:a0:a9:fc:c7:d5:20",
+          "tcp.reassembled_in": "72",
+          "tcp.segment_data": "17:03:03:0c:b4:af:64:c8:56:69:b5:22:d8:1e:80:07:33:c7:7d:cd:f0:c6:44:35:34:95:6a:dc:8e:07:60:08:44:9a:9e:3f:a3:d2:86:fd:b2:2a:0a:bc:c9:89:bc:2a:90:66:c4:52:3f:0b:da:09:b5:fd:fa:3a:37:ae:45:8b:ab:97:2f:3f:af:e8:c7:d8:0e:8f:b4:de:38:2b:17:5f:76:16:90:2a:d5:d9:c9:17:a3:de:d4:e1:1d:f0:67:68:b3:c9:86:f3:7d:84:7f:cf:b5:e2:93:c5:ae:2a:19:c8:23:36:c2:34:15:6b:08:74:6b:1a:60:83:50:8d:27:7e:b2:a5:ba:de:8b:2e:78:16:21:9c:f1:6b:b2:ac:c6:2f:72:be:9f:7b:a1:9d:b7:40:f9:81:f6:e0:cd:e4:a9:3c:98:c5:0f:18:4d:ed:37:5b:0c:e0:17:48:1c:f0:a9:48:bf:14:6b:ba:4d:76:86:6b:09:93:b9:30:e6:35:04:ca:68:71:65:2f:be:5d:97:ca:7a:2f:cd:d0:84:54:f1:3d:17:e4:54:01:39:b4:06:25:61:50:1a:37:98:79:34:4e:4e:9e:c0:d5:57:70:da:f2:b9:08:aa:8c:30:ee:9c:fb:82:de:bb:da:00:31:29:16:a3:1e:6c:4f:bf:88:85:eb:3e:02:36:58:03:6d:30:b7:34:58:75:d7:fa:a6:4f:e1:3f:13:1d:f7:b3:31:08:88:b5:7a:d6:e3:e0:15:ce:32:19:53:3e:3c:c5:62:a5:53:60:55:59:39:1d:97:3d:81:34:17:96:ec:f4:a4:cf:8d:c8:fe:69:f9:53:ce:b5:21:02:74:0f:77:e0:4c:9c:75:aa:55:21:43:75:7d:63:95:97:6a:cc:f9:a7:63:8b:5c:56:cc:5a:dd:4c:91:a3:8e:97:ec:40:cf:0c:f5:f1:d8:f1:ef:e5:64:6d:be:c2:d9:f6:e2:7a:07:32:7a:85:02:b9:9c:ec:5b:30:58:6f:07:dd:5f:53:22:7b:a1:f1:a4:ac:78:0b:1d:33:c1:32:37:a2:e4:f2:05:3b:86:52:ad:f2:c5:e9:67:f7:8d:e2:87:94:2e:a6:83:db:12:11:d4:39:ac:1c:04:e6:c5:87:ba:37:7a:fb:29:a4:25:1d:a5:83:41:86:49:a3:cf:93:98:cf:be:3b:83:48:e0:3d:a5:c4:54:01:88:90:e6:91:fa:37:22:93:cb:dc:fb:43:5a:94:95:1f:53:e6:fe:26:d2:63:5a:26:a4:b3:b7:d9:ea:41:32:cd:ee:2c:b8:43:e4:ba:13:47:d9:4e:3c:7d:df:46:c5:5e:22:4c:f6:4f:11:30:fe:d5:b2:df:be:6d:d4:f3:46:2e:d2:7b:68:60:26:91:68:d1:e8:5e:48:b0:c9:12:ed:33:b7:71:93:60:39:27:74:75:c8:e3:50:ee:7f:0a:be:c5:57:f6:fe:30:bf:10:8b:97:06:4d:6d:ef:8a:1c:1e:73:fd:cd:32:83:3f:37:ef:99:50:43:cc:7e:2e:78:a9:b7:0d:b4:5b:21:0e:06:d4:0e:83:b9:52:a1:01:88:bd:87:cd:92:4c:85:19:30:72:35:1b:b5:53:24:02:b7:1d:d2:28:8f:9e:de:25:15:fa:7f:2f:d3:34:79:38:56:e1:27:41:27:bf:b4:07:cf:07:6e:bc:a7:63:5e:8a:a1:27:62:2d:fb:4a:03:d1:db:d4:4e:eb:67:49:76:fd:0d:31:01:2c:a6:80:a5:57:5d:44:17:c4:cc:ec:2e:fd:8a:d7:41:8f:d4:99:19:ee:88:71:d8:60:7a:0e:73:b4:6e:7e:0f:d0:dc:e4:f3:af:56:dd:68:c2:0c:f9:3f:6a:10:d7:d5:be:48:2d:e5:68:3d:bd:e4:5b:ea:44:de:03:dc:ae:42:a8:d0:4d:90:af:79:e4:1e:6b:6b:ef:11:c3:e6:56:38:86:34:96:ba:f3:30:3c:18:22:4f:3c:86:d3:01:bf:e5:f2:a8:96:18:20:68:f5:ef:80:ca:34:b8:76:a3:9a:01:64:ad:77:f5:81:bc:e7:a0:82:6d:f0:e1:c2:77:c1:f3:88:8b:2e:dc:44:d5:06:ad:88:12:2b:2c:2b:96:67:99:63:b9:3f:f4:1f:80:40:e2:f5:5c:d9:36:57:b6:0f:62:fe:b8:7d:0f:1e:cd:73:d1:f7:e8:83:91:2c:9e:7a:b6:14:a1:6f:29:54:3c:ca:3c:0e:65:38:a2:7d:ee:d5:3f:3a:8e:01:b5:16:2a:c9:83:8b:79:ed:65:0e:b0:90:55:58:e9:f4:91:75:49:b3:d7:da:4c:7c:58:69:dc:e8:8e:e7:e6:74:39:3d:bb:1d:5f:12:b9:b1:45:6c:e1:9f:83:6f:29:35:d3:f8:f9:a5:50:4c:0b:bb:1b:03:bb:4e:ef:fa:f4:de:d0:41:d2:3d:bc:62:d5:ec:08:05:1d:bb:f7:17:de:d5:8d:d2:08:6c:20:26:84:2b:58:cc:ba:ef:c7:8e:ef:dc:8b:d2:dc:49:f9:6e:9e:1f:3d:2e:21:28:90:74:59:98:be:98:d3:db:9a:55:01:b8:e8:d0:88:10:28:35:0d:2c:bf:ea:25:51:e2:0b:81:b7:09:55:e4:f9:73:00:96:10:ae:b4:13:b5:6c:8b:f5:4b:81:a2:07:b5:2e:23:b3:53:c4:0b:5a:f3:7d:5e:63:28:25:d0:fd:9e:a7:61:de:7d:1d:91:e7:80:66:3a:f5:3b:31:05:ec:66:de:87:cd:ea:be:d6:e1:dc:3b:bc:a0:eb:38:de:a2:cc:9f:cc:8a:3f:5d:a5:ee:65:0c:64:b4:49:b8:98:9d:20:21:96:db:b0:6c:a4:ad:02:63:3e:5a:83:00:0b:10:19:31:b7:f0:08:fe:a7:fb:0d:b1:a8:3a:41:9a:a6:53:a6:61:a5:68:3e:51:a2:af:90:6e:ad:ef:c2:00:d6:39:b7:92:e3:87:34:85:bb:cb:1e:1b:63:db:43:65:b3:a6:43:c5:7f:33:ae:20:a1:59:0d:e8:c4:3c:2d:4a:13:f0:df:54:e2:10:2e:aa:8f:e1:a4:24:bf:87:65:23:fe:00:54:0d:d3:a0:a9:fc:c7:d5:20"
+        },
+        "tls": {
+          "tls.record": {
+            "tls.record.content_type": "22",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "122",
+            "tls.handshake": {
+              "tls.handshake.type": "2",
+              "tls.handshake.length": "118",
+              "tls.handshake.version": "0x0303",
+              "tls.handshake.random": "d5:a6:43:ad:ff:2f:77:1b:84:86:b7:d9:95:ed:e2:8f:31:73:13:da:5a:f7:d9:69:47:3d:8c:97:60:46:58:66",
+              "tls.handshake.session_id_length": "32",
+              "tls.handshake.session_id": "21:60:a4:81:24:54:0b:67:c0:47:35:4b:aa:94:97:83:30:c8:7a:5d:12:a0:f5:df:00:64:cf:a1:fc:02:81:d0",
+              "tls.handshake.ciphersuite": "0x1301",
+              "tls.handshake.comp_method": "0",
+              "tls.handshake.extensions_length": "46",
+              "Extension: supported_versions (len=2)": {
+                "tls.handshake.extension.type": "43",
+                "tls.handshake.extension.len": "2",
+                "tls.handshake.extensions.supported_version": "0x0304"
+              },
+              "Extension: key_share (len=36)": {
+                "tls.handshake.extension.type": "51",
+                "tls.handshake.extension.len": "36",
+                "Key Share extension": {
+                  "Key Share Entry: Group: x25519, Key Exchange length: 32": {
+                    "tls.handshake.extensions_key_share_group": "29",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "32",
+                    "tls.handshake.extensions_key_share_key_exchange": "8c:9e:98:04:d8:21:5f:1a:10:10:4c:86:9f:40:9c:d5:91:00:9b:5f:1d:c7:da:2b:89:44:8f:7e:5b:72:21:74"
+                  }
+                }
+              },
+              "tls.handshake.ja3s_full": "771,4865,43-51",
+              "tls.handshake.ja3s": "f4febc55ea12b31ae17cfb7e614afda8"
+            }
+          },
+          "tls.record": {
+            "tls.record.content_type": "20",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "1",
+            "tls.change_cipher_spec": ""
+          },
+          "tls.record": {
+            "tls.record.opaque_type": "23",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "36",
+            "tls.record.content_type": "22",
+            "tls.handshake": {
+              "tls.handshake.type": "8",
+              "tls.handshake.length": "15",
+              "tls.handshake.extensions_length": "13",
+              "Extension: server_name (len=0)": {
+                "tls.handshake.extension.type": "0",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: application_layer_protocol_negotiation (len=5)": {
+                "tls.handshake.extension.type": "16",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extensions_alpn_len": "3",
+                "tls.handshake.extensions_alpn_list": {
+                  "tls.handshake.extensions_alpn_str_len": "2",
+                  "tls.handshake.extensions_alpn_str": "h2"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_index": "packets-2025-11-07",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.section_number": "1",
+          "frame.interface_id": "0",
+          "frame.interface_id_tree": {
+            "frame.interface_name": "\\Device\\NPF_{23648A5D-B0D0-436C-BC8F-DDE5C6B39479}",
+            "frame.interface_description": "WLAN"
+          },
+          "frame.encap_type": "1",
+          "frame.time": "Nov  7, 2025 14:18:54.913353000 中国标准时间",
+          "frame.offset_shift": "0.000000000",
+          "frame.time_epoch": "1762496334.913353000",
+          "frame.time_delta": "0.000000000",
+          "frame.time_delta_displayed": "1.120917000",
+          "frame.time_relative": "2.712942000",
+          "frame.number": "105",
+          "frame.len": "783",
+          "frame.cap_len": "783",
+          "frame.marked": "0",
+          "frame.ignored": "0",
+          "frame.protocols": "eth:ethertype:ip:tcp:tls",
+          "frame.coloring_rule.name": "TCP",
+          "frame.coloring_rule.string": "tcp"
+        },
+        "eth": {
+          "eth.dst": "c6:f0:99:9d:38:5c",
+          "eth.dst_tree": {
+            "eth.dst_resolved": "c6:f0:99:9d:38:5c",
+            "eth.dst.oui": "13037721",
+            "eth.addr": "c6:f0:99:9d:38:5c",
+            "eth.addr_resolved": "c6:f0:99:9d:38:5c",
+            "eth.addr.oui": "13037721",
+            "eth.dst.lg": "1",
+            "eth.lg": "1",
+            "eth.dst.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.src": "40:1a:58:78:1e:80",
+          "eth.src_tree": {
+            "eth.src_resolved": "WistronN_78:1e:80",
+            "eth.src.oui": "4201048",
+            "eth.src.oui_resolved": "Wistron Neweb Corporation",
+            "eth.addr": "40:1a:58:78:1e:80",
+            "eth.addr_resolved": "WistronN_78:1e:80",
+            "eth.addr.oui": "4201048",
+            "eth.addr.oui_resolved": "Wistron Neweb Corporation",
+            "eth.src.lg": "0",
+            "eth.lg": "0",
+            "eth.src.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.type": "0x0800"
+        },
+        "ip": {
+          "ip.version": "4",
+          "ip.hdr_len": "20",
+          "ip.dsfield": "0x00",
+          "ip.dsfield_tree": {
+            "ip.dsfield.dscp": "0",
+            "ip.dsfield.ecn": "0"
+          },
+          "ip.len": "769",
+          "ip.id": "0xfe35",
+          "ip.flags": "0x02",
+          "ip.flags_tree": {
+            "ip.flags.rb": "0",
+            "ip.flags.df": "1",
+            "ip.flags.mf": "0"
+          },
+          "ip.frag_offset": "0",
+          "ip.ttl": "64",
+          "ip.proto": "6",
+          "ip.checksum": "0x3a75",
+          "ip.checksum.status": "2",
+          "ip.src": "192.168.43.111",
+          "ip.addr": "192.168.43.111",
+          "ip.src_host": "192.168.43.111",
+          "ip.host": "192.168.43.111",
+          "ip.dst": "121.43.154.9",
+          "ip.addr": "121.43.154.9",
+          "ip.dst_host": "121.43.154.9",
+          "ip.host": "121.43.154.9"
+        },
+        "tcp": {
+          "tcp.srcport": "59215",
+          "tcp.dstport": "443",
+          "tcp.port": "59215",
+          "tcp.port": "443",
+          "tcp.stream": "3",
+          "tcp.completeness": "31",
+          "tcp.len": "729",
+          "tcp.seq": "1361",
+          "tcp.seq_raw": "2927821776",
+          "tcp.nxtseq": "2090",
+          "tcp.ack": "1",
+          "tcp.ack_raw": "3748121537",
+          "tcp.hdr_len": "20",
+          "tcp.flags": "0x0018",
+          "tcp.flags_tree": {
+            "tcp.flags.res": "0",
+            "tcp.flags.ae": "0",
+            "tcp.flags.cwr": "0",
+            "tcp.flags.ece": "0",
+            "tcp.flags.urg": "0",
+            "tcp.flags.ack": "1",
+            "tcp.flags.push": "1",
+            "tcp.flags.reset": "0",
+            "tcp.flags.syn": "0",
+            "tcp.flags.fin": "0",
+            "tcp.flags.str": "·······AP···"
+          },
+          "tcp.window_size_value": "260",
+          "tcp.window_size": "66560",
+          "tcp.window_size_scalefactor": "256",
+          "tcp.checksum": "0x8c6e",
+          "tcp.checksum.status": "2",
+          "tcp.urgent_pointer": "0",
+          "Timestamps": {
+            "tcp.time_relative": "0.045913000",
+            "tcp.time_delta": "0.000000000"
+          },
+          "tcp.analysis": {
+            "tcp.analysis.initial_rtt": "0.045635000",
+            "tcp.analysis.bytes_in_flight": "2089",
+            "tcp.analysis.push_bytes_sent": "2089"
+          },
+          "tcp.payload": "a9:e7:f3:0a:fb:0b:fd:ba:5d:1c:d0:3d:e9:b2:bf:de:83:86:0d:5f:00:1d:00:20:f2:1a:da:73:7f:fc:43:f8:02:25:9a:35:a0:43:0c:de:bd:9a:ff:9d:8b:ca:93:8d:e9:c9:f1:69:21:ad:bb:20:00:0d:00:12:00:10:04:03:08:04:04:01:05:03:08:05:05:01:08:06:06:01:00:2b:00:07:06:ca:ca:03:04:03:03:00:12:00:00:00:1b:00:03:02:00:02:00:10:00:0e:00:0c:02:68:32:08:68:74:74:70:2f:31:2e:31:44:cd:00:05:00:03:02:68:32:00:05:00:05:01:00:00:00:00:fe:0d:01:1a:00:00:01:00:01:7c:00:20:cd:0d:f5:dc:4a:ce:19:c9:fe:09:75:09:c8:0a:30:65:04:63:99:87:23:2a:20:59:4a:15:c3:ca:58:07:d8:08:00:f0:b9:62:67:1f:a2:a7:43:cf:a2:6b:e9:42:08:16:47:b3:e7:be:9c:4c:02:53:6d:ce:65:f6:0a:8c:a6:94:b4:33:4d:d1:7c:22:1d:29:46:aa:24:6b:17:b6:f2:3a:80:ce:1c:c6:54:7e:bb:11:06:48:ba:8b:21:30:1a:75:8f:2a:4b:03:7b:2f:06:d2:f5:58:fa:78:3b:36:97:71:2e:7b:bd:84:e9:ae:a5:24:43:eb:ea:3b:38:a2:5f:69:d4:a7:42:02:3e:dc:dc:2d:6d:ab:e2:d0:a2:46:d9:46:ec:15:e9:f3:52:95:e7:68:19:ca:c7:b0:af:b0:6c:99:c3:23:1f:23:10:46:4c:a9:16:cd:91:19:7e:9b:02:28:20:1c:07:4c:a4:6d:90:cc:a5:80:c9:a1:31:09:2f:70:45:03:f6:c2:82:7d:7e:e7:f7:d4:ee:61:02:e1:fb:3b:6e:2c:6b:c5:89:f2:e6:73:9d:d2:6b:16:32:d2:31:82:72:49:47:36:9d:cc:71:ee:38:c4:29:72:c1:23:67:70:d6:ab:6a:d4:d6:45:48:12:b8:f4:fe:87:d9:68:ce:92:d4:6e:a2:a7:69:e7:b9:10:8e:93:d7:e8:e4:c8:7b:f4:59:b9:00:0a:00:0c:00:0a:ea:ea:11:ec:00:1d:00:17:00:18:00:2d:00:02:01:01:00:23:00:00:ff:01:00:01:00:0a:0a:00:01:00:00:29:01:0b:00:e6:00:e0:0b:8d:e5:44:b2:62:71:9d:f9:0a:ec:da:f0:d0:6a:0b:7a:09:e4:b6:eb:1d:d7:b1:14:e4:72:95:59:78:4e:64:a4:ef:f4:79:9b:c9:ab:c7:54:3d:ea:cd:13:20:8a:90:c7:73:ce:de:22:a3:a9:81:83:5b:2f:ad:f7:5c:79:f4:f3:f8:ee:00:30:c8:3a:4c:09:da:40:0d:24:14:21:a1:6d:ae:8e:f8:3b:9c:dd:a8:14:ad:f4:b3:8d:2c:44:dc:09:81:23:a6:68:56:00:9f:f7:8b:bc:db:53:d9:b3:58:d2:a6:1b:bc:21:fc:cb:b7:80:2c:d2:7c:43:4a:b1:7c:e3:ce:92:70:a8:45:a5:f7:ee:10:fa:c7:0d:d6:f6:cb:93:ca:78:95:99:b0:5b:2f:0d:00:28:c7:22:39:5d:fd:5b:51:68:d5:74:dd:73:d3:be:47:bf:20:b8:b1:94:a4:8d:99:cb:b4:38:75:40:59:f8:07:0a:b2:94:2f:96:96:8c:fe:18:6f:3d:07:39:de:4f:f0:2c:7f:af:15:6d:bb:89:08:ab:7b:57:87:33:16:81:15:e5:9c:8a:6d:86:75:ff:6a:83:c0:00:21:20:f1:be:7f:73:50:9b:7f:48:6a:df:6d:dc:ed:c9:54:79:53:69:32:85:9b:37:34:d4:e1:ee:ed:dd:a5:e0:56:d8",
+          "tcp.segment_data": "a9:e7:f3:0a:fb:0b:fd:ba:5d:1c:d0:3d:e9:b2:bf:de:83:86:0d:5f:00:1d:00:20:f2:1a:da:73:7f:fc:43:f8:02:25:9a:35:a0:43:0c:de:bd:9a:ff:9d:8b:ca:93:8d:e9:c9:f1:69:21:ad:bb:20:00:0d:00:12:00:10:04:03:08:04:04:01:05:03:08:05:05:01:08:06:06:01:00:2b:00:07:06:ca:ca:03:04:03:03:00:12:00:00:00:1b:00:03:02:00:02:00:10:00:0e:00:0c:02:68:32:08:68:74:74:70:2f:31:2e:31:44:cd:00:05:00:03:02:68:32:00:05:00:05:01:00:00:00:00:fe:0d:01:1a:00:00:01:00:01:7c:00:20:cd:0d:f5:dc:4a:ce:19:c9:fe:09:75:09:c8:0a:30:65:04:63:99:87:23:2a:20:59:4a:15:c3:ca:58:07:d8:08:00:f0:b9:62:67:1f:a2:a7:43:cf:a2:6b:e9:42:08:16:47:b3:e7:be:9c:4c:02:53:6d:ce:65:f6:0a:8c:a6:94:b4:33:4d:d1:7c:22:1d:29:46:aa:24:6b:17:b6:f2:3a:80:ce:1c:c6:54:7e:bb:11:06:48:ba:8b:21:30:1a:75:8f:2a:4b:03:7b:2f:06:d2:f5:58:fa:78:3b:36:97:71:2e:7b:bd:84:e9:ae:a5:24:43:eb:ea:3b:38:a2:5f:69:d4:a7:42:02:3e:dc:dc:2d:6d:ab:e2:d0:a2:46:d9:46:ec:15:e9:f3:52:95:e7:68:19:ca:c7:b0:af:b0:6c:99:c3:23:1f:23:10:46:4c:a9:16:cd:91:19:7e:9b:02:28:20:1c:07:4c:a4:6d:90:cc:a5:80:c9:a1:31:09:2f:70:45:03:f6:c2:82:7d:7e:e7:f7:d4:ee:61:02:e1:fb:3b:6e:2c:6b:c5:89:f2:e6:73:9d:d2:6b:16:32:d2:31:82:72:49:47:36:9d:cc:71:ee:38:c4:29:72:c1:23:67:70:d6:ab:6a:d4:d6:45:48:12:b8:f4:fe:87:d9:68:ce:92:d4:6e:a2:a7:69:e7:b9:10:8e:93:d7:e8:e4:c8:7b:f4:59:b9:00:0a:00:0c:00:0a:ea:ea:11:ec:00:1d:00:17:00:18:00:2d:00:02:01:01:00:23:00:00:ff:01:00:01:00:0a:0a:00:01:00:00:29:01:0b:00:e6:00:e0:0b:8d:e5:44:b2:62:71:9d:f9:0a:ec:da:f0:d0:6a:0b:7a:09:e4:b6:eb:1d:d7:b1:14:e4:72:95:59:78:4e:64:a4:ef:f4:79:9b:c9:ab:c7:54:3d:ea:cd:13:20:8a:90:c7:73:ce:de:22:a3:a9:81:83:5b:2f:ad:f7:5c:79:f4:f3:f8:ee:00:30:c8:3a:4c:09:da:40:0d:24:14:21:a1:6d:ae:8e:f8:3b:9c:dd:a8:14:ad:f4:b3:8d:2c:44:dc:09:81:23:a6:68:56:00:9f:f7:8b:bc:db:53:d9:b3:58:d2:a6:1b:bc:21:fc:cb:b7:80:2c:d2:7c:43:4a:b1:7c:e3:ce:92:70:a8:45:a5:f7:ee:10:fa:c7:0d:d6:f6:cb:93:ca:78:95:99:b0:5b:2f:0d:00:28:c7:22:39:5d:fd:5b:51:68:d5:74:dd:73:d3:be:47:bf:20:b8:b1:94:a4:8d:99:cb:b4:38:75:40:59:f8:07:0a:b2:94:2f:96:96:8c:fe:18:6f:3d:07:39:de:4f:f0:2c:7f:af:15:6d:bb:89:08:ab:7b:57:87:33:16:81:15:e5:9c:8a:6d:86:75:ff:6a:83:c0:00:21:20:f1:be:7f:73:50:9b:7f:48:6a:df:6d:dc:ed:c9:54:79:53:69:32:85:9b:37:34:d4:e1:ee:ed:dd:a5:e0:56:d8"
+        },
+        "tcp.segments": {
+          "tcp.segment": "104",
+          "tcp.segment": "105",
+          "tcp.segment.count": "2",
+          "tcp.reassembled.length": "2089",
+          "tcp.reassembled.data": "16:03:01:08:24:01:00:08:20:03:03:e5:84:0e:09:4b:4c:be:4c:41:96:2c:65:b9:43:c5:a0:95:74:b6:7c:47:8d:cc:ac:e1:a0:48:9f:a2:ea:5d:98:20:ae:71:c3:d6:7e:7c:bd:81:4f:22:93:84:7f:f6:3d:94:a5:a8:d7:42:41:7d:d2:86:52:ec:e6:20:f1:bd:63:ca:00:20:2a:2a:13:01:13:02:13:03:c0:2b:c0:2f:c0:2c:c0:30:cc:a9:cc:a8:c0:13:c0:14:00:9c:00:9d:00:2f:00:35:01:00:07:b7:da:da:00:00:00:00:00:11:00:0f:00:00:0c:68:61:6c:66:72:6f:73:74:2e:63:6f:6d:00:0b:00:02:01:00:00:17:00:00:00:33:04:ef:04:ed:ea:ea:00:01:00:11:ec:04:c0:e9:a2:ca:90:00:23:3f:f2:80:29:e0:82:11:38:a6:d8:27:09:2d:22:b0:85:bb:be:16:83:3d:bb:21:a7:96:13:43:1d:22:00:df:88:38:d5:65:4c:2e:58:14:12:f1:10:b2:63:97:43:51:1b:22:85:bd:99:9a:4a:aa:61:1c:e0:4c:6a:ca:d4:0f:93:14:66:90:76:ab:93:f3:2f:cb:04:2f:ea:00:1c:9b:48:68:3c:43:b8:2a:32:53:b6:12:74:ec:80:61:b5:b6:69:c4:5a:b5:b5:c5:91:08:76:08:7c:4a:09:5a:23:60:5a:c4:44:ba:a6:6b:9f:e1:a5:ce:42:60:2f:3a:84:c9:22:b6:02:d2:0c:ee:d5:7d:ac:50:b0:fb:e3:00:2d:f2:b7:20:74:b4:b3:09:ab:09:a9:7f:8c:85:44:a6:09:90:d8:b0:0c:f5:16:b7:12:f7:01:99:e4:31:e6:32:a1:bc:2c:a5:52:96:95:8f:2a:8f:50:f3:0d:a0:bc:c3:27:ca:95:ab:a6:06:64:9a:a5:21:70:98:5e:d3:ad:b6:58:54:c5:54:01:10:d0:5d:a9:89:bb:2e:b7:6a:12:c5:62:16:f6:67:6c:73:47:32:29:91:40:fc:83:f2:e0:54:38:f6:05:07:71:23:70:80:5a:db:e5:c3:55:f3:c5:7f:11:cc:b4:9c:be:9b:0b:56:ae:17:66:50:f2:05:e9:87:1c:30:d4:47:d1:e8:a4:24:54:53:d9:57:90:27:fc:44:0f:36:35:9e:19:67:29:c5:a3:9b:84:78:91:19:88:0e:40:2d:0d:88:94:cc:31:79:c3:67:55:0b:e0:02:27:20:8a:8d:13:99:a0:98:34:bd:2c:66:de:33:1a:e1:d1:78:3c:cc:99:87:16:5a:e2:91:05:a9:e5:4c:ac:09:c8:6f:33:cf:58:02:0f:50:3c:56:7f:b1:40:03:94:6c:a2:eb:97:45:82:82:97:b4:5e:6a:88:5d:22:71:9d:31:43:64:31:46:ae:33:65:a6:16:f0:5b:6d:aa:a9:6d:40:17:9c:0a:5a:cf:66:ab:3f:70:79:58:94:9d:bc:51:7e:35:40:7a:80:69:b7:42:d8:cf:57:3c:c0:41:46:c8:ee:e1:65:ef:98:54:fc:a8:8c:6a:f5:ce:2b:13:29:17:e8:53:70:f1:92:8d:60:03:4a:7b:5a:6a:ab:69:3f:74:76:11:46:cc:69:f3:48:39:59:75:4b:0c:6d:1d:46:12:72:9c:8c:bf:06:3f:10:05:94:11:db:63:3d:64:c4:47:03:52:ab:e5:22:55:44:c3:e2:99:1c:3c:76:63:06:5c:0e:af:77:45:bb:5a:90:01:51:6b:9e:55:c9:65:51:82:c6:36:22:b3:03:9f:4d:d8:8e:e2:77:a4:3b:84:bb:10:f6:1c:66:88:b9:90:1c:a3:92:73:57:a7:7a:a5:1d:34:14:f0:a3:06:9d:10:52:c0:4c:8e:76:23:2e:03:0b:af:7d:c6:04:81:1c:84:2e:63:6c:b8:62:09:1b:96:a7:bd:4b:78:61:08:5f:cf:11:b3:41:bb:64:c9:1a:53:6a:12:74:7d:33:55:64:63:a2:e1:5a:50:da:62:01:3f:dc:83:74:52:42:ec:d5:28:82:15:c5:be:61:9c:50:c0:9d:89:1a:0a:4f:17:ca:2f:3a:7f:ec:34:01:75:a7:ca:e4:5c:86:52:c0:41:5c:e4:7b:f9:fb:27:4a:01:c2:f1:8b:8a:b8:70:23:9c:ac:23:4c:24:3f:01:10:b0:b9:80:a6:3a:f7:9d:0c:a9:35:20:d5:89:a4:5b:bf:4b:91:2b:91:f0:5a:80:f0:57:d7:8c:68:1a:70:99:13:39:9c:86:f7:ca:5c:bb:b8:e1:63:30:a6:40:13:7b:64:08:e6:c3:4a:6d:35:1b:4d:41:40:69:c6:84:46:bc:9c:fb:7c:6f:3d:74:77:ff:c4:cf:20:62:7c:a2:92:c6:47:41:98:4d:78:c8:bb:58:05:f1:9a:2c:8e:99:54:9c:40:5e:d2:e3:ad:a0:4a:24:a9:6a:b1:1c:d3:b0:3d:62:74:ca:ec:15:7f:79:24:3e:13:8d:4f:a7:20:f5:30:be:09:9a:44:8a:f3:31:ef:f0:11:3e:da:4a:2a:d3:53:f1:da:29:43:71:cf:30:18:ac:ce:3b:c6:1d:d4:8d:56:48:90:1b:34:6a:50:aa:8b:61:9c:7e:78:28:c8:84:cb:37:b3:13:59:8b:31:88:b4:22:17:9b:c4:be:51:59:0f:ac:b8:bc:71:77:4c:26:92:5c:a2:40:b1:60:68:63:f4:dc:8f:da:a8:9d:38:e6:8f:cc:a1:a6:ce:55:4e:f6:f9:80:93:87:34:bc:14:81:d1:a5:bd:3b:6a:56:ed:98:77:35:78:ab:0a:82:69:9f:a2:95:40:82:14:bc:17:7f:a9:02:71:a4:39:b9:75:7a:94:6a:98:c9:37:ab:19:da:10:c6:b5:a1:91:d6:95:92:0f:57:0a:38:34:64:a8:11:c3:65:02:81:3e:f7:96:90:00:b3:db:53:af:5c:57:27:96:f8:9f:c2:b3:87:cc:cb:ad:77:b9:02:ca:27:20:38:2b:c5:1c:2b:71:a6:56:40:c4:20:cd:6f:24:bc:3a:e9:02:14:f8:64:6e:d4:90:f9:99:04:4e:4b:0f:27:d4:50:c9:a5:ba:e6:28:b5:be:31:bb:f2:81:1f:b8:10:6c:e8:5a:05:45:86:b7:4d:1a:0d:c6:72:40:0a:f8:c9:44:30:10:1c:81:2a:7b:3c:af:58:a2:87:ec:f1:72:55:43:32:94:c6:2c:ce:42:05:72:56:87:4a:50:25:fa:28:b5:75:67:a8:b9:32:93:37:20:65:3b:36:58:91:34:30:6d:c8:7e:05:62:39:fe:29:5c:ee:27:b9:c4:23:c1:c4:18:88:9a:9c:c6:d4:c1:ba:f7:33:41:48:65:2a:19:f3:aa:11:34:00:6a:e1:6e:94:f0:0c:c7:04:bf:27:fa:92:30:00:07:d5:53:92:cd:ea:b9:4d:68:01:7b:22:f0:36:64:13:82:a1:3f:9f:36:dd:8e:0c:45:3f:d6:20:2a:b7:45:a8:ca:01:92:b8:a9:e7:f3:0a:fb:0b:fd:ba:5d:1c:d0:3d:e9:b2:bf:de:83:86:0d:5f:00:1d:00:20:f2:1a:da:73:7f:fc:43:f8:02:25:9a:35:a0:43:0c:de:bd:9a:ff:9d:8b:ca:93:8d:e9:c9:f1:69:21:ad:bb:20:00:0d:00:12:00:10:04:03:08:04:04:01:05:03:08:05:05:01:08:06:06:01:00:2b:00:07:06:ca:ca:03:04:03:03:00:12:00:00:00:1b:00:03:02:00:02:00:10:00:0e:00:0c:02:68:32:08:68:74:74:70:2f:31:2e:31:44:cd:00:05:00:03:02:68:32:00:05:00:05:01:00:00:00:00:fe:0d:01:1a:00:00:01:00:01:7c:00:20:cd:0d:f5:dc:4a:ce:19:c9:fe:09:75:09:c8:0a:30:65:04:63:99:87:23:2a:20:59:4a:15:c3:ca:58:07:d8:08:00:f0:b9:62:67:1f:a2:a7:43:cf:a2:6b:e9:42:08:16:47:b3:e7:be:9c:4c:02:53:6d:ce:65:f6:0a:8c:a6:94:b4:33:4d:d1:7c:22:1d:29:46:aa:24:6b:17:b6:f2:3a:80:ce:1c:c6:54:7e:bb:11:06:48:ba:8b:21:30:1a:75:8f:2a:4b:03:7b:2f:06:d2:f5:58:fa:78:3b:36:97:71:2e:7b:bd:84:e9:ae:a5:24:43:eb:ea:3b:38:a2:5f:69:d4:a7:42:02:3e:dc:dc:2d:6d:ab:e2:d0:a2:46:d9:46:ec:15:e9:f3:52:95:e7:68:19:ca:c7:b0:af:b0:6c:99:c3:23:1f:23:10:46:4c:a9:16:cd:91:19:7e:9b:02:28:20:1c:07:4c:a4:6d:90:cc:a5:80:c9:a1:31:09:2f:70:45:03:f6:c2:82:7d:7e:e7:f7:d4:ee:61:02:e1:fb:3b:6e:2c:6b:c5:89:f2:e6:73:9d:d2:6b:16:32:d2:31:82:72:49:47:36:9d:cc:71:ee:38:c4:29:72:c1:23:67:70:d6:ab:6a:d4:d6:45:48:12:b8:f4:fe:87:d9:68:ce:92:d4:6e:a2:a7:69:e7:b9:10:8e:93:d7:e8:e4:c8:7b:f4:59:b9:00:0a:00:0c:00:0a:ea:ea:11:ec:00:1d:00:17:00:18:00:2d:00:02:01:01:00:23:00:00:ff:01:00:01:00:0a:0a:00:01:00:00:29:01:0b:00:e6:00:e0:0b:8d:e5:44:b2:62:71:9d:f9:0a:ec:da:f0:d0:6a:0b:7a:09:e4:b6:eb:1d:d7:b1:14:e4:72:95:59:78:4e:64:a4:ef:f4:79:9b:c9:ab:c7:54:3d:ea:cd:13:20:8a:90:c7:73:ce:de:22:a3:a9:81:83:5b:2f:ad:f7:5c:79:f4:f3:f8:ee:00:30:c8:3a:4c:09:da:40:0d:24:14:21:a1:6d:ae:8e:f8:3b:9c:dd:a8:14:ad:f4:b3:8d:2c:44:dc:09:81:23:a6:68:56:00:9f:f7:8b:bc:db:53:d9:b3:58:d2:a6:1b:bc:21:fc:cb:b7:80:2c:d2:7c:43:4a:b1:7c:e3:ce:92:70:a8:45:a5:f7:ee:10:fa:c7:0d:d6:f6:cb:93:ca:78:95:99:b0:5b:2f:0d:00:28:c7:22:39:5d:fd:5b:51:68:d5:74:dd:73:d3:be:47:bf:20:b8:b1:94:a4:8d:99:cb:b4:38:75:40:59:f8:07:0a:b2:94:2f:96:96:8c:fe:18:6f:3d:07:39:de:4f:f0:2c:7f:af:15:6d:bb:89:08:ab:7b:57:87:33:16:81:15:e5:9c:8a:6d:86:75:ff:6a:83:c0:00:21:20:f1:be:7f:73:50:9b:7f:48:6a:df:6d:dc:ed:c9:54:79:53:69:32:85:9b:37:34:d4:e1:ee:ed:dd:a5:e0:56:d8"
+        },
+        "tls": {
+          "tls.record": {
+            "tls.record.content_type": "22",
+            "tls.record.version": "0x0301",
+            "tls.record.length": "2084",
+            "tls.handshake": {
+              "tls.handshake.type": "1",
+              "tls.handshake.length": "2080",
+              "tls.handshake.version": "0x0303",
+              "tls.handshake.random": "e5:84:0e:09:4b:4c:be:4c:41:96:2c:65:b9:43:c5:a0:95:74:b6:7c:47:8d:cc:ac:e1:a0:48:9f:a2:ea:5d:98",
+              "tls.handshake.session_id_length": "32",
+              "tls.handshake.session_id": "ae:71:c3:d6:7e:7c:bd:81:4f:22:93:84:7f:f6:3d:94:a5:a8:d7:42:41:7d:d2:86:52:ec:e6:20:f1:bd:63:ca",
+              "tls.handshake.cipher_suites_length": "32",
+              "tls.handshake.ciphersuites": {
+                "tls.handshake.ciphersuite": "0x2a2a",
+                "tls.handshake.ciphersuite": "0x1301",
+                "tls.handshake.ciphersuite": "0x1302",
+                "tls.handshake.ciphersuite": "0x1303",
+                "tls.handshake.ciphersuite": "0xc02b",
+                "tls.handshake.ciphersuite": "0xc02f",
+                "tls.handshake.ciphersuite": "0xc02c",
+                "tls.handshake.ciphersuite": "0xc030",
+                "tls.handshake.ciphersuite": "0xcca9",
+                "tls.handshake.ciphersuite": "0xcca8",
+                "tls.handshake.ciphersuite": "0xc013",
+                "tls.handshake.ciphersuite": "0xc014",
+                "tls.handshake.ciphersuite": "0x009c",
+                "tls.handshake.ciphersuite": "0x009d",
+                "tls.handshake.ciphersuite": "0x002f",
+                "tls.handshake.ciphersuite": "0x0035"
+              },
+              "tls.handshake.comp_methods_length": "1",
+              "tls.handshake.comp_methods": {
+                "tls.handshake.comp_method": "0"
+              },
+              "tls.handshake.extensions_length": "1975",
+              "Extension: Reserved (GREASE) (len=0)": {
+                "tls.handshake.extension.type": "56026",
+                "tls.handshake.extension.len": "0",
+                "tls.handshake.extension.data": ""
+              },
+              "Extension: server_name (len=17)": {
+                "tls.handshake.extension.type": "0",
+                "tls.handshake.extension.len": "17",
+                "Server Name Indication extension": {
+                  "tls.handshake.extensions_server_name_list_len": "15",
+                  "tls.handshake.extensions_server_name_type": "0",
+                  "tls.handshake.extensions_server_name_len": "12",
+                  "tls.handshake.extensions_server_name": "halfrost.com"
+                }
+              },
+              "Extension: ec_point_formats (len=2)": {
+                "tls.handshake.extension.type": "11",
+                "tls.handshake.extension.len": "2",
+                "tls.handshake.extensions_ec_point_formats_length": "1",
+                "tls.handshake.extensions_ec_point_formats": {
+                  "tls.handshake.extensions_ec_point_format": "0"
+                }
+              },
+              "Extension: extended_master_secret (len=0)": {
+                "tls.handshake.extension.type": "23",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: key_share (len=1263)": {
+                "tls.handshake.extension.type": "51",
+                "tls.handshake.extension.len": "1263",
+                "Key Share extension": {
+                  "tls.handshake.extensions_key_share_client_length": "1261",
+                  "Key Share Entry: Group: Reserved (GREASE), Key Exchange length: 1": {
+                    "tls.handshake.extensions_key_share_group": "60138",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "1",
+                    "tls.handshake.extensions_key_share_key_exchange": "00"
+                  },
+                  "Key Share Entry: Group: Unknown (4588), Key Exchange length: 1216": {
+                    "tls.handshake.extensions_key_share_group": "4588",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "1216",
+                    "tls.handshake.extensions_key_share_key_exchange": "e9:a2:ca:90:00:23:3f:f2:80:29:e0:82:11:38:a6:d8:27:09:2d:22:b0:85:bb:be:16:83:3d:bb:21:a7:96:13:43:1d:22:00:df:88:38:d5:65:4c:2e:58:14:12:f1:10:b2:63:97:43:51:1b:22:85:bd:99:9a:4a:aa:61:1c:e0:4c:6a:ca:d4:0f:93:14:66:90:76:ab:93:f3:2f:cb:04:2f:ea:00:1c:9b:48:68:3c:43:b8:2a:32:53:b6:12:74:ec:80:61:b5:b6:69:c4:5a:b5:b5:c5:91:08:76:08:7c:4a:09:5a:23:60:5a:c4:44:ba:a6:6b:9f:e1:a5:ce:42:60:2f:3a:84:c9:22:b6:02:d2:0c:ee:d5:7d:ac:50:b0:fb:e3:00:2d:f2:b7:20:74:b4:b3:09:ab:09:a9:7f:8c:85:44:a6:09:90:d8:b0:0c:f5:16:b7:12:f7:01:99:e4:31:e6:32:a1:bc:2c:a5:52:96:95:8f:2a:8f:50:f3:0d:a0:bc:c3:27:ca:95:ab:a6:06:64:9a:a5:21:70:98:5e:d3:ad:b6:58:54:c5:54:01:10:d0:5d:a9:89:bb:2e:b7:6a:12:c5:62:16:f6:67:6c:73:47:32:29:91:40:fc:83:f2:e0:54:38:f6:05:07:71:23:70:80:5a:db:e5:c3:55:f3:c5:7f:11:cc:b4:9c:be:9b:0b:56:ae:17:66:50:f2:05:e9:87:1c:30:d4:47:d1:e8:a4:24:54:53:d9:57:90:27:fc:44:0f:36:35:9e:19:67:29:c5:a3:9b:84:78:91:19:88:0e:40:2d:0d:88:94:cc:31:79:c3:67:55:0b:e0:02:27:20:8a:8d:13:99:a0:98:34:bd:2c:66:de:33:1a:e1:d1:78:3c:cc:99:87:16:5a:e2:91:05:a9:e5:4c:ac:09:c8:6f:33:cf:58:02:0f:50:3c:56:7f:b1:40:03:94:6c:a2:eb:97:45:82:82:97:b4:5e:6a:88:5d:22:71:9d:31:43:64:31:46:ae:33:65:a6:16:f0:5b:6d:aa:a9:6d:40:17:9c:0a:5a:cf:66:ab:3f:70:79:58:94:9d:bc:51:7e:35:40:7a:80:69:b7:42:d8:cf:57:3c:c0:41:46:c8:ee:e1:65:ef:98:54:fc:a8:8c:6a:f5:ce:2b:13:29:17:e8:53:70:f1:92:8d:60:03:4a:7b:5a:6a:ab:69:3f:74:76:11:46:cc:69:f3:48:39:59:75:4b:0c:6d:1d:46:12:72:9c:8c:bf:06:3f:10:05:94:11:db:63:3d:64:c4:47:03:52:ab:e5:22:55:44:c3:e2:99:1c:3c:76:63:06:5c:0e:af:77:45:bb:5a:90:01:51:6b:9e:55:c9:65:51:82:c6:36:22:b3:03:9f:4d:d8:8e:e2:77:a4:3b:84:bb:10:f6:1c:66:88:b9:90:1c:a3:92:73:57:a7:7a:a5:1d:34:14:f0:a3:06:9d:10:52:c0:4c:8e:76:23:2e:03:0b:af:7d:c6:04:81:1c:84:2e:63:6c:b8:62:09:1b:96:a7:bd:4b:78:61:08:5f:cf:11:b3:41:bb:64:c9:1a:53:6a:12:74:7d:33:55:64:63:a2:e1:5a:50:da:62:01:3f:dc:83:74:52:42:ec:d5:28:82:15:c5:be:61:9c:50:c0:9d:89:1a:0a:4f:17:ca:2f:3a:7f:ec:34:01:75:a7:ca:e4:5c:86:52:c0:41:5c:e4:7b:f9:fb:27:4a:01:c2:f1:8b:8a:b8:70:23:9c:ac:23:4c:24:3f:01:10:b0:b9:80:a6:3a:f7:9d:0c:a9:35:20:d5:89:a4:5b:bf:4b:91:2b:91:f0:5a:80:f0:57:d7:8c:68:1a:70:99:13:39:9c:86:f7:ca:5c:bb:b8:e1:63:30:a6:40:13:7b:64:08:e6:c3:4a:6d:35:1b:4d:41:40:69:c6:84:46:bc:9c:fb:7c:6f:3d:74:77:ff:c4:cf:20:62:7c:a2:92:c6:47:41:98:4d:78:c8:bb:58:05:f1:9a:2c:8e:99:54:9c:40:5e:d2:e3:ad:a0:4a:24:a9:6a:b1:1c:d3:b0:3d:62:74:ca:ec:15:7f:79:24:3e:13:8d:4f:a7:20:f5:30:be:09:9a:44:8a:f3:31:ef:f0:11:3e:da:4a:2a:d3:53:f1:da:29:43:71:cf:30:18:ac:ce:3b:c6:1d:d4:8d:56:48:90:1b:34:6a:50:aa:8b:61:9c:7e:78:28:c8:84:cb:37:b3:13:59:8b:31:88:b4:22:17:9b:c4:be:51:59:0f:ac:b8:bc:71:77:4c:26:92:5c:a2:40:b1:60:68:63:f4:dc:8f:da:a8:9d:38:e6:8f:cc:a1:a6:ce:55:4e:f6:f9:80:93:87:34:bc:14:81:d1:a5:bd:3b:6a:56:ed:98:77:35:78:ab:0a:82:69:9f:a2:95:40:82:14:bc:17:7f:a9:02:71:a4:39:b9:75:7a:94:6a:98:c9:37:ab:19:da:10:c6:b5:a1:91:d6:95:92:0f:57:0a:38:34:64:a8:11:c3:65:02:81:3e:f7:96:90:00:b3:db:53:af:5c:57:27:96:f8:9f:c2:b3:87:cc:cb:ad:77:b9:02:ca:27:20:38:2b:c5:1c:2b:71:a6:56:40:c4:20:cd:6f:24:bc:3a:e9:02:14:f8:64:6e:d4:90:f9:99:04:4e:4b:0f:27:d4:50:c9:a5:ba:e6:28:b5:be:31:bb:f2:81:1f:b8:10:6c:e8:5a:05:45:86:b7:4d:1a:0d:c6:72:40:0a:f8:c9:44:30:10:1c:81:2a:7b:3c:af:58:a2:87:ec:f1:72:55:43:32:94:c6:2c:ce:42:05:72:56:87:4a:50:25:fa:28:b5:75:67:a8:b9:32:93:37:20:65:3b:36:58:91:34:30:6d:c8:7e:05:62:39:fe:29:5c:ee:27:b9:c4:23:c1:c4:18:88:9a:9c:c6:d4:c1:ba:f7:33:41:48:65:2a:19:f3:aa:11:34:00:6a:e1:6e:94:f0:0c:c7:04:bf:27:fa:92:30:00:07:d5:53:92:cd:ea:b9:4d:68:01:7b:22:f0:36:64:13:82:a1:3f:9f:36:dd:8e:0c:45:3f:d6:20:2a:b7:45:a8:ca:01:92:b8:a9:e7:f3:0a:fb:0b:fd:ba:5d:1c:d0:3d:e9:b2:bf:de:83:86:0d:5f"
+                  },
+                  "Key Share Entry: Group: x25519, Key Exchange length: 32": {
+                    "tls.handshake.extensions_key_share_group": "29",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "32",
+                    "tls.handshake.extensions_key_share_key_exchange": "f2:1a:da:73:7f:fc:43:f8:02:25:9a:35:a0:43:0c:de:bd:9a:ff:9d:8b:ca:93:8d:e9:c9:f1:69:21:ad:bb:20"
+                  }
+                }
+              },
+              "Extension: signature_algorithms (len=18)": {
+                "tls.handshake.extension.type": "13",
+                "tls.handshake.extension.len": "18",
+                "tls.handshake.sig_hash_alg_len": "16",
+                "tls.handshake.sig_hash_algs": {
+                  "tls.handshake.sig_hash_alg": "0x0403",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "4",
+                    "tls.handshake.sig_hash_sig": "3"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0804",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "4"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0401",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "4",
+                    "tls.handshake.sig_hash_sig": "1"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0503",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "5",
+                    "tls.handshake.sig_hash_sig": "3"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0805",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "5"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0501",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "5",
+                    "tls.handshake.sig_hash_sig": "1"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0806",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "8",
+                    "tls.handshake.sig_hash_sig": "6"
+                  },
+                  "tls.handshake.sig_hash_alg": "0x0601",
+                  "tls.handshake.sig_hash_alg_tree": {
+                    "tls.handshake.sig_hash_hash": "6",
+                    "tls.handshake.sig_hash_sig": "1"
+                  }
+                }
+              },
+              "Extension: supported_versions (len=7)": {
+                "tls.handshake.extension.type": "43",
+                "tls.handshake.extension.len": "7",
+                "tls.handshake.extensions.supported_versions_len": "6",
+                "tls.handshake.extensions.supported_version": "0xcaca",
+                "tls.handshake.extensions.supported_version": "0x0304",
+                "tls.handshake.extensions.supported_version": "0x0303"
+              },
+              "Extension: signed_certificate_timestamp (len=0)": {
+                "tls.handshake.extension.type": "18",
+                "tls.handshake.extension.len": "0"
+              },
+              "Extension: compress_certificate (len=3)": {
+                "tls.handshake.extension.type": "27",
+                "tls.handshake.extension.len": "3",
+                "tls.compress_certificate.algorithms_length": "2",
+                "tls.compress_certificate.algorithm": "2"
+              },
+              "Extension: application_layer_protocol_negotiation (len=14)": {
+                "tls.handshake.extension.type": "16",
+                "tls.handshake.extension.len": "14",
+                "tls.handshake.extensions_alpn_len": "12",
+                "tls.handshake.extensions_alpn_list": {
+                  "tls.handshake.extensions_alpn_str_len": "2",
+                  "tls.handshake.extensions_alpn_str": "h2",
+                  "tls.handshake.extensions_alpn_str_len": "8",
+                  "tls.handshake.extensions_alpn_str": "http/1.1"
+                }
+              },
+              "Extension: Unknown type 17613 (len=5)": {
+                "tls.handshake.extension.type": "17613",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extension.data": "00:03:02:68:32"
+              },
+              "Extension: status_request (len=5)": {
+                "tls.handshake.extension.type": "5",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extensions_status_request_type": "1",
+                "tls.handshake.extensions_status_request_responder_ids_len": "0",
+                "tls.handshake.extensions_status_request_exts_len": "0"
+              },
+              "Extension: Unknown type 65037 (len=282)": {
+                "tls.handshake.extension.type": "65037",
+                "tls.handshake.extension.len": "282",
+                "tls.handshake.extension.data": "00:00:01:00:01:7c:00:20:cd:0d:f5:dc:4a:ce:19:c9:fe:09:75:09:c8:0a:30:65:04:63:99:87:23:2a:20:59:4a:15:c3:ca:58:07:d8:08:00:f0:b9:62:67:1f:a2:a7:43:cf:a2:6b:e9:42:08:16:47:b3:e7:be:9c:4c:02:53:6d:ce:65:f6:0a:8c:a6:94:b4:33:4d:d1:7c:22:1d:29:46:aa:24:6b:17:b6:f2:3a:80:ce:1c:c6:54:7e:bb:11:06:48:ba:8b:21:30:1a:75:8f:2a:4b:03:7b:2f:06:d2:f5:58:fa:78:3b:36:97:71:2e:7b:bd:84:e9:ae:a5:24:43:eb:ea:3b:38:a2:5f:69:d4:a7:42:02:3e:dc:dc:2d:6d:ab:e2:d0:a2:46:d9:46:ec:15:e9:f3:52:95:e7:68:19:ca:c7:b0:af:b0:6c:99:c3:23:1f:23:10:46:4c:a9:16:cd:91:19:7e:9b:02:28:20:1c:07:4c:a4:6d:90:cc:a5:80:c9:a1:31:09:2f:70:45:03:f6:c2:82:7d:7e:e7:f7:d4:ee:61:02:e1:fb:3b:6e:2c:6b:c5:89:f2:e6:73:9d:d2:6b:16:32:d2:31:82:72:49:47:36:9d:cc:71:ee:38:c4:29:72:c1:23:67:70:d6:ab:6a:d4:d6:45:48:12:b8:f4:fe:87:d9:68:ce:92:d4:6e:a2:a7:69:e7:b9:10:8e:93:d7:e8:e4:c8:7b:f4:59:b9"
+              },
+              "Extension: supported_groups (len=12)": {
+                "tls.handshake.extension.type": "10",
+                "tls.handshake.extension.len": "12",
+                "tls.handshake.extensions_supported_groups_length": "10",
+                "tls.handshake.extensions_supported_groups": {
+                  "tls.handshake.extensions_supported_group": "0xeaea",
+                  "tls.handshake.extensions_supported_group": "0x11ec",
+                  "tls.handshake.extensions_supported_group": "0x001d",
+                  "tls.handshake.extensions_supported_group": "0x0017",
+                  "tls.handshake.extensions_supported_group": "0x0018"
+                }
+              },
+              "Extension: psk_key_exchange_modes (len=2)": {
+                "tls.handshake.extension.type": "45",
+                "tls.handshake.extension.len": "2",
+                "tls.extension.psk_ke_modes_length": "1",
+                "tls.extension.psk_ke_mode": "1"
+              },
+              "Extension: session_ticket (len=0)": {
+                "tls.handshake.extension.type": "35",
+                "tls.handshake.extension.len": "0",
+                "tls.handshake.extension.data": ""
+              },
+              "Extension: renegotiation_info (len=1)": {
+                "tls.handshake.extension.type": "65281",
+                "tls.handshake.extension.len": "1",
+                "Renegotiation Info extension": {
+                  "tls.handshake.extensions_reneg_info_len": "0"
+                }
+              },
+              "Extension: Reserved (GREASE) (len=1)": {
+                "tls.handshake.extension.type": "2570",
+                "tls.handshake.extension.len": "1",
+                "tls.handshake.extension.data": "00"
+              },
+              "Extension: pre_shared_key (len=267)": {
+                "tls.handshake.extension.type": "41",
+                "tls.handshake.extension.len": "267",
+                "Pre-Shared Key extension": {
+                  "tls.handshake.extensions.psk.identities.length": "230",
+                  "PSK Identity (length: 224)": {
+                    "tls.handshake.extensions.psk.identity.identity_length": "224",
+                    "tls.handshake.extensions.psk.identity.identity": "0b:8d:e5:44:b2:62:71:9d:f9:0a:ec:da:f0:d0:6a:0b:7a:09:e4:b6:eb:1d:d7:b1:14:e4:72:95:59:78:4e:64:a4:ef:f4:79:9b:c9:ab:c7:54:3d:ea:cd:13:20:8a:90:c7:73:ce:de:22:a3:a9:81:83:5b:2f:ad:f7:5c:79:f4:f3:f8:ee:00:30:c8:3a:4c:09:da:40:0d:24:14:21:a1:6d:ae:8e:f8:3b:9c:dd:a8:14:ad:f4:b3:8d:2c:44:dc:09:81:23:a6:68:56:00:9f:f7:8b:bc:db:53:d9:b3:58:d2:a6:1b:bc:21:fc:cb:b7:80:2c:d2:7c:43:4a:b1:7c:e3:ce:92:70:a8:45:a5:f7:ee:10:fa:c7:0d:d6:f6:cb:93:ca:78:95:99:b0:5b:2f:0d:00:28:c7:22:39:5d:fd:5b:51:68:d5:74:dd:73:d3:be:47:bf:20:b8:b1:94:a4:8d:99:cb:b4:38:75:40:59:f8:07:0a:b2:94:2f:96:96:8c:fe:18:6f:3d:07:39:de:4f:f0:2c:7f:af:15:6d:bb:89:08:ab:7b:57:87:33:16:81:15:e5:9c:8a:6d:86:75",
+                    "tls.handshake.extensions.psk.identity.obfuscated_ticket_age": "4285170624"
+                  },
+                  "tls.handshake.extensions.psk.binders_len": "33",
+                  "tls.handshake.extensions.psk.binders": ""
+                }
+              },
+              "tls.handshake.ja3_full": "771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-11-23-51-13-43-18-27-16-17613-5-65037-10-45-35-65281-41,4588-29-23-24,0",
+              "tls.handshake.ja3": "910dbbf378e9223e86473ae55c64bd65"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "_index": "packets-2025-11-07",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame": {
+          "frame.section_number": "1",
+          "frame.interface_id": "0",
+          "frame.interface_id_tree": {
+            "frame.interface_name": "\\Device\\NPF_{23648A5D-B0D0-436C-BC8F-DDE5C6B39479}",
+            "frame.interface_description": "WLAN"
+          },
+          "frame.encap_type": "1",
+          "frame.time": "Nov  7, 2025 14:18:54.970915000 中国标准时间",
+          "frame.offset_shift": "0.000000000",
+          "frame.time_epoch": "1762496334.970915000",
+          "frame.time_delta": "0.005650000",
+          "frame.time_delta_displayed": "0.057562000",
+          "frame.time_relative": "2.770504000",
+          "frame.number": "107",
+          "frame.len": "288",
+          "frame.cap_len": "288",
+          "frame.marked": "0",
+          "frame.ignored": "0",
+          "frame.protocols": "eth:ethertype:ip:tcp:tls",
+          "frame.coloring_rule.name": "TCP",
+          "frame.coloring_rule.string": "tcp"
+        },
+        "eth": {
+          "eth.dst": "40:1a:58:78:1e:80",
+          "eth.dst_tree": {
+            "eth.dst_resolved": "WistronN_78:1e:80",
+            "eth.dst.oui": "4201048",
+            "eth.dst.oui_resolved": "Wistron Neweb Corporation",
+            "eth.addr": "40:1a:58:78:1e:80",
+            "eth.addr_resolved": "WistronN_78:1e:80",
+            "eth.addr.oui": "4201048",
+            "eth.addr.oui_resolved": "Wistron Neweb Corporation",
+            "eth.dst.lg": "0",
+            "eth.lg": "0",
+            "eth.dst.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.src": "c6:f0:99:9d:38:5c",
+          "eth.src_tree": {
+            "eth.src_resolved": "c6:f0:99:9d:38:5c",
+            "eth.src.oui": "13037721",
+            "eth.addr": "c6:f0:99:9d:38:5c",
+            "eth.addr_resolved": "c6:f0:99:9d:38:5c",
+            "eth.addr.oui": "13037721",
+            "eth.src.lg": "1",
+            "eth.lg": "1",
+            "eth.src.ig": "0",
+            "eth.ig": "0"
+          },
+          "eth.type": "0x0800"
+        },
+        "ip": {
+          "ip.version": "4",
+          "ip.hdr_len": "20",
+          "ip.dsfield": "0x00",
+          "ip.dsfield_tree": {
+            "ip.dsfield.dscp": "0",
+            "ip.dsfield.ecn": "0"
+          },
+          "ip.len": "274",
+          "ip.id": "0xe94a",
+          "ip.flags": "0x02",
+          "ip.flags_tree": {
+            "ip.flags.rb": "0",
+            "ip.flags.df": "1",
+            "ip.flags.mf": "0"
+          },
+          "ip.frag_offset": "0",
+          "ip.ttl": "50",
+          "ip.proto": "6",
+          "ip.checksum": "0x5f4f",
+          "ip.checksum.status": "2",
+          "ip.src": "121.43.154.9",
+          "ip.addr": "121.43.154.9",
+          "ip.src_host": "121.43.154.9",
+          "ip.host": "121.43.154.9",
+          "ip.dst": "192.168.43.111",
+          "ip.addr": "192.168.43.111",
+          "ip.dst_host": "192.168.43.111",
+          "ip.host": "192.168.43.111"
+        },
+        "tcp": {
+          "tcp.srcport": "443",
+          "tcp.dstport": "59215",
+          "tcp.port": "443",
+          "tcp.port": "59215",
+          "tcp.stream": "3",
+          "tcp.completeness": "31",
+          "tcp.len": "234",
+          "tcp.seq": "1",
+          "tcp.seq_raw": "3748121537",
+          "tcp.nxtseq": "235",
+          "tcp.ack": "2090",
+          "tcp.ack_raw": "2927822505",
+          "tcp.hdr_len": "20",
+          "tcp.flags": "0x0018",
+          "tcp.flags_tree": {
+            "tcp.flags.res": "0",
+            "tcp.flags.ae": "0",
+            "tcp.flags.cwr": "0",
+            "tcp.flags.ece": "0",
+            "tcp.flags.urg": "0",
+            "tcp.flags.ack": "1",
+            "tcp.flags.push": "1",
+            "tcp.flags.reset": "0",
+            "tcp.flags.syn": "0",
+            "tcp.flags.fin": "0",
+            "tcp.flags.str": "·······AP···"
+          },
+          "tcp.window_size_value": "271",
+          "tcp.window_size": "34688",
+          "tcp.window_size_scalefactor": "128",
+          "tcp.checksum": "0x3970",
+          "tcp.checksum.status": "2",
+          "tcp.urgent_pointer": "0",
+          "Timestamps": {
+            "tcp.time_relative": "0.103475000",
+            "tcp.time_delta": "0.005650000"
+          },
+          "tcp.analysis": {
+            "tcp.analysis.acks_frame": "105",
+            "tcp.analysis.ack_rtt": "0.057562000",
+            "tcp.analysis.initial_rtt": "0.045635000",
+            "tcp.analysis.bytes_in_flight": "234",
+            "tcp.analysis.push_bytes_sent": "234"
+          },
+          "tcp.payload": "16:03:03:00:80:02:00:00:7c:03:03:fb:97:ff:f6:68:10:9e:88:0e:da:5d:89:9e:99:a8:a7:31:94:9e:8e:c2:6f:cd:45:cd:4c:33:27:f0:f5:75:e5:20:ae:71:c3:d6:7e:7c:bd:81:4f:22:93:84:7f:f6:3d:94:a5:a8:d7:42:41:7d:d2:86:52:ec:e6:20:f1:bd:63:ca:13:01:00:00:34:00:2b:00:02:03:04:00:33:00:24:00:1d:00:20:f1:4e:28:1c:60:2e:3a:5a:e7:27:1e:2a:a7:54:bd:82:98:0e:ad:0f:af:94:5f:04:e3:97:42:d3:b0:e2:ce:13:00:29:00:02:00:00:14:03:03:00:01:01:17:03:03:00:20:a2:b4:45:49:63:0d:b4:11:89:61:1b:e5:1d:1a:65:ae:04:ce:1b:f2:54:41:f4:4a:56:29:39:23:1a:49:58:91:17:03:03:00:35:7d:1e:ac:27:62:a1:7d:9e:94:16:36:a3:b6:36:d9:22:51:5f:74:4f:b6:e5:f9:55:93:20:bd:33:a2:b7:cd:dc:5f:a8:2a:ec:10:bc:b1:73:8e:62:7b:0f:91:9a:ec:78:9c:bc:3f:e7:b6"
+        },
+        "tls": {
+          "tls.record": {
+            "tls.record.content_type": "22",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "128",
+            "tls.handshake": {
+              "tls.handshake.type": "2",
+              "tls.handshake.length": "124",
+              "tls.handshake.version": "0x0303",
+              "tls.handshake.random": "fb:97:ff:f6:68:10:9e:88:0e:da:5d:89:9e:99:a8:a7:31:94:9e:8e:c2:6f:cd:45:cd:4c:33:27:f0:f5:75:e5",
+              "tls.handshake.session_id_length": "32",
+              "tls.handshake.session_id": "ae:71:c3:d6:7e:7c:bd:81:4f:22:93:84:7f:f6:3d:94:a5:a8:d7:42:41:7d:d2:86:52:ec:e6:20:f1:bd:63:ca",
+              "tls.handshake.ciphersuite": "0x1301",
+              "tls.handshake.comp_method": "0",
+              "tls.handshake.extensions_length": "52",
+              "Extension: supported_versions (len=2)": {
+                "tls.handshake.extension.type": "43",
+                "tls.handshake.extension.len": "2",
+                "tls.handshake.extensions.supported_version": "0x0304"
+              },
+              "Extension: key_share (len=36)": {
+                "tls.handshake.extension.type": "51",
+                "tls.handshake.extension.len": "36",
+                "Key Share extension": {
+                  "Key Share Entry: Group: x25519, Key Exchange length: 32": {
+                    "tls.handshake.extensions_key_share_group": "29",
+                    "tls.handshake.extensions_key_share_key_exchange_length": "32",
+                    "tls.handshake.extensions_key_share_key_exchange": "f1:4e:28:1c:60:2e:3a:5a:e7:27:1e:2a:a7:54:bd:82:98:0e:ad:0f:af:94:5f:04:e3:97:42:d3:b0:e2:ce:13"
+                  }
+                }
+              },
+              "Extension: pre_shared_key (len=2)": {
+                "tls.handshake.extension.type": "41",
+                "tls.handshake.extension.len": "2",
+                "Pre-Shared Key extension": {
+                  "tls.handshake.extensions.psk.identity.selected": "0"
+                }
+              },
+              "tls.handshake.ja3s_full": "771,4865,43-51-41",
+              "tls.handshake.ja3s": "fcb2d4d0991292272fcb1e464eedfd43"
+            }
+          },
+          "tls.record": {
+            "tls.record.content_type": "20",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "1",
+            "tls.change_cipher_spec": ""
+          },
+          "tls.record": {
+            "tls.record.opaque_type": "23",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "32",
+            "tls.record.content_type": "22",
+            "tls.handshake": {
+              "tls.handshake.type": "8",
+              "tls.handshake.length": "11",
+              "tls.handshake.extensions_length": "9",
+              "Extension: application_layer_protocol_negotiation (len=5)": {
+                "tls.handshake.extension.type": "16",
+                "tls.handshake.extension.len": "5",
+                "tls.handshake.extensions_alpn_len": "3",
+                "tls.handshake.extensions_alpn_list": {
+                  "tls.handshake.extensions_alpn_str_len": "2",
+                  "tls.handshake.extensions_alpn_str": "h2"
+                }
+              }
+            }
+          },
+          "tls.record": {
+            "tls.record.opaque_type": "23",
+            "tls.record.version": "0x0303",
+            "tls.record.length": "53",
+            "tls.record.content_type": "22",
+            "tls.handshake": {
+              "tls.handshake.type": "20",
+              "tls.handshake.length": "32",
+              "tls.handshake.verify_data": ""
+            }
+          }
+        }
+      }
+    }
+  }
+]
